@@ -108,58 +108,8 @@ local.properties
 
 ## 🔨 PASO 4: ACTUALIZAR build.gradle.kts
 
-En `android/app/build.gradle.kts`, en la sección `android {}`, REEMPLAZA:
-
-### ENCONTRAR:
-```kotlin
-buildTypes {
-    release {
-        // TODO: Add your own signing config for the release build.
-        // Signing with the debug keys for now, so `flutter run --release` works.
-        signingConfig = signingConfigs.getByName("debug")
-    }
-}
-```
-
-### CAMBIAR POR:
-```kotlin
-signingConfigs {
-    release {
-        keyAlias = System.getenv("KEY_ALIAS") ?: "cartas_key"
-        keyPassword = System.getenv("KEY_PASSWORD") ?: ""
-        storeFile = file(System.getenv("STORE_FILE") ?: "key.jks")
-        storePassword = System.getenv("STORE_PASSWORD") ?: ""
-    }
-}
-
-buildTypes {
-    release {
-        signingConfig = signingConfigs.getByName("release")
-        
-        minifyEnabled false // Cambiar a true si quieres minificar
-        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-    }
-}
-```
-
-**Alternativa más segura - Carga de key.properties:**
-
-```kotlin
-def keystoreProperties = new Properties()
-def keystorePropertiesFile = rootProject.file('key.properties')
-if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
-}
-
-signingConfigs {
-    release {
-        keyAlias keystoreProperties['keyAlias']
-        keyPassword keystoreProperties['keyPassword']
-        storeFile file(keystoreProperties['storeFile'])
-        storePassword keystoreProperties['storePassword']
-    }
-}
-```
+Ya está hecho. `android/app/build.gradle.kts` lee `android/key.properties` y firma con `android/key.jks`.
+Sin `key.properties` se firma con la clave debug, que no sirve para Play Store.
 
 ---
 
