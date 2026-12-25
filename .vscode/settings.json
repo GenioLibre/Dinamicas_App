@@ -1,0 +1,7 @@
+{
+    "snyk.advanced.organization": "e75ae417-b7d7-4b77-9629-f6e5060a951d",
+    "snyk.advanced.autoSelectOrganization": true,
+    "chat.tools.terminal.autoApprove": {
+        "flutter": true
+    }
+}
