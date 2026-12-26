@@ -38,8 +38,8 @@ class BingoRoleSelection extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 _RoleTile(
-                  title: 'Narrador',
-                  description: 'Saca las cartas y cántalas para todos.',
+                  title: 'Moderador',
+                  description: 'Saca las cartas y mira las que ya salieron.',
                   picture: CardFan(
                     cards: cardsByNumber([53, 19, 16]),
                     cardWidth: 92,

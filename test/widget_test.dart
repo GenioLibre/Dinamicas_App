@@ -26,15 +26,15 @@ void main() {
     expect(bingoCards.map((c) => c.imagePath).toSet(), assets.toSet());
   });
 
-  testWidgets('El narrador canta una carta y avanza a la siguiente', (tester) async {
+  testWidgets('El moderador canta una carta y avanza a la siguiente', (tester) async {
     await tester.pumpWidget(const MyApp());
     await tester.scrollUntilVisible(find.text('Bingo Cristiano'), 200);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bingo Cristiano'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Narrador'), 200);
+    await tester.scrollUntilVisible(find.text('Moderador'), 200);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Narrador'));
+    await tester.tap(find.text('Moderador'));
     await tester.pumpAndSettle();
     expect(find.text('Carta 1 de ${bingoCards.length}'), findsOneWidget);
 
