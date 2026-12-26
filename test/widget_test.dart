@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:cartas_cristianas/main.dart';
 import 'package:cartas_cristianas/models/bingo_win.dart';
 import 'package:cartas_cristianas/models/card.dart';
+import 'package:cartas_cristianas/widgets/loteria_card.dart';
 
 void main() {
   testWidgets('Las cartas no se repiten y sus imágenes existen', (tester) async {
@@ -18,30 +19,36 @@ void main() {
 
   testWidgets('El narrador canta una carta y avanza a la siguiente', (tester) async {
     await tester.pumpWidget(const MyApp());
+    await tester.scrollUntilVisible(find.text('Bingo Cristiano'), 200);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Bingo Cristiano'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Narrador'), 200);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Narrador'));
     await tester.pumpAndSettle();
-    expect(find.text('1/${bingoCards.length}'), findsOneWidget);
+    expect(find.text('Carta 1 de ${bingoCards.length}'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Siguiente Carta'));
+    await tester.ensureVisible(find.text('Siguiente carta'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Siguiente Carta'));
+    await tester.tap(find.text('Siguiente carta'));
     await tester.pump();
-    expect(find.text('2/${bingoCards.length}'), findsOneWidget);
+    expect(find.text('Carta 2 de ${bingoCards.length}'), findsOneWidget);
   });
 
   testWidgets('El jugador puede marcar una carta', (tester) async {
     await tester.pumpWidget(const MyApp());
+    await tester.scrollUntilVisible(find.text('Bingo Cristiano'), 200);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Bingo Cristiano'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Jugador'));
     await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.check_circle), findsNothing);
+    expect(find.text('0 de 16 marcadas'), findsOneWidget);
 
-    await tester.tap(find.descendant(of: find.byType(GridView), matching: find.byType(Card)).first);
+    await tester.tap(find.descendant(of: find.byType(GridView), matching: find.byType(LoteriaCard)).first);
     await tester.pump();
-    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    expect(find.text('1 de 16 marcadas'), findsOneWidget);
   });
 
   test('Gana por fila, columna, diagonal y tablero completo', () {
@@ -65,12 +72,14 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const MyApp());
+    await tester.scrollUntilVisible(find.text('Bingo Cristiano'), 200);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Bingo Cristiano'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Jugador'));
     await tester.pumpAndSettle();
 
-    final cards = find.descendant(of: find.byType(GridView), matching: find.byType(Card));
+    final cards = find.descendant(of: find.byType(GridView), matching: find.byType(LoteriaCard));
     expect(cards, findsNWidgets(16));
     for (var i = 0; i < 16; i++) {
       await tester.tap(cards.at(i));
@@ -83,5 +92,11 @@ void main() {
     }
     expect(find.text(BingoWin.full.title), findsOneWidget);
     expect(find.text('Seguir jugando'), findsNothing);
+  });
+
+  test('Las casillas ganadoras son las de líneas completas', () {
+    expect(winningCells({0, 1, 2, 7}, 4), isEmpty);
+    expect(winningCells({0, 1, 2, 3, 7}, 4), {0, 1, 2, 3});
+    expect(winningCells({3, 6, 9, 12, 0}, 4), {3, 6, 9, 12});
   });
 }

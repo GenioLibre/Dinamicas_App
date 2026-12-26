@@ -64,3 +64,8 @@ final List<BingoCard> bingoCards = [
   BingoCard(number: 53, imagePath: 'assets/cartas/53_El_Centurion.webp', name: 'El Centurion'),
   BingoCard(number: 54, imagePath: 'assets/cartas/54_El_Rollo.webp', name: 'El Rollo'),
 ];
+
+/// Cartas por número, en el orden pedido. Omite las que no existan.
+List<BingoCard> cardsByNumber(List<int> numbers) => [
+  for (final n in numbers) ...bingoCards.where((c) => c.number == n),
+];

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
 import '../models/card.dart';
+import '../widgets/loteria_card.dart';
 
 class NarratorPage extends StatefulWidget {
   const NarratorPage({super.key});
@@ -44,8 +45,8 @@ class _NarratorPageState extends State<NarratorPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('¡Juego Finalizado!'),
-        content: const Text('Se acabaron todas las cartas.'),
+        title: const Text('¡Fin del juego!'),
+        content: const Text('Ya salieron todas las cartas.'),
         actions: [
           TextButton(
             onPressed: () {
@@ -56,7 +57,7 @@ class _NarratorPageState extends State<NarratorPage> {
                 _getNextCard();
               });
             },
-            child: const Text('Nuevo Juego'),
+            child: const Text('Nuevo juego'),
           ),
         ],
       ),
@@ -65,235 +66,117 @@ class _NarratorPageState extends State<NarratorPage> {
 
   @override
   Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Bingo - Narrador'),
-        centerTitle: true,
+        title: Text('Carta ${usedCardIndices.length} de ${bingoCards.length}'),
       ),
-      body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              const SizedBox(height: 16),
-
-              // Información de progreso
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.primary.withAlpha((0.1 * 255).round()),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Column(
-                      children: [
-                        const Text(
-                          'Cartas Cantadas',
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
-                        ),
-                        Text(
-                          '${usedCardIndices.length}/${bingoCards.length}',
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Container(
-                      width: 2,
-                      height: 40,
-                      color: Colors.grey,
-                    ),
-                    Column(
-                      children: [
-                        const Text(
-                          'Restantes',
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
-                        ),
-                        Text(
-                          '${bingoCards.length - usedCardIndices.length}',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 32),
-
-              // Carta actual grande
-              const Text(
-                'Carta Actual',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              AspectRatio(
-                aspectRatio: 2 / 3,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: Stack(
-                    fit: StackFit.expand,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) => SingleChildScrollView(
+                  child: Column(
                     children: [
-                      // Imagen ocupa todo
-                      Image.asset(
-                        currentCard.imagePath,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stack) => const Center(
-                          child: Icon(
-                            Icons.broken_image,
-                            size: 48,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ),
-
-                      // Barra inferior con nombre
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 14,
-                          ),
-                          color: Theme.of(context).colorScheme.primary,
-                          child: Text(
-                            currentCard.name,
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
+                      Container(
+                        height: (box.maxHeight - _historyHeight).clamp(280.0, 900.0),
+                        padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
+                        child: AspectRatio(
+                          aspectRatio: 0.61,
+                          child: AnimatedSwitcher(
+                            duration: still
+                                ? Duration.zero
+                                : const Duration(milliseconds: 380),
+                            switchInCurve: Curves.easeOutCubic,
+                            transitionBuilder: _dealCard,
+                            child: LoteriaCard(
+                              key: ValueKey(currentCard.number),
+                              card: currentCard,
+                              nameSize: 28,
+                              nameLines: 1,
                             ),
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ),
+                      _buildHistory(),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
-
-
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton.icon(
-                  onPressed: _getNextCard,
-                  icon: const Icon(Icons.arrow_forward),
-                  label: const Text('Siguiente Carta'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).colorScheme.primary,
-                    foregroundColor: Colors.white,
-                    textStyle: const TextStyle(fontSize: 18),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Historial de Cartas',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              cardHistory.isEmpty
-                  ? const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        'No hay cartas cantadas aún',
-                        style: TextStyle(color: Colors.grey),
-                      ),
-                    )
-                  : SizedBox(
-  height: 110,
-  child: ListView.builder(
-    scrollDirection: Axis.horizontal,
-    itemCount: cardHistory.length,
-    itemBuilder: (context, index) {
-      final card = cardHistory[index];
-
-      return Container(
-        width: 74,
-        margin: const EdgeInsets.only(right: 8),
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Column(
-          children: [
-            // Imagen: ocupa TODO el espacio disponible
-            Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Image.asset(
-                  card.imagePath,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  errorBuilder: (context, error, stack) => const Center(
-                    child: Icon(
-                      Icons.broken_image,
-                      size: 20,
-                      color: Colors.grey,
-                    ),
-                  ),
-                ),
-              ),
             ),
-
-            // Nombre: altura fija (NO empuja)
-            SizedBox(
-              height: 18,
-              child: Center(
-                child: Text(
-                  card.name,
-                  style: const TextStyle(fontSize: 10),
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: SizedBox(
+                width: double.infinity,
+                height: 60,
+                child: FilledButton(
+                  onPressed: _getNextCard,
+                  child: const Text('Siguiente carta'),
                 ),
               ),
             ),
           ],
         ),
-      );
-    },
-  ),
-),
+      ),
+    );
+  }
 
+  static const _historyHeight = 146.0;
 
-              const SizedBox(height: 12),
-              ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                icon: const Icon(Icons.arrow_back),
-                label: const Text('Atrás'),
+  /// La carta nueva cae sobre la mesa, encima de la anterior.
+  Widget _dealCard(Widget child, Animation<double> animation) {
+    return SlideTransition(
+      position: Tween(
+        begin: const Offset(0.9, -0.3),
+        end: Offset.zero,
+      ).animate(animation),
+      child: RotationTransition(
+        turns: Tween(begin: 0.06, end: 0.0).animate(animation),
+        child: FadeTransition(opacity: animation, child: child),
+      ),
+    );
+  }
+
+  Widget _buildHistory() {
+    final previous = cardHistory.skip(1).toList();
+    return SizedBox(
+      height: _historyHeight,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              previous.isEmpty
+                  ? 'Aquí verás las cartas que ya salieron'
+                  : 'Ya salieron',
+              textScaler: MediaQuery.textScalerOf(
+                context,
+              ).clamp(maxScaleFactor: 1.2),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+                color: Colors.white,
               ),
-              const SizedBox(height: 16),
-            ],
+            ),
           ),
-        ),
+          const SizedBox(height: 6),
+          Expanded(
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              itemCount: previous.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              itemBuilder: (_, index) => SizedBox(
+                width: 74,
+                child: LoteriaCard(card: previous[index], nameSize: 12),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

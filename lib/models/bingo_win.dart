@@ -29,3 +29,20 @@ Set<BingoWin> winsAt(int index, Set<int> marked, int size) {
       BingoWin.diagonal,
   };
 }
+
+/// Casillas que forman parte de alguna línea completa.
+Set<int> winningCells(Set<int> marked, int size) {
+  final range = Iterable<int>.generate(size);
+  final lines = [
+    for (final n in range) ...[
+      [for (final i in range) n * size + i],
+      [for (final i in range) i * size + n],
+    ],
+    [for (final i in range) i * size + i],
+    [for (final i in range) i * size + size - 1 - i],
+  ];
+  return {
+    for (final line in lines)
+      if (marked.containsAll(line)) ...line,
+  };
+}

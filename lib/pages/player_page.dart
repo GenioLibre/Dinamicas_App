@@ -4,6 +4,8 @@ import 'dart:math';
 
 import '../models/bingo_win.dart';
 import '../models/card.dart';
+import '../theme.dart';
+import '../widgets/loteria_card.dart';
 
 class PlayerPage extends StatefulWidget {
   const PlayerPage({super.key});
@@ -70,7 +72,7 @@ class _PlayerPageState extends State<PlayerPage> {
               Navigator.of(context).pop();
               _newGame();
             },
-            child: const Text('Nuevo Juego'),
+            child: const Text('Nuevo juego'),
           ),
           if (!wins.contains(BingoWin.full))
             FilledButton(
@@ -84,145 +86,92 @@ class _PlayerPageState extends State<PlayerPage> {
 
   @override
   Widget build(BuildContext context) {
+    final winning = winningCells(markedCards, gridSize);
     return Scaffold(
-      appBar: AppBar(title: const Text('Bingo - Jugador'), centerTitle: true),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            const SizedBox(height: 16),
-            const Text(
-              'Mi Tablero',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 24),
-            Expanded(
-              child: GridView.builder(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: gridSize,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
-                  childAspectRatio: 1024 / 1536,
-                ),
-                itemCount: playerCards.length,
-                itemBuilder: (context, index) {
-                  final card = playerCards[index];
-                  final isMarked = markedCards.contains(index);
-
-                  return GestureDetector(
-                    onTap: () => _toggleCard(index),
-                    child: Card(
-                      color: isMarked
-                          ? Theme.of(context).colorScheme.primary
-                          : Colors.white,
-                      margin: EdgeInsets.zero,
-                      elevation: 2,
-                      child: Stack(
-                        children: [
-                          // Imagen de la carta
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(6),
-                            child: Container(
-                              color: Colors.grey[200],
-                              child: AspectRatio(
-                                aspectRatio: 1024 / 1536,
-                                child: Container(
-                                  color: Colors.grey[200],
-                                  child: Image.asset(
-                                    playerCards[index].imagePath,
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stack) =>
-                                        Center(
-                                          child: Icon(
-                                            Icons.broken_image,
-                                            size: 32,
-                                            color: Colors.grey[400],
-                                          ),
-                                        ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          // Overlay cuando está marcado
-                          if (isMarked)
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(6),
-                                color: Theme.of(context).colorScheme.primary
-                                    .withAlpha((0.7 * 255).round()),
-                              ),
-                              child: const Center(
-                                child: Icon(
-                                  Icons.check_circle,
-                                  color: Colors.white,
-                                  size: 40,
-                                ),
-                              ),
-                            ),
-                          // Nombre de la carta en la parte inferior
-                          Positioned(
-                            bottom: 4,
-                            left: 6,
-                            right: 6,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 4,
-                                horizontal: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.primary
-                                    .withAlpha((0.45 * 255).round()),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                card.name,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                textAlign: TextAlign.center,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ),
-
-                          // (Número retirado según petición)
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                spacing: 8,
+      appBar: AppBar(title: const Text('Mi tablero')),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(10, 4, 10, 12),
+              child: Column(
                 children: [
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    icon: const Icon(Icons.arrow_back),
-                    label: const Text('Atrás'),
-                  ),
-                  ElevatedButton.icon(
-                    onPressed: _newGame,
-                    icon: const Icon(Icons.refresh),
-                    label: const Text('Nuevo Juego'),
+                  Expanded(child: _buildBoard(winning)),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '${markedCards.length} de ${playerCards.length} marcadas',
+                          style: const TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                      FilledButton.icon(
+                        onPressed: _newGame,
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Nuevo juego'),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-          ],
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _buildBoard(Set<int> winning) {
+    const gap = 6.0;
+    const padding = 8.0;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final gaps = gap * (gridSize - 1) + padding * 2;
+        final width = (box.maxWidth - gaps) / gridSize;
+        final height = max(1.0, (box.maxHeight - gaps) / gridSize);
+        // Llena la pantalla; si es muy baja, el tablero hace scroll.
+        final ratio = (width / height).clamp(0.54, 0.78);
+        return Center(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.tableDeep,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: GridView.builder(
+              shrinkWrap: true,
+              padding: const EdgeInsets.all(padding),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: gridSize,
+                crossAxisSpacing: gap,
+                mainAxisSpacing: gap,
+                childAspectRatio: ratio,
+              ),
+              itemCount: playerCards.length,
+              itemBuilder: (context, index) {
+                final marked = markedCards.contains(index);
+                return Semantics(
+                  button: true,
+                  selected: marked,
+                  child: GestureDetector(
+                    onTap: () => _toggleCard(index),
+                    child: LoteriaCard(
+                      card: playerCards[index],
+                      marked: marked,
+                      winning: winning.contains(index),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
     );
   }
 }
