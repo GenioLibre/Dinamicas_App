@@ -2,7 +2,7 @@
 
 ## 🔴 CAMBIO CRÍTICO NECESARIO
 
-Tu Bundle ID actual es: **com.example.cartasCristianas**
+Tu Bundle ID actual es: **com.dinamicascristianas.app**
 
 Este NO PUEDE usarse en App Store. Necesitas cambiarlo a un identificador único.
 
@@ -13,14 +13,14 @@ Este NO PUEDE usarse en App Store. Necesitas cambiarlo a un identificador único
 Elige un nombre de dominio que controles o crea uno único:
 
 **Opciones recomendadas:**
-- `com.cartascristianas.app` (si controlas cartascristianas.com)
+- `com.dinamicascristianas.app` (si controlas dinamicascristianas.com)
 - `com.iglesia.cartascristianas` (si es de una iglesia)
 - `io.github.usuario.cartascristianas` (si usas GitHub)
 - `com.tuempresa.cartascristianas` (si tienes empresa)
 
 **Ejemplo que usaremos:**
 ```
-com.cartascristianas.app
+com.dinamicascristianas.app
 ```
 
 ---
@@ -40,16 +40,16 @@ Necesitas cambiar en `ios/Runner.xcodeproj/project.pbxproj`:
 
 **Línea 371:** 
 ```
-PRODUCT_BUNDLE_IDENTIFIER = com.example.cartasCristianas;
+PRODUCT_BUNDLE_IDENTIFIER = com.dinamicascristianas.app;
 ```
 **Cambiar a:**
 ```
-PRODUCT_BUNDLE_IDENTIFIER = com.cartascristianas.app;
+PRODUCT_BUNDLE_IDENTIFIER = com.dinamicascristianas.app;
 ```
 
 **Línea 550 y 572:** (Cambiar igual)
 ```
-PRODUCT_BUNDLE_IDENTIFIER = com.cartascristianas.app;
+PRODUCT_BUNDLE_IDENTIFIER = com.dinamicascristianas.app;
 ```
 
 ---
@@ -66,7 +66,7 @@ PRODUCT_BUNDLE_IDENTIFIER = com.cartascristianas.app;
 6. Elige **"App"** → Click **"Continue"**
 7. Rellena:
    - **Description:** Cartas Cristianas
-   - **Bundle ID:** `com.cartascristianas.app` (Explicit)
+   - **Bundle ID:** `com.dinamicascristianas.app` (Explicit)
 8. **Capabilities:**
    - ✅ Game Center (opcional)
    - ✅ In-App Purchase (si tienes compras)
@@ -113,7 +113,7 @@ PRODUCT_BUNDLE_IDENTIFIER = com.cartascristianas.app;
 3. Target **Runner** → Tab **Signing & Capabilities**
 4. En **Team**, selecciona tu equipo Apple Developer
 5. Verifica que **Automatically manage signing** esté activado
-6. Bundle ID debe mostrar: `com.cartascristianas.app`
+6. Bundle ID debe mostrar: `com.dinamicascristianas.app`
 
 ---
 
@@ -124,7 +124,7 @@ PRODUCT_BUNDLE_IDENTIFIER = com.cartascristianas.app;
 3. **Create a new app:**
    - **Platform:** iOS
    - **Name:** Cartas Cristianas
-   - **Bundle ID:** com.cartascristianas.app
+   - **Bundle ID:** com.dinamicascristianas.app
    - **SKU:** CARTASCRISTIANAS2026 (o único)
    - **User Access:** Selecciona acceso
 4. Click **"Create"**
@@ -177,7 +177,7 @@ Completa en App Store Connect:
 
 ```
 CONFIGURACIÓN:
-- [ ] Bundle ID cambiado de com.example a com.cartascristianas.app
+- [ ] Bundle ID cambiado de com.example a com.dinamicascristianas.app
 - [ ] Bundle ID registrado en Apple Developer
 - [ ] Distribution Certificate creado
 - [ ] Provisioning Profile para App Store descargado
@@ -214,7 +214,7 @@ REVIEW:
 | Personal | `com.nombreapellido.cartascristianas` |
 | Iglesia | `com.iglesia.nombre.cartascristianas` |
 | Empresa | `com.miempresa.cartascristianas` |
-| Dominio | `com.cartascristianas.app` |
+| Dominio | `com.dinamicascristianas.app` |
 | GitHub | `io.github.usuario.cartascristianas` |
 
 ---

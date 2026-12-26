@@ -6,8 +6,8 @@ Tu proyecto ha sido **configurado automáticamente** para publicarse en Google P
 
 ### 1. ✅ Cambios en `android/app/build.gradle.kts`
 ```kotlin
-namespace = "com.cartascristianas.app"          ✅ Actualizado
-applicationId = "com.cartascristianas.app"      ✅ Actualizado
+namespace = "com.dinamicascristianas.app"          ✅ Actualizado
+applicationId = "com.dinamicascristianas.app"      ✅ Actualizado
 
 signingConfigs {
     release {
@@ -157,7 +157,7 @@ Si necesitas más detalles, consulta estos archivos en tu proyecto:
 ## ❓ PREGUNTAS FRECUENTES
 
 ### ¿Puedo cambiar el Application ID después?
-❌ **NO**. Una vez publicado, es fijo para siempre. Ahora es el momento de verificar: **`com.cartascristianas.app`** ✅
+❌ **NO**. Una vez publicado, es fijo para siempre. Ahora es el momento de verificar: **`com.dinamicascristianas.app`** ✅
 
 ¿Quieres cambiar a otro ID? Dímelo ahora y lo cambio.
 

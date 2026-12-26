@@ -2,7 +2,7 @@
 
 ## 📋 RESUMEN RÁPIDO
 
-Tu Application ID ha sido cambiado a: **`com.cartascristianas.app`** ✅
+Tu Application ID ha sido cambiado a: **`com.dinamicascristianas.app`** ✅
 
 ```
 ESTADO ACTUAL:
@@ -159,7 +159,7 @@ version: 1.0.0+1
 ### Bundle ID de tu app
 **Archivo:** `android/app/build.gradle.kts`
 ```kotlin
-applicationId = "com.cartascristianas.app"
+applicationId = "com.dinamicascristianas.app"
 ```
 
 ⚠️ **IMPORTANTE:** No puedes cambiar esto después de publicar

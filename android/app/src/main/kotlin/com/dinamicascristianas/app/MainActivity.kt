@@ -1,4 +1,4 @@
-package com.cartascristianas.app
+package com.dinamicascristianas.app
 
 import io.flutter.embedding.android.FlutterActivity
 

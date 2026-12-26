@@ -11,10 +11,10 @@
 
 ## 📋 PASO 1: CAMBIAR APPLICATION ID
 
-Tu ID actual: `com.example.cartas_cristianas` → Necesita cambiar a uno único
+Tu ID actual: `com.dinamicascristianas.app` → Necesita cambiar a uno único
 
 ### Recomendaciones de Application ID:
-- `com.cartascristianas.app` ✅ (si controlas el dominio)
+- `com.dinamicascristianas.app` ✅ (si controlas el dominio)
 - `com.tucompania.cartascristianas`
 - `io.github.usuario.cartascristianas`
 - Debe ser único en Google Play Store
@@ -26,7 +26,7 @@ Tu ID actual: `com.example.cartas_cristianas` → Necesita cambiar a uno único
 #### Archivo 1: `android/app/build.gradle.kts`
 ```kotlin
 defaultConfig {
-    applicationId = "com.cartascristianas.app"  // ← CAMBIAR AQUÍ
+    applicationId = "com.dinamicascristianas.app"  // ← CAMBIAR AQUÍ
     minSdk = flutter.minSdkVersion
     targetSdk = flutter.targetSdkVersion
     versionCode = flutter.versionCode
@@ -37,7 +37,7 @@ defaultConfig {
 #### Archivo 2: `android/app/src/main/AndroidManifest.xml`
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.cartascristianas.app">  <!-- CAMBIAR AQUÍ -->
+    package="com.dinamicascristianas.app">  <!-- CAMBIAR AQUÍ -->
 ```
 
 ---
@@ -333,7 +333,7 @@ flutter build appbundle --release
 
 ## ⏭️ PRÓXIMOS PASOS
 
-1. ✏️ Decide tu Application ID (ej: com.cartascristianas.app)
+1. ✏️ Decide tu Application ID (ej: com.dinamicascristianas.app)
 2. 🔐 Genera certificado y key.properties
 3. 🔨 Actualiza build.gradle.kts con la firma
 4. 🏗️ Genera build: `flutter build appbundle --release`
