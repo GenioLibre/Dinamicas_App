@@ -6,6 +6,7 @@ abstract final class SavedGame {
   static const _drawn = 'bingo.moderador.cartas';
   static const _board = 'bingo.jugador.tablero';
   static const _marked = 'bingo.jugador.marcadas';
+  static const _usedWords = 'charada.palabras';
 
   static SharedPreferences? _prefs;
 
@@ -29,6 +30,11 @@ abstract final class SavedGame {
   /// Casillas marcadas del tablero.
   static List<int> get marked => _read(_marked);
   static set marked(List<int> cells) => _write(_marked, cells);
+
+  /// Palabras de Charada que ya salieron.
+  static Set<String> get usedWords => {...?_prefs?.getStringList(_usedWords)};
+  static set usedWords(Set<String> words) =>
+      _prefs?.setStringList(_usedWords, words.toList());
 
   static List<int> _read(String key) => [
     for (final value in _prefs?.getStringList(key) ?? const <String>[])

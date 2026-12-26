@@ -109,17 +109,6 @@ void main() {
     expect(winningCells({3, 6, 9, 12, 0}, 4), {3, 6, 9, 12});
   });
 
-  testWidgets('Charada sale en el menú pero aún no se abre', (tester) async {
-    await tester.pumpWidget(const MyApp());
-    await tester.scrollUntilVisible(find.text('Charada'), 200);
-    await tester.pumpAndSettle();
-    expect(find.text('Próximamente'), findsOneWidget);
-
-    await tester.tap(find.text('Charada'));
-    await tester.pumpAndSettle();
-    expect(find.text('Próximamente'), findsOneWidget);
-  });
-
   testWidgets('Los nombres caben en el tablero de un teléfono de 360', (tester) async {
     for (final card in bingoCards) {
       await tester.pumpWidget(

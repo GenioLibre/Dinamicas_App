@@ -3,6 +3,7 @@ import '../models/card.dart';
 import '../theme.dart';
 import '../widgets/loteria_card.dart';
 import 'bingo_role_selection.dart';
+import 'charades_setup_page.dart';
 import 'printables_page.dart';
 
 class GameEntry {
@@ -10,14 +11,14 @@ class GameEntry {
   final String description;
   final List<int> cover; // Números de las cartas de portada
   final Color color;
-  final WidgetBuilder? builder; // null: próximamente
+  final WidgetBuilder builder;
 
   const GameEntry({
     required this.title,
     required this.description,
     required this.cover,
     required this.color,
-    this.builder,
+    required this.builder,
   });
 }
 
@@ -30,11 +31,12 @@ final List<GameEntry> games = [
     color: AppColors.chip,
     builder: (_) => const BingoRoleSelection(),
   ),
-  const GameEntry(
+  GameEntry(
     title: 'Charada',
-    description: 'Actúa la carta sin hablar para que tu equipo la adivine.',
+    description: 'Actúa sin hablar para que tu equipo adivine.',
     cover: [4, 5, 33, 26],
     color: AppColors.charades,
+    builder: (_) => const CharadesSetupPage(),
   ),
 ];
 
@@ -125,7 +127,6 @@ class _GameTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final builder = game.builder;
     return Card(
       color: game.color,
       elevation: 0,
@@ -133,11 +134,9 @@ class _GameTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: InkWell(
-        onTap: builder == null
-            ? null
-            : () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: builder)),
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: game.builder)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -164,21 +163,13 @@ class _GameTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 4,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(
-                        game.title,
-                        style: const TextStyle(
-                          fontFamily: displayFont,
-                          fontSize: 26,
-                          color: Colors.white,
-                        ),
-                      ),
-                      if (builder == null) const _ComingSoon(),
-                    ],
+                  Text(
+                    game.title,
+                    style: const TextStyle(
+                      fontFamily: displayFont,
+                      fontSize: 26,
+                      color: Colors.white,
+                    ),
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -194,29 +185,6 @@ class _GameTile extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ComingSoon extends StatelessWidget {
-  const _ComingSoon();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: const Text(
-        'Próximamente',
-        style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w700,
-          color: AppColors.charades,
         ),
       ),
     );

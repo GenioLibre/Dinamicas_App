@@ -39,6 +39,10 @@ dependencies:
   # 4.8 en adelante no compila con el archive que exige pdf 3.12.
   image: '>=4.7.2 <4.8.0'
   shared_preferences: ^2.5.5
+  audioplayers: ^6.7.1
+  # Las siguientes versiones usan código nativo (jni) que complica compilar.
+  path_provider_android: '<2.3.0'
+  path_provider_foundation: '<2.5.0'
 
 dev_dependencies:
   flutter_test:
@@ -70,6 +74,7 @@ flutter:
 
   assets:
     - assets/cartas/
+    - assets/sonidos/
 
   fonts:
     - family: BricolageDisplay

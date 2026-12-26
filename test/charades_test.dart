@@ -1,0 +1,176 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:cartas_cristianas/charades/bell.dart';
+import 'package:cartas_cristianas/charades/match.dart';
+import 'package:cartas_cristianas/charades/words.dart';
+import 'package:cartas_cristianas/main.dart';
+import 'package:cartas_cristianas/models/saved_game.dart';
+
+List<String> get _allWords => [
+  for (final category in charadesCategories) ...[
+    ...category.easy,
+    ...category.hard,
+  ],
+];
+
+void main() {
+  var rings = 0;
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await SavedGame.init();
+    rings = 0;
+    ringBell = () async => rings++;
+  });
+
+  test(
+    'Hay 240 palabras, 20 fáciles y 20 difíciles por categoría, sin repetir',
+    () {
+      for (final category in charadesCategories) {
+        expect(category.easy.length, 20, reason: category.title);
+        expect(category.hard.length, 20, reason: category.title);
+      }
+      expect(_allWords.map((w) => w.toLowerCase()).toSet().length, 240);
+    },
+  );
+
+  test(
+    'El mazo respeta categoría y dificultad, y no repite hasta agotarse',
+    () {
+      final category = charadesCategories.first;
+      final first = WordDeck([category], CharadesLevel.easy);
+      final half = {for (var i = 0; i < 10; i++) first.next()};
+      // Otra partida sigue con las que faltan.
+      final second = WordDeck([category], CharadesLevel.easy);
+      final rest = {for (var i = 0; i < 10; i++) second.next()};
+      expect({...half, ...rest}, category.easy.toSet());
+      // Agotadas, vuelve a empezar.
+      expect(category.easy, contains(second.next()));
+      expect(SavedGame.usedWords.length, 1);
+    },
+  );
+
+  test('Los turnos rotan tres rondas y el marcador decide', () {
+    final match = CharadesMatch(2);
+    for (var turn = 0; turn < 6; turn++) {
+      expect(match.round, turn ~/ 2 + 1);
+      expect(match.team, CharadesTeam.values[turn % 2]);
+      expect(match.lastTurn, turn == 5);
+      match.finishTurn([
+        TurnWord('a', guessed: true),
+        TurnWord('b', guessed: turn == 1),
+      ]);
+    }
+    expect(match.finished, isTrue);
+    expect(match.scores, [3, 4]);
+    expect(match.winners, [CharadesTeam.blue]);
+  });
+
+  test('Mismo puntaje es empate', () {
+    final match = CharadesMatch(3);
+    expect(match.winners.length, 3);
+  });
+
+  Future<void> openGame(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MyApp());
+    await tester.scrollUntilVisible(find.text('Charada'), 200);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Charada'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Empezar'));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> runOut(WidgetTester tester) async {
+    for (var i = 0; i < 60; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Una partida completa, de principio a fin', (tester) async {
+    await openGame(tester);
+    for (var turn = 0; turn < 6; turn++) {
+      expect(find.text('Ronda ${turn ~/ 2 + 1} de 3'), findsOneWidget);
+      await tester.tap(find.text('Empezar turno'));
+      await tester.pump();
+      if (turn.isEven) {
+        await tester.tap(find.text('Adivinaron'));
+        await tester.pump();
+      }
+      await tester.tap(find.text('Pasar'));
+      await runOut(tester);
+      expect(find.text(turn.isEven ? '1 punto' : '0 puntos'), findsOneWidget);
+      await tester.tap(
+        find.text(turn == 5 ? 'Ver resultado' : 'Siguiente equipo'),
+      );
+      await tester.pumpAndSettle();
+    }
+    expect(rings, 6);
+    expect(find.text('¡Gana el\nEquipo Rojo!'), findsOneWidget);
+
+    await tester.tap(find.text('Jugar otra vez'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ronda 1 de 3'), findsOneWidget);
+  });
+
+  testWidgets('Se corrige una palabra al revisar el turno', (tester) async {
+    await openGame(tester);
+    await tester.tap(find.text('Empezar turno'));
+    await tester.pump();
+    await runOut(tester);
+    expect(find.text('0 puntos'), findsOneWidget);
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.pump();
+    expect(find.text('1 punto'), findsOneWidget);
+  });
+
+  testWidgets('La pausa detiene el reloj y esconde la palabra', (tester) async {
+    await openGame(tester);
+    await tester.tap(find.text('Empezar turno'));
+    await tester.pump(const Duration(seconds: 5));
+    final word = SavedGame.usedWords.single;
+    expect(find.text(word), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Pausar'));
+    await tester.pump(const Duration(seconds: 90));
+    expect(find.text('55'), findsOneWidget);
+    expect(find.text(word), findsNothing);
+
+    await tester.tap(find.text('Seguir'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('54'), findsOneWidget);
+    expect(find.text(word), findsOneWidget);
+  });
+
+  testWidgets('Salir a medias pide confirmación', (tester) async {
+    await openGame(tester);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('¿Salir?'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Empezar turno'), findsOneWidget);
+  });
+
+  testWidgets('Sin categorías no se puede empezar', (tester) async {
+    await openGame(tester);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Salir'));
+    await tester.pumpAndSettle();
+    for (final category in charadesCategories) {
+      await tester.ensureVisible(find.text(category.title));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(category.title));
+      await tester.pumpAndSettle();
+    }
+    final button = find.widgetWithText(FilledButton, 'Elige una categoría');
+    expect(tester.widget<FilledButton>(button).onPressed, isNull);
+  });
+}
