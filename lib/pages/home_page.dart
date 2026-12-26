@@ -3,6 +3,7 @@ import '../models/card.dart';
 import '../theme.dart';
 import '../widgets/loteria_card.dart';
 import 'bingo_role_selection.dart';
+import 'printables_page.dart';
 
 class GameEntry {
   final String title;
@@ -79,6 +80,35 @@ class HomePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 for (final game in games) _GameTile(game: game),
+                const SizedBox(height: 2),
+                Material(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(18),
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+                    leading: const Icon(
+                      Icons.print,
+                      size: 30,
+                      color: AppColors.ink,
+                    ),
+                    title: const Text(
+                      'Imprimibles',
+                      style: TextStyle(fontFamily: displayFont, fontSize: 20),
+                    ),
+                    subtitle: const Text(
+                      'Tableros y cartas para jugar en papel.',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const PrintablesPage()),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -105,7 +135,9 @@ class _GameTile extends StatelessWidget {
       child: InkWell(
         onTap: builder == null
             ? null
-            : () => Navigator.of(context).push(MaterialPageRoute(builder: builder)),
+            : () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: builder)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
