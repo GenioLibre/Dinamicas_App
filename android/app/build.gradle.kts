@@ -56,7 +56,6 @@ android {
         release {
             // Sin key.properties se firma con la clave debug: sirve para probar, no para Play Store.
             signingConfig = signingConfigs.getByName(if (hasKeystore) "release" else "debug")
-            isMinifyEnabled = false
         }
     }
 }
