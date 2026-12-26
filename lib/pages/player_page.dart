@@ -4,7 +4,9 @@ import 'dart:math';
 
 import '../models/bingo_win.dart';
 import '../models/card.dart';
+import '../models/saved_game.dart';
 import '../theme.dart';
+import '../widgets/confirm_new_game.dart';
 import '../widgets/loteria_card.dart';
 
 class PlayerPage extends StatefulWidget {
@@ -22,15 +24,18 @@ class _PlayerPageState extends State<PlayerPage> {
   @override
   void initState() {
     super.initState();
-    _generatePlayerCards();
-    markedCards = {};
+    playerCards = cardsByNumber(SavedGame.board);
+    markedCards = SavedGame.marked.toSet();
+    if (playerCards.length != gridSize * gridSize) _dealBoard();
   }
 
-  void _generatePlayerCards() {
-    // Seleccionar cartas aleatorias para el jugador
-    final random = Random();
-    final shuffled = List<BingoCard>.from(bingoCards)..shuffle(random);
-    playerCards = shuffled.take(gridSize * gridSize).toList();
+  void _dealBoard() {
+    playerCards = (List.of(
+      bingoCards,
+    )..shuffle()).take(gridSize * gridSize).toList();
+    markedCards = {};
+    SavedGame.board = [for (final card in playerCards) card.number];
+    SavedGame.marked = [];
   }
 
   void _toggleCard(int index) {
@@ -41,16 +46,22 @@ class _PlayerPageState extends State<PlayerPage> {
         markedCards.add(index);
       }
     });
+    SavedGame.marked = markedCards.toList();
 
     final wins = winsAt(index, markedCards, gridSize);
     if (wins.isNotEmpty) _showWinDialog(wins);
   }
 
-  void _newGame() {
-    setState(() {
-      markedCards.clear();
-      _generatePlayerCards();
-    });
+  void _newGame() => setState(_dealBoard);
+
+  Future<void> _askNewGame() async {
+    final confirmed =
+        markedCards.isEmpty ||
+        await confirmNewGame(
+          context,
+          'Se borrarán tus marcas y recibirás otro tablero.',
+        );
+    if (confirmed && mounted) _newGame();
   }
 
   void _showWinDialog(Set<BingoWin> wins) {
@@ -112,7 +123,7 @@ class _PlayerPageState extends State<PlayerPage> {
                         ),
                       ),
                       FilledButton.icon(
-                        onPressed: _newGame,
+                        onPressed: _askNewGame,
                         icon: const Icon(Icons.refresh),
                         label: const Text('Nuevo juego'),
                       ),

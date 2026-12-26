@@ -38,6 +38,7 @@ dependencies:
   printing: ^5.14.3
   # 4.8 en adelante no compila con el archive que exige pdf 3.12.
   image: '>=4.7.2 <4.8.0'
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:

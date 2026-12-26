@@ -60,11 +60,16 @@ class LoteriaCard extends StatelessWidget {
                           excludeFromSemantics: true,
                           errorBuilder: (_, _, _) => const ColoredBox(
                             color: AppColors.surface,
-                            child: Icon(Icons.broken_image, color: AppColors.inkSoft),
+                            child: Icon(
+                              Icons.broken_image,
+                              color: AppColors.inkSoft,
+                            ),
                           ),
                         ),
                       ),
-                      Center(child: _Chip(visible: marked, size: width * 0.6)),
+                      Center(
+                        child: _Chip(visible: marked, size: width * 0.6),
+                      ),
                     ],
                   ),
                 ),
@@ -73,7 +78,10 @@ class LoteriaCard extends StatelessWidget {
                     height: scaler.scale(nameSize) * (nameLines + 0.5),
                     child: Center(
                       child: nameLines == 1
-                          ? FittedBox(fit: BoxFit.scaleDown, child: _name(scaler))
+                          ? FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: _name(scaler),
+                            )
                           : _name(scaler),
                     ),
                   ),

@@ -1,0 +1,41 @@
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Partida guardada en el teléfono. Si el guardado falla, se juega igual sin él.
+abstract final class SavedGame {
+  static const _drawn = 'bingo.moderador.cartas';
+  static const _board = 'bingo.jugador.tablero';
+  static const _marked = 'bingo.jugador.marcadas';
+
+  static SharedPreferences? _prefs;
+
+  /// Llamar una vez antes de abrir la app.
+  static Future<void> init() async {
+    try {
+      _prefs = await SharedPreferences.getInstance();
+    } catch (error) {
+      debugPrint('Sin guardado: $error');
+    }
+  }
+
+  /// Números de las cartas que ya salieron, la más reciente primero.
+  static List<int> get drawn => _read(_drawn);
+  static set drawn(List<int> numbers) => _write(_drawn, numbers);
+
+  /// Números de las cartas del tablero, en orden.
+  static List<int> get board => _read(_board);
+  static set board(List<int> numbers) => _write(_board, numbers);
+
+  /// Casillas marcadas del tablero.
+  static List<int> get marked => _read(_marked);
+  static set marked(List<int> cells) => _write(_marked, cells);
+
+  static List<int> _read(String key) => [
+    for (final value in _prefs?.getStringList(key) ?? const <String>[])
+      ?int.tryParse(value),
+  ];
+
+  static void _write(String key, List<int> values) {
+    _prefs?.setStringList(key, [for (final value in values) '$value']);
+  }
+}

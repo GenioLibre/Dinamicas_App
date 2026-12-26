@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
 import '../models/card.dart';
+import '../models/saved_game.dart';
 import '../theme.dart';
+import '../widgets/confirm_new_game.dart';
 import '../widgets/loteria_card.dart';
 
 class NarratorPage extends StatefulWidget {
@@ -12,34 +14,45 @@ class NarratorPage extends StatefulWidget {
 }
 
 class _NarratorPageState extends State<NarratorPage> {
-  late BingoCard currentCard;
-  late Set<int> usedCardIndices;
+  /// Cartas que ya salieron, la más reciente primero.
   late List<BingoCard> cardHistory;
+
+  BingoCard get currentCard => cardHistory.first;
 
   @override
   void initState() {
     super.initState();
-    usedCardIndices = {};
-    cardHistory = [];
-    _getNextCard();
+    cardHistory = cardsByNumber(SavedGame.drawn);
+    if (cardHistory.isEmpty) _drawCard();
+  }
+
+  void _drawCard() {
+    final left = bingoCards.where((c) => !cardHistory.contains(c)).toList();
+    cardHistory.insert(0, left[Random().nextInt(left.length)]);
+    SavedGame.drawn = [for (final card in cardHistory) card.number];
   }
 
   void _getNextCard() {
-    if (usedCardIndices.length >= bingoCards.length) {
+    if (cardHistory.length >= bingoCards.length) {
       _showGameOverDialog();
       return;
     }
+    setState(_drawCard);
+  }
 
-    int randomIndex;
-    do {
-      randomIndex = Random().nextInt(bingoCards.length);
-    } while (usedCardIndices.contains(randomIndex));
-
+  void _newGame() {
     setState(() {
-      usedCardIndices.add(randomIndex);
-      currentCard = bingoCards[randomIndex];
-      cardHistory.insert(0, currentCard);
+      cardHistory.clear();
+      _drawCard();
     });
+  }
+
+  Future<void> _askNewGame() async {
+    final confirmed = await confirmNewGame(
+      context,
+      'Se borrará el historial de cartas de esta partida.',
+    );
+    if (confirmed && mounted) _newGame();
   }
 
   void _showGameOverDialog() {
@@ -52,11 +65,7 @@ class _NarratorPageState extends State<NarratorPage> {
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
-              setState(() {
-                usedCardIndices.clear();
-                cardHistory.clear();
-                _getNextCard();
-              });
+              _newGame();
             },
             child: const Text('Nuevo juego'),
           ),
@@ -70,7 +79,14 @@ class _NarratorPageState extends State<NarratorPage> {
     final still = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('Carta ${usedCardIndices.length} de ${bingoCards.length}'),
+        title: Text('Carta ${cardHistory.length} de ${bingoCards.length}'),
+        actions: [
+          IconButton(
+            tooltip: 'Nuevo juego',
+            onPressed: _askNewGame,
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
       ),
       body: SafeArea(
         child: Column(
@@ -81,7 +97,10 @@ class _NarratorPageState extends State<NarratorPage> {
                   child: Column(
                     children: [
                       Container(
-                        height: (box.maxHeight - _historyHeight).clamp(280.0, 900.0),
+                        height: (box.maxHeight - _historyHeight).clamp(
+                          280.0,
+                          900.0,
+                        ),
                         padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
                         child: AspectRatio(
                           aspectRatio: 0.61,

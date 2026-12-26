@@ -75,7 +75,8 @@ class _RoleTile extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: page)),
+        onTap: () =>
+            Navigator.of(context).push(MaterialPageRoute(builder: page)),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
           child: Column(
