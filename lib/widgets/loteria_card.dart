@@ -15,7 +15,7 @@ class LoteriaCard extends StatelessWidget {
   const LoteriaCard({
     super.key,
     required this.card,
-    this.nameSize = 13,
+    this.nameSize = 13.5,
     this.nameLines = 2,
     this.showName = true,
     this.marked = false,
@@ -36,7 +36,7 @@ class LoteriaCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(frame + 2),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x59051838),
+                color: Color(0x33101828),
                 offset: Offset(0, 3),
                 blurRadius: 5,
               ),
@@ -59,8 +59,8 @@ class LoteriaCard extends StatelessWidget {
                           cacheWidth: pixels.clamp(1, 1024),
                           excludeFromSemantics: true,
                           errorBuilder: (_, _, _) => const ColoredBox(
-                            color: AppColors.sky,
-                            child: Icon(Icons.broken_image, color: AppColors.table),
+                            color: AppColors.surface,
+                            child: Icon(Icons.broken_image, color: AppColors.inkSoft),
                           ),
                         ),
                       ),
@@ -94,7 +94,9 @@ class LoteriaCard extends StatelessWidget {
     style: TextStyle(
       fontSize: nameSize,
       height: 1,
-      fontWeight: FontWeight.w800,
+      fontFamily: 'BricolageCondensed',
+      letterSpacing: 0,
+      fontWeight: FontWeight.w700,
       color: AppColors.ink,
     ),
   );

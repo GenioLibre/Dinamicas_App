@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
 import '../models/card.dart';
+import '../theme.dart';
 import '../widgets/loteria_card.dart';
 
 class NarratorPage extends StatefulWidget {
@@ -159,7 +160,7 @@ class _NarratorPageState extends State<NarratorPage> {
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
-                color: Colors.white,
+                color: AppColors.ink,
               ),
             ),
           ),

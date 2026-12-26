@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Cartas Cristianas',
+      title: 'Dinámicas Cristianas',
       theme: buildTheme(),
       home: const HomePage(),
     );

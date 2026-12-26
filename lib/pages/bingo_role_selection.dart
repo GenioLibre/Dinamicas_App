@@ -26,7 +26,7 @@ class BingoRoleSelection extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w500,
-                    color: Colors.white,
+                    color: AppColors.ink,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -71,7 +71,7 @@ class _RoleTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.tableDeep,
+      color: AppColors.surface,
       borderRadius: BorderRadius.circular(12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -87,7 +87,7 @@ class _RoleTile extends StatelessWidget {
                 style: const TextStyle(
                   fontFamily: displayFont,
                   fontSize: 28,
-                  color: Colors.white,
+                  color: AppColors.ink,
                 ),
               ),
               const SizedBox(height: 2),
@@ -97,7 +97,7 @@ class _RoleTile extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
-                  color: AppColors.sky,
+                  color: AppColors.inkSoft,
                 ),
               ),
             ],

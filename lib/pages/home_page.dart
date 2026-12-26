@@ -8,13 +8,15 @@ class GameEntry {
   final String title;
   final String description;
   final List<int> cover; // Números de las cartas de portada
-  final WidgetBuilder builder;
+  final Color color;
+  final WidgetBuilder? builder; // null: próximamente
 
   const GameEntry({
     required this.title,
     required this.description,
     required this.cover,
-    required this.builder,
+    required this.color,
+    this.builder,
   });
 }
 
@@ -24,7 +26,14 @@ final List<GameEntry> games = [
     title: 'Bingo Cristiano',
     description: 'Canta las cartas bíblicas y completa tu tablero.',
     cover: [28, 3, 10, 12],
+    color: AppColors.chip,
     builder: (_) => const BingoRoleSelection(),
+  ),
+  const GameEntry(
+    title: 'Charada',
+    description: 'Actúa la carta sin hablar para que tu equipo la adivine.',
+    cover: [4, 5, 33, 26],
+    color: AppColors.charades,
   ),
 ];
 
@@ -45,27 +54,27 @@ class HomePage extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: CardFan(
                     cards: cardsByNumber([47, 2, 1, 9, 26]),
-                    cardWidth: 112,
+                    cardWidth: 100,
                   ),
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Cartas\nCristianas',
+                  'Dinámicas\nCristianas',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: displayFont,
                     fontSize: 46,
-                    height: 1.02,
-                    color: Colors.white,
+                    height: 1,
+                    color: AppColors.ink,
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 24),
                 const Text(
                   'Elige un juego',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w500,
-                    color: Colors.white,
+                    color: AppColors.ink,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -86,19 +95,22 @@ class _GameTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final builder = game.builder;
     return Card(
+      color: game.color,
+      elevation: 0,
       margin: const EdgeInsets.only(bottom: 14),
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: InkWell(
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: game.builder),
-        ),
+        onTap: builder == null
+            ? null
+            : () => Navigator.of(context).push(MaterialPageRoute(builder: builder)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(
-              height: 112,
+              height: 100,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -107,6 +119,7 @@ class _GameTile extends StatelessWidget {
                       child: Image.asset(
                         card.imagePath,
                         fit: BoxFit.cover,
+                        alignment: const Alignment(0, -0.5),
                         cacheWidth: 400,
                         excludeFromSemantics: true,
                       ),
@@ -115,27 +128,63 @@ class _GameTile extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    game.title,
-                    style: const TextStyle(fontFamily: displayFont, fontSize: 24),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        game.title,
+                        style: const TextStyle(
+                          fontFamily: displayFont,
+                          fontSize: 26,
+                          color: Colors.white,
+                        ),
+                      ),
+                      if (builder == null) const _ComingSoon(),
+                    ],
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 2),
                   Text(
                     game.description,
                     style: const TextStyle(
-                      fontSize: 18,
-                      height: 1.2,
+                      fontSize: 16,
+                      height: 1.25,
                       fontWeight: FontWeight.w500,
+                      color: Colors.white,
                     ),
                   ),
                 ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ComingSoon extends StatelessWidget {
+  const _ComingSoon();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: const Text(
+        'Próximamente',
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w700,
+          color: AppColors.charades,
         ),
       ),
     );

@@ -107,7 +107,7 @@ class _PlayerPageState extends State<PlayerPage> {
                           style: const TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.w500,
-                            color: Colors.white,
+                            color: AppColors.ink,
                           ),
                         ),
                       ),
@@ -140,7 +140,7 @@ class _PlayerPageState extends State<PlayerPage> {
         return Center(
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: AppColors.tableDeep,
+              color: AppColors.surface,
               borderRadius: BorderRadius.circular(12),
             ),
             child: GridView.builder(
