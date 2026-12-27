@@ -7,6 +7,7 @@ import 'package:image/image.dart' as img;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../l10n/l10n.dart';
 import '../models/card.dart';
 
 const boardColumns = 4;
@@ -28,11 +29,13 @@ List<List<BingoCard>> randomBoards(int count, {Random? random}) {
 /// PDF con un tablero por página.
 Future<Uint8List> boardsPdf(
   List<List<BingoCard>> boards,
-  PdfPageFormat paper, {
+  PdfPageFormat paper,
+  AppLocalizations l10n, {
   void Function(double progress)? onProgress,
 }) async {
   final kit = await _PrintKit.load(
     {for (final board in boards) ...board},
+    l10n: l10n,
     imageWidth: 460,
     onProgress: onProgress,
   );
@@ -47,8 +50,8 @@ Future<Uint8List> boardsPdf(
             pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
-                pw.Text('Bingo Cristiano', style: kit.titleStyle),
-                pw.Text('Tablero ${index + 1}', style: kit.nameStyle(12)),
+                pw.Text(l10n.bingoTitle, style: kit.titleStyle),
+                pw.Text(l10n.boardNumber(index + 1), style: kit.nameStyle(12)),
               ],
             ),
             pw.SizedBox(height: 8),
@@ -70,13 +73,15 @@ Future<Uint8List> boardsPdf(
 
 /// PDF con todas las cartas para recortar, nueve por página.
 Future<Uint8List> allCardsPdf(
-  PdfPageFormat paper, {
+  PdfPageFormat paper,
+  AppLocalizations l10n, {
   void Function(double progress)? onProgress,
 }) async {
   const columns = 3;
   const rows = 3;
   final kit = await _PrintKit.load(
     bingoCards,
+    l10n: l10n,
     imageWidth: 640,
     onProgress: onProgress,
   );
@@ -137,11 +142,13 @@ class _PrintKit {
   final Map<int, pw.MemoryImage> _images;
   final pw.Font _display;
   final pw.Font _condensed;
+  final AppLocalizations _l10n;
 
-  _PrintKit(this._images, this._display, this._condensed);
+  _PrintKit(this._l10n, this._images, this._display, this._condensed);
 
   static Future<_PrintKit> load(
     Iterable<BingoCard> cards, {
+    required AppLocalizations l10n,
     required int imageWidth,
     void Function(double progress)? onProgress,
   }) async {
@@ -157,6 +164,7 @@ class _PrintKit {
       onProgress?.call(images.length / cards.length);
     }
     return _PrintKit(
+      l10n,
       images,
       await font('Display'),
       await font('CondensedBold'),
@@ -168,7 +176,7 @@ class _PrintKit {
   pw.TextStyle nameStyle(double size) =>
       pw.TextStyle(font: _condensed, fontSize: size);
 
-  pw.Document document() => pw.Document(title: 'Dinámicas Cristianas');
+  pw.Document document() => pw.Document(title: _l10n.appTitle);
 
   pw.Widget card(BingoCard card, {required double nameSize}) {
     return pw.Container(
@@ -188,7 +196,10 @@ class _PrintKit {
             child: pw.Center(
               child: pw.FittedBox(
                 fit: pw.BoxFit.scaleDown,
-                child: pw.Text(card.name, style: nameStyle(nameSize)),
+                child: pw.Text(
+                  _l10n.cardName(card),
+                  style: nameStyle(nameSize),
+                ),
               ),
             ),
           ),

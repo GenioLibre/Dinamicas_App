@@ -1,14 +1,4 @@
-enum BingoWin {
-  row('¡Línea!', 'Completaste una fila.'),
-  column('¡Línea!', 'Completaste una columna.'),
-  diagonal('¡Diagonal!', 'Completaste una diagonal.'),
-  full('🎉 BINGO 🎉', '¡Completaste todo el tablero!');
-
-  const BingoWin(this.title, this.message);
-
-  final String title;
-  final String message;
-}
+enum BingoWin { row, column, diagonal, full }
 
 /// Premios que se completan al marcar [index] en un tablero de [size] x [size].
 /// [marked] ya incluye [index]. El tablero lleno solo devuelve [BingoWin.full].

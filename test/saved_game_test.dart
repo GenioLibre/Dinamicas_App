@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:cartas_cristianas/l10n/l10n.dart';
 import 'package:cartas_cristianas/models/card.dart';
 import 'package:cartas_cristianas/models/saved_game.dart';
 import 'package:cartas_cristianas/pages/narrator_page.dart';
@@ -13,7 +14,13 @@ import 'package:cartas_cristianas/widgets/loteria_card.dart';
 Future<void> _open(WidgetTester tester, Widget page) async {
   await tester.pumpWidget(const SizedBox());
   await SavedGame.init();
-  await tester.pumpWidget(MaterialApp(theme: buildTheme(), home: page));
+  await tester.pumpWidget(MaterialApp(
+      locale: const Locale('es'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: buildTheme(),
+      home: page,
+    ));
   await tester.pumpAndSettle();
 }
 

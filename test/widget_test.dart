@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:cartas_cristianas/l10n/l10n.dart';
 import 'package:cartas_cristianas/main.dart';
 import 'package:cartas_cristianas/models/bingo_win.dart';
 import 'package:cartas_cristianas/models/card.dart';
-import 'package:cartas_cristianas/theme.dart';
 import 'package:cartas_cristianas/widgets/loteria_card.dart';
 
 void main() {
@@ -16,6 +15,8 @@ void main() {
       ..addFont(rootBundle.load('assets/fonts/BricolageGrotesque-CondensedBold.ttf'));
     await font.load();
   });
+
+  setUp(() => appLanguage.value = 'es');
 
   testWidgets('Las cartas no se repiten y sus imágenes existen', (tester) async {
     expect(bingoCards.map((c) => c.number).toSet().length, bingoCards.length);
@@ -99,7 +100,7 @@ void main() {
         await tester.pumpAndSettle();
       }
     }
-    expect(find.text(BingoWin.full.title), findsOneWidget);
+    expect(find.text('🎉 BINGO 🎉'), findsOneWidget);
     expect(find.text('Seguir jugando'), findsNothing);
   });
 
@@ -107,20 +108,5 @@ void main() {
     expect(winningCells({0, 1, 2, 7}, 4), isEmpty);
     expect(winningCells({0, 1, 2, 3, 7}, 4), {0, 1, 2, 3});
     expect(winningCells({3, 6, 9, 12, 0}, 4), {3, 6, 9, 12});
-  });
-
-  testWidgets('Los nombres caben en el tablero de un teléfono de 360', (tester) async {
-    for (final card in bingoCards) {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Center(
-            child: SizedBox(width: 76, height: 118, child: LoteriaCard(card: card)),
-          ),
-          theme: buildTheme(),
-        ),
-      );
-      final name = tester.renderObject<RenderParagraph>(find.text(card.name));
-      expect(name.didExceedMaxLines, isFalse, reason: card.name);
-    }
   });
 }

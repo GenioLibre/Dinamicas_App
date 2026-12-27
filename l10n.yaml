@@ -1,0 +1,5 @@
+arb-dir: lib/l10n
+template-arb-file: app_es.arb
+nullable-getter: false
+# El primero es el que se usa si el teléfono está en otro idioma.
+preferred-supported-locales: [es]

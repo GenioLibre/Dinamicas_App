@@ -1,0 +1,304 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Portuguese (`pt`).
+class AppLocalizationsPt extends AppLocalizations {
+  AppLocalizationsPt([String locale = 'pt']) : super(locale);
+
+  @override
+  String get appTitle => 'Dinâmicas Cristãs';
+
+  @override
+  String get homeTitle => 'Dinâmicas\nCristãs';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get chooseGame => 'Escolha um jogo';
+
+  @override
+  String get bingoTitle => 'Bingo Cristão';
+
+  @override
+  String get bingoDescription =>
+      'Cante as cartas bíblicas e complete sua cartela.';
+
+  @override
+  String get charadesTitle => 'Mímica';
+
+  @override
+  String get charadesDescription =>
+      'Faça mímica sem falar para sua equipe adivinhar.';
+
+  @override
+  String get printablesTitle => 'Para imprimir';
+
+  @override
+  String get printablesDescription => 'Cartelas e cartas para jogar no papel.';
+
+  @override
+  String get howToPlay => 'Como você vai jogar?';
+
+  @override
+  String get player => 'Jogador';
+
+  @override
+  String get playerDescription => 'Marque na sua cartela as cartas que ouvir.';
+
+  @override
+  String get moderator => 'Moderador';
+
+  @override
+  String get moderatorDescription => 'Tire as cartas e veja as que já saíram.';
+
+  @override
+  String cardCount(int number, int total) {
+    return 'Carta $number de $total';
+  }
+
+  @override
+  String get nextCard => 'Próxima carta';
+
+  @override
+  String get historyEmpty => 'As cartas que já saíram aparecem aqui';
+
+  @override
+  String get history => 'Já saíram';
+
+  @override
+  String get gameOver => 'Fim de jogo!';
+
+  @override
+  String get allCardsDrawn => 'Todas as cartas já saíram.';
+
+  @override
+  String get newGame => 'Novo jogo';
+
+  @override
+  String get newGameQuestion => 'Novo jogo?';
+
+  @override
+  String get startOver => 'Começar do zero';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get eraseHistory =>
+      'O histórico de cartas desta partida será apagado.';
+
+  @override
+  String get eraseMarks =>
+      'Suas marcas serão apagadas e você receberá outra cartela.';
+
+  @override
+  String get myBoard => 'Minha cartela';
+
+  @override
+  String markedCount(int number, int total) {
+    return '$number de $total marcadas';
+  }
+
+  @override
+  String get keepPlaying => 'Continuar jogando';
+
+  @override
+  String get winLine => 'Linha!';
+
+  @override
+  String get winDiagonal => 'Diagonal!';
+
+  @override
+  String get winFull => '🎉 BINGO 🎉';
+
+  @override
+  String get winRowMessage => 'Você completou uma linha.';
+
+  @override
+  String get winColumnMessage => 'Você completou uma coluna.';
+
+  @override
+  String get winDiagonalMessage => 'Você completou uma diagonal.';
+
+  @override
+  String get winFullMessage => 'Você completou a cartela inteira!';
+
+  @override
+  String get paperA4 => 'Papel A4';
+
+  @override
+  String get paperLetter => 'Papel carta';
+
+  @override
+  String get boards => 'Cartelas';
+
+  @override
+  String get boardsDescription =>
+      '16 cartas por folha. Cada cartela sai diferente.';
+
+  @override
+  String get allCards => 'Todas as cartas';
+
+  @override
+  String allCardsDescription(int cards, int sheets) {
+    return 'As $cards cartas para recortar e cantar. São $sheets folhas.';
+  }
+
+  @override
+  String get print => 'Imprimir';
+
+  @override
+  String get sharePdf => 'Compartilhar PDF';
+
+  @override
+  String get pdfError =>
+      'Não foi possível criar o PDF. Tente com menos cartelas.';
+
+  @override
+  String boardCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cartelas',
+      one: '1 cartela',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fewerBoards => 'Menos cartelas';
+
+  @override
+  String get moreBoards => 'Mais cartelas';
+
+  @override
+  String boardNumber(int number) {
+    return 'Cartela $number';
+  }
+
+  @override
+  String get boardsFile => 'cartelas-bingo-cristao';
+
+  @override
+  String get cardsFile => 'cartas-bingo-cristao';
+
+  @override
+  String charadesRules(int rounds) {
+    return 'Um faz a mímica sem falar e a equipe adivinha. São $rounds rodadas.';
+  }
+
+  @override
+  String get teams => 'Equipes';
+
+  @override
+  String get turnTime => 'Tempo por turno';
+
+  @override
+  String get difficulty => 'Dificuldade';
+
+  @override
+  String get easy => 'Fácil';
+
+  @override
+  String get hard => 'Difícil';
+
+  @override
+  String get all => 'Tudo';
+
+  @override
+  String get categories => 'Categorias';
+
+  @override
+  String get chooseCategory => 'Escolha uma categoria';
+
+  @override
+  String get start => 'Começar';
+
+  @override
+  String get teamRed => 'Equipe Vermelha';
+
+  @override
+  String get teamBlue => 'Equipe Azul';
+
+  @override
+  String get teamGreen => 'Equipe Verde';
+
+  @override
+  String get teamOrange => 'Equipe Laranja';
+
+  @override
+  String round(int number, int total) {
+    return 'Rodada $number de $total';
+  }
+
+  @override
+  String get startTurn => 'Começar turno';
+
+  @override
+  String get passPhone =>
+      'Passe o celular para quem vai fazer a mímica.\nOs outros, sem olhar.';
+
+  @override
+  String get pause => 'Pausar';
+
+  @override
+  String get resume => 'Continuar';
+
+  @override
+  String seconds(int count) {
+    return '$count segundos';
+  }
+
+  @override
+  String get skip => 'Pular';
+
+  @override
+  String get guessed => 'Acertaram';
+
+  @override
+  String points(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pontos',
+      one: '1 ponto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fixWords => 'Algo errado? Toque na palavra para corrigir.';
+
+  @override
+  String get seeResult => 'Ver resultado';
+
+  @override
+  String get nextTeam => 'Próxima equipe';
+
+  @override
+  String get result => 'Resultado';
+
+  @override
+  String get tie => 'Empate!';
+
+  @override
+  String winner(String team) {
+    return 'Vitória da\n$team!';
+  }
+
+  @override
+  String get playAgain => 'Jogar de novo';
+
+  @override
+  String get leaveQuestion => 'Sair?';
+
+  @override
+  String get leaveMessage => 'Os pontos desta partida serão perdidos.';
+
+  @override
+  String get leave => 'Sair';
+}

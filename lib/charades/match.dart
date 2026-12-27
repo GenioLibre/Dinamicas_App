@@ -4,25 +4,16 @@ import 'dart:ui';
 import '../models/saved_game.dart';
 import 'words.dart';
 
-enum CharadesLevel {
-  easy('Fácil'),
-  hard('Difícil'),
-  all('Todo');
-
-  const CharadesLevel(this.label);
-
-  final String label;
-}
+enum CharadesLevel { easy, hard, all }
 
 enum CharadesTeam {
-  red('Equipo Rojo', Color(0xFFC8202F)),
-  blue('Equipo Azul', Color(0xFF1F5FBF)),
-  green('Equipo Verde', Color(0xFF2E7D32)),
-  orange('Equipo Naranja', Color(0xFFB84A00));
+  red(Color(0xFFC8202F)),
+  blue(Color(0xFF1F5FBF)),
+  green(Color(0xFF2E7D32)),
+  orange(Color(0xFFB84A00));
 
-  const CharadesTeam(this.label, this.color);
+  const CharadesTeam(this.color);
 
-  final String label;
   final Color color;
 }
 

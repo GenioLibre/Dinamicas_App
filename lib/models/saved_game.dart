@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Partida guardada en el teléfono. Si el guardado falla, se juega igual sin él.
 abstract final class SavedGame {
+  static const _language = 'idioma';
   static const _drawn = 'bingo.moderador.cartas';
   static const _board = 'bingo.jugador.tablero';
   static const _marked = 'bingo.jugador.marcadas';
@@ -18,6 +19,12 @@ abstract final class SavedGame {
       debugPrint('Sin guardado: $error');
     }
   }
+
+  /// Idioma elegido en el menú; null sigue al teléfono.
+  static String? get language => _prefs?.getString(_language);
+  static set language(String? code) => code == null
+      ? _prefs?.remove(_language)
+      : _prefs?.setString(_language, code);
 
   /// Números de las cartas que ya salieron, la más reciente primero.
   static List<int> get drawn => _read(_drawn);

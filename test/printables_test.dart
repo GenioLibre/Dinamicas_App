@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/pdf.dart';
 
+import 'package:cartas_cristianas/l10n/l10n.dart';
 import 'package:cartas_cristianas/main.dart';
 import 'package:cartas_cristianas/models/card.dart';
 import 'package:cartas_cristianas/printing/printables.dart';
@@ -17,6 +19,10 @@ int _pages(List<int> bytes) =>
     RegExp(r'/Type\s*/Page\b').allMatches(String.fromCharCodes(bytes)).length;
 
 void main() {
+  setUp(() => appLanguage.value = 'es');
+
+  final l10n = lookupAppLocalizations(const Locale('es'));
+
   test('Cada tablero tiene 16 cartas distintas y no se repite', () {
     final boards = randomBoards(50);
     expect(boards.length, 50);
@@ -31,7 +37,7 @@ void main() {
 
   testWidgets('El PDF de tableros trae una hoja por tablero', (tester) async {
     await tester.runAsync(() async {
-      final bytes = await boardsPdf(randomBoards(3), PdfPageFormat.a4);
+      final bytes = await boardsPdf(randomBoards(3), PdfPageFormat.a4, l10n);
       expect(_pages(bytes), 3);
       _keep('tableros.pdf', bytes);
     });
@@ -39,7 +45,7 @@ void main() {
 
   testWidgets('El PDF de cartas trae todas, nueve por hoja', (tester) async {
     await tester.runAsync(() async {
-      final bytes = await allCardsPdf(PdfPageFormat.letter);
+      final bytes = await allCardsPdf(PdfPageFormat.letter, l10n);
       expect(_pages(bytes), (bingoCards.length / 9).ceil());
       _keep('cartas.pdf', bytes);
     });

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../charades/match.dart';
 import '../charades/words.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 import 'charades_page.dart';
 
@@ -16,7 +17,9 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
   int _teams = 2;
   int _seconds = 60;
   CharadesLevel _level = CharadesLevel.easy;
-  final Set<CharadesCategory> _categories = {...charadesCategories};
+  final Set<int> _categories = {
+    for (var i = 0; i < charadesCategories.length; i++) i,
+  };
 
   void _start() {
     Navigator.of(context).push(
@@ -24,7 +27,9 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
         builder: (_) => CharadesPage(
           teamCount: _teams,
           seconds: _seconds,
-          deck: WordDeck(_categories.toList(), _level),
+          deck: WordDeck([
+            for (final i in _categories) context.l10n.charadesCategories[i],
+          ], _level),
         ),
       ),
     );
@@ -33,7 +38,7 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Charada')),
+      appBar: AppBar(title: Text(context.l10n.charadesTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -44,50 +49,50 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                     children: [
-                      const Text(
-                        'Uno actúa sin hablar y su equipo adivina. '
-                        'Son ${CharadesMatch.rounds} rondas.',
-                        style: TextStyle(
+                      Text(
+                        context.l10n.charadesRules(CharadesMatch.rounds),
+                        style: const TextStyle(
                           fontSize: 17,
                           height: 1.3,
                           fontWeight: FontWeight.w500,
                           color: AppColors.inkSoft,
                         ),
                       ),
-                      const _Heading('Equipos'),
+                      _Heading(context.l10n.teams),
                       _choice(
                         const {2: '2', 3: '3', 4: '4'},
                         _teams,
                         (value) => _teams = value,
                       ),
-                      const _Heading('Tiempo por turno'),
+                      _Heading(context.l10n.turnTime),
                       _choice(
                         const {30: '30 s', 60: '60 s', 90: '90 s'},
                         _seconds,
                         (value) => _seconds = value,
                       ),
-                      const _Heading('Dificultad'),
+                      _Heading(context.l10n.difficulty),
                       _choice(
                         {
                           for (final level in CharadesLevel.values)
-                            level: level.label,
+                            level: context.l10n.levelName(level),
                         },
                         _level,
                         (value) => _level = value,
                       ),
-                      const _Heading('Categorías'),
+                      _Heading(context.l10n.categories),
                       Wrap(
                         spacing: 8,
                         runSpacing: 4,
                         children: [
-                          for (final category in charadesCategories)
+                          for (final (i, category)
+                              in context.l10n.charadesCategories.indexed)
                             FilterChip(
                               label: Text(category.title),
-                              selected: _categories.contains(category),
+                              selected: _categories.contains(i),
                               onSelected: (selected) => setState(() {
                                 selected
-                                    ? _categories.add(category)
-                                    : _categories.remove(category);
+                                    ? _categories.add(i)
+                                    : _categories.remove(i);
                               }),
                             ),
                         ],
@@ -106,7 +111,9 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
                       ),
                       onPressed: _categories.isEmpty ? null : _start,
                       child: Text(
-                        _categories.isEmpty ? 'Elige una categoría' : 'Empezar',
+                        _categories.isEmpty
+                            ? context.l10n.chooseCategory
+                            : context.l10n.start,
                       ),
                     ),
                   ),

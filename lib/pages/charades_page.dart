@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../charades/bell.dart';
 import '../charades/match.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 
 enum _Phase { ready, playing, review, result }
@@ -112,16 +113,16 @@ class _CharadesPageState extends State<CharadesPage>
     final exit = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('¿Salir?'),
-        content: const Text('Se perderán los puntos de esta partida.'),
+        title: Text(context.l10n.leaveQuestion),
+        content: Text(context.l10n.leaveMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancelar'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Salir'),
+            child: Text(context.l10n.leave),
           ),
         ],
       ),
@@ -153,7 +154,7 @@ class _CharadesPageState extends State<CharadesPage>
         backgroundColor: team.color,
         foregroundColor: Colors.white,
         title: Text(
-          'Ronda ${_match.round} de ${CharadesMatch.rounds}',
+          context.l10n.round(_match.round, CharadesMatch.rounds),
           style: const TextStyle(
             fontFamily: displayFont,
             fontSize: 22,
@@ -168,7 +169,7 @@ class _CharadesPageState extends State<CharadesPage>
             foregroundColor: team.color,
           ),
           onPressed: _startTurn,
-          child: const Text('Empezar turno'),
+          child: Text(context.l10n.startTurn),
         ),
         child: Center(
           child: SingleChildScrollView(
@@ -176,7 +177,7 @@ class _CharadesPageState extends State<CharadesPage>
             child: Column(
               children: [
                 Text(
-                  team.label,
+                  context.l10n.teamName(team),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontFamily: displayFont,
@@ -186,8 +187,8 @@ class _CharadesPageState extends State<CharadesPage>
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Pasa el teléfono a quien va a actuar.\nLos demás, sin mirar.',
+                Text(
+                  context.l10n.passPhone,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 19,
@@ -210,10 +211,10 @@ class _CharadesPageState extends State<CharadesPage>
     final urgent = _left <= 10;
     return Scaffold(
       appBar: AppBar(
-        title: Text(_match.team.label),
+        title: Text(context.l10n.teamName(_match.team)),
         actions: [
           IconButton(
-            tooltip: _paused ? 'Seguir' : 'Pausar',
+            tooltip: _paused ? context.l10n.resume : context.l10n.pause,
             onPressed: _paused ? () => setState(_runTimer) : _pause,
             icon: Icon(_paused ? Icons.play_arrow : Icons.pause),
           ),
@@ -231,7 +232,7 @@ class _CharadesPageState extends State<CharadesPage>
             const SizedBox(height: 12),
             Text(
               '$_left',
-              semanticsLabel: '$_left segundos',
+              semanticsLabel: context.l10n.seconds(_left),
               style: TextStyle(
                 fontFamily: displayFont,
                 fontSize: 56,
@@ -247,7 +248,7 @@ class _CharadesPageState extends State<CharadesPage>
                       ? FilledButton.icon(
                           onPressed: () => setState(_runTimer),
                           icon: const Icon(Icons.play_arrow),
-                          label: const Text('Seguir'),
+                          label: Text(context.l10n.resume),
                         )
                       : _WordText(_word),
                 ),
@@ -269,7 +270,7 @@ class _CharadesPageState extends State<CharadesPage>
                         onPressed: _paused
                             ? null
                             : () => _answer(guessed: false),
-                        child: const Text('Pasar'),
+                        child: Text(context.l10n.skip),
                       ),
                     ),
                   ),
@@ -285,7 +286,7 @@ class _CharadesPageState extends State<CharadesPage>
                             ? null
                             : () => _answer(guessed: true),
                         icon: const Icon(Icons.check),
-                        label: const Text('Adivinaron'),
+                        label: Text(context.l10n.guessed),
                       ),
                     ),
                   ),
@@ -301,18 +302,20 @@ class _CharadesPageState extends State<CharadesPage>
   Widget _buildReview() {
     final points = _words.where((word) => word.guessed).length;
     return Scaffold(
-      appBar: AppBar(title: Text(_match.team.label)),
+      appBar: AppBar(title: Text(context.l10n.teamName(_match.team))),
       body: _Body(
         button: FilledButton(
           style: FilledButton.styleFrom(backgroundColor: AppColors.charades),
           onPressed: _finishTurn,
-          child: Text(_match.lastTurn ? 'Ver resultado' : 'Siguiente equipo'),
+          child: Text(
+            _match.lastTurn ? context.l10n.seeResult : context.l10n.nextTeam,
+          ),
         ),
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              points == 1 ? '1 punto' : '$points puntos',
+              context.l10n.points(points),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: displayFont,
@@ -320,8 +323,8 @@ class _CharadesPageState extends State<CharadesPage>
                 color: _match.team.color,
               ),
             ),
-            const Text(
-              '¿Algo mal? Toca la palabra para corregir.',
+            Text(
+              context.l10n.fixWords,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 16,
@@ -352,12 +355,12 @@ class _CharadesPageState extends State<CharadesPage>
   Widget _buildResult() {
     final winners = _match.winners;
     return Scaffold(
-      appBar: AppBar(title: const Text('Resultado')),
+      appBar: AppBar(title: Text(context.l10n.result)),
       body: _Body(
         button: FilledButton(
           style: FilledButton.styleFrom(backgroundColor: AppColors.charades),
           onPressed: _playAgain,
-          child: const Text('Jugar otra vez'),
+          child: Text(context.l10n.playAgain),
         ),
         child: Center(
           child: SingleChildScrollView(
@@ -366,8 +369,10 @@ class _CharadesPageState extends State<CharadesPage>
               children: [
                 Text(
                   winners.length > 1
-                      ? '¡Empate!'
-                      : '¡Gana el\n${winners.single.label}!',
+                      ? context.l10n.tie
+                      : context.l10n.winner(
+                          context.l10n.teamName(winners.single),
+                        ),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: displayFont,
@@ -470,7 +475,7 @@ class _Scoreboard extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    team.label,
+                    context.l10n.teamName(team),
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w500,

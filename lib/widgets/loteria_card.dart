@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import '../models/card.dart';
 import '../theme.dart';
 
@@ -80,9 +81,9 @@ class LoteriaCard extends StatelessWidget {
                       child: nameLines == 1
                           ? FittedBox(
                               fit: BoxFit.scaleDown,
-                              child: _name(scaler),
+                              child: _name(context, scaler),
                             )
-                          : _name(scaler),
+                          : _name(context, scaler),
                     ),
                   ),
               ],
@@ -93,8 +94,8 @@ class LoteriaCard extends StatelessWidget {
     );
   }
 
-  Widget _name(TextScaler scaler) => Text(
-    card.name,
+  Widget _name(BuildContext context, TextScaler scaler) => Text(
+    context.l10n.cardName(card),
     textAlign: TextAlign.center,
     textScaler: scaler,
     maxLines: nameLines,

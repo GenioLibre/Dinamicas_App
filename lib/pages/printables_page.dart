@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 
+import '../l10n/l10n.dart';
 import '../models/card.dart';
 import '../printing/printables.dart';
 import '../theme.dart';
@@ -52,13 +53,9 @@ class _PrintablesPageState extends State<PrintablesPage> {
     } catch (error) {
       debugPrint('Imprimibles: $error');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'No se pudo crear el PDF. Prueba con menos tableros.',
-            ),
-          ),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.pdfError)));
       }
     } finally {
       if (mounted) setState(() => _progress = null);
@@ -69,7 +66,7 @@ class _PrintablesPageState extends State<PrintablesPage> {
   Widget build(BuildContext context) {
     final busy = _progress != null;
     return Scaffold(
-      appBar: AppBar(title: const Text('Imprimibles')),
+      appBar: AppBar(title: Text(context.l10n.printablesTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -87,14 +84,14 @@ class _PrintablesPageState extends State<PrintablesPage> {
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
                     children: [
                       SegmentedButton<PdfPageFormat>(
-                        segments: const [
+                        segments: [
                           ButtonSegment(
                             value: PdfPageFormat.a4,
-                            label: Text('Papel A4'),
+                            label: Text(context.l10n.paperA4),
                           ),
                           ButtonSegment(
                             value: PdfPageFormat.letter,
-                            label: Text('Papel carta'),
+                            label: Text(context.l10n.paperLetter),
                           ),
                         ],
                         selected: {_paper},
@@ -104,9 +101,8 @@ class _PrintablesPageState extends State<PrintablesPage> {
                       ),
                       const SizedBox(height: 16),
                       _PrintTile(
-                        title: 'Tableros',
-                        description:
-                            '16 cartas por hoja. Cada tablero sale diferente.',
+                        title: context.l10n.boards,
+                        description: context.l10n.boardsDescription,
                         cover: const [28, 24, 37, 12],
                         busy: busy,
                         onPrint: () => _printBoards(share: false),
@@ -121,10 +117,11 @@ class _PrintablesPageState extends State<PrintablesPage> {
                       ),
                       const SizedBox(height: 16),
                       _PrintTile(
-                        title: 'Todas las cartas',
-                        description:
-                            'Las ${bingoCards.length} cartas para recortar y cantar. '
-                            'Son ${(bingoCards.length / 9).ceil()} hojas.',
+                        title: context.l10n.allCards,
+                        description: context.l10n.allCardsDescription(
+                          bingoCards.length,
+                          (bingoCards.length / 9).ceil(),
+                        ),
                         cover: const [3, 1, 19, 10],
                         busy: busy,
                         onPrint: () => _printCards(share: false),
@@ -142,15 +139,19 @@ class _PrintablesPageState extends State<PrintablesPage> {
   }
 
   Future<void> _printBoards({required bool share}) => _run(
-    'tableros-bingo-cristiano',
-    (paper, progress) =>
-        boardsPdf(randomBoards(_boards), paper, onProgress: progress),
+    context.l10n.boardsFile,
+    (paper, progress) => boardsPdf(
+      randomBoards(_boards),
+      paper,
+      context.l10n,
+      onProgress: progress,
+    ),
     share: share,
   );
 
   Future<void> _printCards({required bool share}) => _run(
-    'cartas-bingo-cristiano',
-    (paper, progress) => allCardsPdf(paper, onProgress: progress),
+    context.l10n.cardsFile,
+    (paper, progress) => allCardsPdf(paper, context.l10n, onProgress: progress),
     share: share,
   );
 }
@@ -219,12 +220,12 @@ class _PrintTile extends StatelessWidget {
               FilledButton.icon(
                 onPressed: busy ? null : onPrint,
                 icon: const Icon(Icons.print),
-                label: const Text('Imprimir'),
+                label: Text(context.l10n.print),
               ),
               TextButton.icon(
                 onPressed: busy ? null : onShare,
                 icon: const Icon(Icons.share),
-                label: const Text('Compartir PDF'),
+                label: Text(context.l10n.sharePdf),
               ),
             ],
           ),
@@ -254,12 +255,12 @@ class _BoardCounter extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              value == 1 ? '1 tablero' : '$value tableros',
+              context.l10n.boardCount(value),
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
           ),
           IconButton.outlined(
-            tooltip: 'Menos tableros',
+            tooltip: context.l10n.fewerBoards,
             onPressed: onChanged == null || value <= 1
                 ? null
                 : () => onChanged(value - 1),
@@ -267,7 +268,7 @@ class _BoardCounter extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           IconButton.outlined(
-            tooltip: 'Más tableros',
+            tooltip: context.l10n.moreBoards,
             onPressed: onChanged == null || value >= max
                 ? null
                 : () => onChanged(value + 1),

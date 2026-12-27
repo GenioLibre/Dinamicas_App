@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cartas_cristianas/charades/bell.dart';
 import 'package:cartas_cristianas/charades/match.dart';
 import 'package:cartas_cristianas/charades/words.dart';
+import 'package:cartas_cristianas/l10n/l10n.dart';
 import 'package:cartas_cristianas/main.dart';
 import 'package:cartas_cristianas/models/saved_game.dart';
 
@@ -21,6 +22,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     await SavedGame.init();
+    appLanguage.value = 'es';
     rings = 0;
     ringBell = () async => rings++;
   });
@@ -150,7 +152,7 @@ void main() {
 
   testWidgets('Salir a medias pide confirmación', (tester) async {
     await openGame(tester);
-    await tester.tap(find.byTooltip('Back'));
+    await tester.tap(find.byTooltip('Atrás'));
     await tester.pumpAndSettle();
     expect(find.text('¿Salir?'), findsOneWidget);
     await tester.tap(find.text('Cancelar'));
@@ -160,7 +162,7 @@ void main() {
 
   testWidgets('Sin categorías no se puede empezar', (tester) async {
     await openGame(tester);
-    await tester.tap(find.byTooltip('Back'));
+    await tester.tap(find.byTooltip('Atrás'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Salir'));
     await tester.pumpAndSettle();

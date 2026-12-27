@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
+import '../l10n/l10n.dart';
 import '../models/card.dart';
 import '../models/saved_game.dart';
 import '../theme.dart';
@@ -48,10 +49,7 @@ class _NarratorPageState extends State<NarratorPage> {
   }
 
   Future<void> _askNewGame() async {
-    final confirmed = await confirmNewGame(
-      context,
-      'Se borrará el historial de cartas de esta partida.',
-    );
+    final confirmed = await confirmNewGame(context, context.l10n.eraseHistory);
     if (confirmed && mounted) _newGame();
   }
 
@@ -59,15 +57,15 @@ class _NarratorPageState extends State<NarratorPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('¡Fin del juego!'),
-        content: const Text('Ya salieron todas las cartas.'),
+        title: Text(context.l10n.gameOver),
+        content: Text(context.l10n.allCardsDrawn),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
               _newGame();
             },
-            child: const Text('Nuevo juego'),
+            child: Text(context.l10n.newGame),
           ),
         ],
       ),
@@ -79,10 +77,12 @@ class _NarratorPageState extends State<NarratorPage> {
     final still = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('Carta ${cardHistory.length} de ${bingoCards.length}'),
+        title: Text(
+          context.l10n.cardCount(cardHistory.length, bingoCards.length),
+        ),
         actions: [
           IconButton(
-            tooltip: 'Nuevo juego',
+            tooltip: context.l10n.newGame,
             onPressed: _askNewGame,
             icon: const Icon(Icons.refresh),
           ),
@@ -132,7 +132,7 @@ class _NarratorPageState extends State<NarratorPage> {
                 height: 60,
                 child: FilledButton(
                   onPressed: _getNextCard,
-                  child: const Text('Siguiente carta'),
+                  child: Text(context.l10n.nextCard),
                 ),
               ),
             ),
@@ -169,8 +169,8 @@ class _NarratorPageState extends State<NarratorPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               previous.isEmpty
-                  ? 'Aquí verás las cartas que ya salieron'
-                  : 'Ya salieron',
+                  ? context.l10n.historyEmpty
+                  : context.l10n.history,
               textScaler: MediaQuery.textScalerOf(
                 context,
               ).clamp(maxScaleFactor: 1.2),

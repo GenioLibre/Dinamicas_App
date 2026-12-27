@@ -1,0 +1,648 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_pt.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('es'),
+    Locale('en'),
+    Locale('pt'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinámicas Cristianas'**
+  String get appTitle;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinámicas\nCristianas'**
+  String get homeTitle;
+
+  /// No description provided for @language.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get language;
+
+  /// No description provided for @chooseGame.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un juego'**
+  String get chooseGame;
+
+  /// No description provided for @bingoTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Bingo Cristiano'**
+  String get bingoTitle;
+
+  /// No description provided for @bingoDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Canta las cartas bíblicas y completa tu tablero.'**
+  String get bingoDescription;
+
+  /// No description provided for @charadesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Charada'**
+  String get charadesTitle;
+
+  /// No description provided for @charadesDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Actúa sin hablar para que tu equipo adivine.'**
+  String get charadesDescription;
+
+  /// No description provided for @printablesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Imprimibles'**
+  String get printablesTitle;
+
+  /// No description provided for @printablesDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Tableros y cartas para jugar en papel.'**
+  String get printablesDescription;
+
+  /// No description provided for @howToPlay.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo vas a jugar?'**
+  String get howToPlay;
+
+  /// No description provided for @player.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugador'**
+  String get player;
+
+  /// No description provided for @playerDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca en tu tablero las cartas que oigas.'**
+  String get playerDescription;
+
+  /// No description provided for @moderator.
+  ///
+  /// In es, this message translates to:
+  /// **'Moderador'**
+  String get moderator;
+
+  /// No description provided for @moderatorDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Saca las cartas y mira las que ya salieron.'**
+  String get moderatorDescription;
+
+  /// No description provided for @cardCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Carta {number} de {total}'**
+  String cardCount(int number, int total);
+
+  /// No description provided for @nextCard.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente carta'**
+  String get nextCard;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí verás las cartas que ya salieron'**
+  String get historyEmpty;
+
+  /// No description provided for @history.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya salieron'**
+  String get history;
+
+  /// No description provided for @gameOver.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Fin del juego!'**
+  String get gameOver;
+
+  /// No description provided for @allCardsDrawn.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya salieron todas las cartas.'**
+  String get allCardsDrawn;
+
+  /// No description provided for @newGame.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo juego'**
+  String get newGame;
+
+  /// No description provided for @newGameQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Nuevo juego?'**
+  String get newGameQuestion;
+
+  /// No description provided for @startOver.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar de cero'**
+  String get startOver;
+
+  /// No description provided for @cancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @eraseHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borrará el historial de cartas de esta partida.'**
+  String get eraseHistory;
+
+  /// No description provided for @eraseMarks.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borrarán tus marcas y recibirás otro tablero.'**
+  String get eraseMarks;
+
+  /// No description provided for @myBoard.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi tablero'**
+  String get myBoard;
+
+  /// No description provided for @markedCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{number} de {total} marcadas'**
+  String markedCount(int number, int total);
+
+  /// No description provided for @keepPlaying.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir jugando'**
+  String get keepPlaying;
+
+  /// No description provided for @winLine.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Línea!'**
+  String get winLine;
+
+  /// No description provided for @winDiagonal.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Diagonal!'**
+  String get winDiagonal;
+
+  /// No description provided for @winFull.
+  ///
+  /// In es, this message translates to:
+  /// **'🎉 BINGO 🎉'**
+  String get winFull;
+
+  /// No description provided for @winRowMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Completaste una fila.'**
+  String get winRowMessage;
+
+  /// No description provided for @winColumnMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Completaste una columna.'**
+  String get winColumnMessage;
+
+  /// No description provided for @winDiagonalMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Completaste una diagonal.'**
+  String get winDiagonalMessage;
+
+  /// No description provided for @winFullMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Completaste todo el tablero!'**
+  String get winFullMessage;
+
+  /// No description provided for @paperA4.
+  ///
+  /// In es, this message translates to:
+  /// **'Papel A4'**
+  String get paperA4;
+
+  /// No description provided for @paperLetter.
+  ///
+  /// In es, this message translates to:
+  /// **'Papel carta'**
+  String get paperLetter;
+
+  /// No description provided for @boards.
+  ///
+  /// In es, this message translates to:
+  /// **'Tableros'**
+  String get boards;
+
+  /// No description provided for @boardsDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'16 cartas por hoja. Cada tablero sale diferente.'**
+  String get boardsDescription;
+
+  /// No description provided for @allCards.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las cartas'**
+  String get allCards;
+
+  /// No description provided for @allCardsDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Las {cards} cartas para recortar y cantar. Son {sheets} hojas.'**
+  String allCardsDescription(int cards, int sheets);
+
+  /// No description provided for @print.
+  ///
+  /// In es, this message translates to:
+  /// **'Imprimir'**
+  String get print;
+
+  /// No description provided for @sharePdf.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir PDF'**
+  String get sharePdf;
+
+  /// No description provided for @pdfError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo crear el PDF. Prueba con menos tableros.'**
+  String get pdfError;
+
+  /// No description provided for @boardCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 tablero} other{{count} tableros}}'**
+  String boardCount(int count);
+
+  /// No description provided for @fewerBoards.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos tableros'**
+  String get fewerBoards;
+
+  /// No description provided for @moreBoards.
+  ///
+  /// In es, this message translates to:
+  /// **'Más tableros'**
+  String get moreBoards;
+
+  /// No description provided for @boardNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Tablero {number}'**
+  String boardNumber(int number);
+
+  /// No description provided for @boardsFile.
+  ///
+  /// In es, this message translates to:
+  /// **'tableros-bingo-cristiano'**
+  String get boardsFile;
+
+  /// No description provided for @cardsFile.
+  ///
+  /// In es, this message translates to:
+  /// **'cartas-bingo-cristiano'**
+  String get cardsFile;
+
+  /// No description provided for @charadesRules.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno actúa sin hablar y su equipo adivina. Son {rounds} rondas.'**
+  String charadesRules(int rounds);
+
+  /// No description provided for @teams.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipos'**
+  String get teams;
+
+  /// No description provided for @turnTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo por turno'**
+  String get turnTime;
+
+  /// No description provided for @difficulty.
+  ///
+  /// In es, this message translates to:
+  /// **'Dificultad'**
+  String get difficulty;
+
+  /// No description provided for @easy.
+  ///
+  /// In es, this message translates to:
+  /// **'Fácil'**
+  String get easy;
+
+  /// No description provided for @hard.
+  ///
+  /// In es, this message translates to:
+  /// **'Difícil'**
+  String get hard;
+
+  /// No description provided for @all.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo'**
+  String get all;
+
+  /// No description provided for @categories.
+  ///
+  /// In es, this message translates to:
+  /// **'Categorías'**
+  String get categories;
+
+  /// No description provided for @chooseCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige una categoría'**
+  String get chooseCategory;
+
+  /// No description provided for @start.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get start;
+
+  /// No description provided for @teamRed.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo Rojo'**
+  String get teamRed;
+
+  /// No description provided for @teamBlue.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo Azul'**
+  String get teamBlue;
+
+  /// No description provided for @teamGreen.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo Verde'**
+  String get teamGreen;
+
+  /// No description provided for @teamOrange.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo Naranja'**
+  String get teamOrange;
+
+  /// No description provided for @round.
+  ///
+  /// In es, this message translates to:
+  /// **'Ronda {number} de {total}'**
+  String round(int number, int total);
+
+  /// No description provided for @startTurn.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar turno'**
+  String get startTurn;
+
+  /// No description provided for @passPhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasa el teléfono a quien va a actuar.\nLos demás, sin mirar.'**
+  String get passPhone;
+
+  /// No description provided for @pause.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausar'**
+  String get pause;
+
+  /// No description provided for @resume.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir'**
+  String get resume;
+
+  /// No description provided for @seconds.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} segundos'**
+  String seconds(int count);
+
+  /// No description provided for @skip.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasar'**
+  String get skip;
+
+  /// No description provided for @guessed.
+  ///
+  /// In es, this message translates to:
+  /// **'Adivinaron'**
+  String get guessed;
+
+  /// No description provided for @points.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 punto} other{{count} puntos}}'**
+  String points(int count);
+
+  /// No description provided for @fixWords.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Algo mal? Toca la palabra para corregir.'**
+  String get fixWords;
+
+  /// No description provided for @seeResult.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver resultado'**
+  String get seeResult;
+
+  /// No description provided for @nextTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente equipo'**
+  String get nextTeam;
+
+  /// No description provided for @result.
+  ///
+  /// In es, this message translates to:
+  /// **'Resultado'**
+  String get result;
+
+  /// No description provided for @tie.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Empate!'**
+  String get tie;
+
+  /// No description provided for @winner.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Gana el\n{team}!'**
+  String winner(String team);
+
+  /// No description provided for @playAgain.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugar otra vez'**
+  String get playAgain;
+
+  /// No description provided for @leaveQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Salir?'**
+  String get leaveQuestion;
+
+  /// No description provided for @leaveMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Se perderán los puntos de esta partida.'**
+  String get leaveMessage;
+
+  /// No description provided for @leave.
+  ///
+  /// In es, this message translates to:
+  /// **'Salir'**
+  String get leave;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es', 'pt'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'pt':
+      return AppLocalizationsPt();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

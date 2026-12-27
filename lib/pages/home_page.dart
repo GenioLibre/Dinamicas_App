@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import '../models/card.dart';
 import '../theme.dart';
 import '../widgets/loteria_card.dart';
+import '../widgets/language_button.dart';
 import 'bingo_role_selection.dart';
 import 'charades_setup_page.dart';
 import 'printables_page.dart';
@@ -23,17 +25,17 @@ class GameEntry {
 }
 
 /// Juegos del menú principal. Para agregar uno, suma una entrada aquí.
-final List<GameEntry> games = [
+List<GameEntry> gamesOf(AppLocalizations l10n) => [
   GameEntry(
-    title: 'Bingo Cristiano',
-    description: 'Canta las cartas bíblicas y completa tu tablero.',
+    title: l10n.bingoTitle,
+    description: l10n.bingoDescription,
     cover: [28, 3, 10, 12],
     color: AppColors.chip,
     builder: (_) => const BingoRoleSelection(),
   ),
   GameEntry(
-    title: 'Charada',
-    description: 'Actúa sin hablar para que tu equipo adivine.',
+    title: l10n.charadesTitle,
+    description: l10n.charadesDescription,
     cover: [4, 5, 33, 26],
     color: AppColors.charades,
     builder: (_) => const CharadesSetupPage(),
@@ -51,8 +53,12 @@ class HomePage extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
+                const Align(
+                  alignment: Alignment.centerRight,
+                  child: LanguageButton(),
+                ),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: CardFan(
@@ -61,8 +67,8 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Dinámicas\nCristianas',
+                Text(
+                  context.l10n.homeTitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: displayFont,
@@ -72,8 +78,8 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  'Elige un juego',
+                Text(
+                  context.l10n.chooseGame,
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w500,
@@ -81,7 +87,7 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                for (final game in games) _GameTile(game: game),
+                for (final game in gamesOf(context.l10n)) _GameTile(game: game),
                 const SizedBox(height: 2),
                 Material(
                   color: AppColors.surface,
@@ -94,12 +100,12 @@ class HomePage extends StatelessWidget {
                       size: 30,
                       color: AppColors.ink,
                     ),
-                    title: const Text(
-                      'Imprimibles',
+                    title: Text(
+                      context.l10n.printablesTitle,
                       style: TextStyle(fontFamily: displayFont, fontSize: 20),
                     ),
-                    subtitle: const Text(
-                      'Tableros y cartas para jugar en papel.',
+                    subtitle: Text(
+                      context.l10n.printablesDescription,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w500,

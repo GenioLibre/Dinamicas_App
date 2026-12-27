@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import '../models/card.dart';
 import '../theme.dart';
 import '../widgets/loteria_card.dart';
@@ -11,7 +12,7 @@ class BingoRoleSelection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Bingo Cristiano')),
+      appBar: AppBar(title: Text(context.l10n.bingoTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -20,8 +21,8 @@ class BingoRoleSelection extends StatelessWidget {
               shrinkWrap: true,
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
-                const Text(
-                  '¿Cómo vas a jugar?',
+                Text(
+                  context.l10n.howToPlay,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 24,
@@ -31,15 +32,15 @@ class BingoRoleSelection extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 _RoleTile(
-                  title: 'Jugador',
-                  description: 'Marca en tu tablero las cartas que oigas.',
+                  title: context.l10n.player,
+                  description: context.l10n.playerDescription,
                   picture: const _MiniBoard(),
                   page: (_) => const PlayerPage(),
                 ),
                 const SizedBox(height: 16),
                 _RoleTile(
-                  title: 'Moderador',
-                  description: 'Saca las cartas y mira las que ya salieron.',
+                  title: context.l10n.moderator,
+                  description: context.l10n.moderatorDescription,
                   picture: CardFan(
                     cards: cardsByNumber([53, 19, 16]),
                     cardWidth: 92,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'dart:math';
 
+import '../l10n/l10n.dart';
 import '../models/bingo_win.dart';
 import '../models/card.dart';
 import '../models/saved_game.dart';
@@ -57,10 +58,7 @@ class _PlayerPageState extends State<PlayerPage> {
   Future<void> _askNewGame() async {
     final confirmed =
         markedCards.isEmpty ||
-        await confirmNewGame(
-          context,
-          'Se borrarán tus marcas y recibirás otro tablero.',
-        );
+        await confirmNewGame(context, context.l10n.eraseMarks);
     if (confirmed && mounted) _newGame();
   }
 
@@ -70,11 +68,11 @@ class _PlayerPageState extends State<PlayerPage> {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         title: Text(
-          wins.map((w) => w.title).toSet().join(' '),
+          wins.map(context.l10n.winTitle).toSet().join(' '),
           textAlign: TextAlign.center,
         ),
         content: Text(
-          wins.map((w) => w.message).join('\n'),
+          wins.map(context.l10n.winMessage).join('\n'),
           textAlign: TextAlign.center,
         ),
         actions: [
@@ -83,12 +81,12 @@ class _PlayerPageState extends State<PlayerPage> {
               Navigator.of(context).pop();
               _newGame();
             },
-            child: const Text('Nuevo juego'),
+            child: Text(context.l10n.newGame),
           ),
           if (!wins.contains(BingoWin.full))
             FilledButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Seguir jugando'),
+              child: Text(context.l10n.keepPlaying),
             ),
         ],
       ),
@@ -99,7 +97,7 @@ class _PlayerPageState extends State<PlayerPage> {
   Widget build(BuildContext context) {
     final winning = winningCells(markedCards, gridSize);
     return Scaffold(
-      appBar: AppBar(title: const Text('Mi tablero')),
+      appBar: AppBar(title: Text(context.l10n.myBoard)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -114,7 +112,10 @@ class _PlayerPageState extends State<PlayerPage> {
                     children: [
                       Expanded(
                         child: Text(
-                          '${markedCards.length} de ${playerCards.length} marcadas',
+                          context.l10n.markedCount(
+                            markedCards.length,
+                            playerCards.length,
+                          ),
                           style: const TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.w500,
@@ -125,7 +126,7 @@ class _PlayerPageState extends State<PlayerPage> {
                       FilledButton.icon(
                         onPressed: _askNewGame,
                         icon: const Icon(Icons.refresh),
-                        label: const Text('Nuevo juego'),
+                        label: Text(context.l10n.newGame),
                       ),
                     ],
                   ),

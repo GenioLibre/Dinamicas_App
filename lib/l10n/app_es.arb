@@ -1,0 +1,170 @@
+{
+  "@@locale": "es",
+  "appTitle": "Dinámicas Cristianas",
+  "homeTitle": "Dinámicas\nCristianas",
+  "language": "Idioma",
+  "chooseGame": "Elige un juego",
+  "bingoTitle": "Bingo Cristiano",
+  "bingoDescription": "Canta las cartas bíblicas y completa tu tablero.",
+  "charadesTitle": "Charada",
+  "charadesDescription": "Actúa sin hablar para que tu equipo adivine.",
+  "printablesTitle": "Imprimibles",
+  "printablesDescription": "Tableros y cartas para jugar en papel.",
+  "howToPlay": "¿Cómo vas a jugar?",
+  "player": "Jugador",
+  "playerDescription": "Marca en tu tablero las cartas que oigas.",
+  "moderator": "Moderador",
+  "moderatorDescription": "Saca las cartas y mira las que ya salieron.",
+  "cardCount": "Carta {number} de {total}",
+  "@cardCount": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nextCard": "Siguiente carta",
+  "historyEmpty": "Aquí verás las cartas que ya salieron",
+  "history": "Ya salieron",
+  "gameOver": "¡Fin del juego!",
+  "allCardsDrawn": "Ya salieron todas las cartas.",
+  "newGame": "Nuevo juego",
+  "newGameQuestion": "¿Nuevo juego?",
+  "startOver": "Empezar de cero",
+  "cancel": "Cancelar",
+  "eraseHistory": "Se borrará el historial de cartas de esta partida.",
+  "eraseMarks": "Se borrarán tus marcas y recibirás otro tablero.",
+  "myBoard": "Mi tablero",
+  "markedCount": "{number} de {total} marcadas",
+  "@markedCount": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "keepPlaying": "Seguir jugando",
+  "winLine": "¡Línea!",
+  "winDiagonal": "¡Diagonal!",
+  "winFull": "🎉 BINGO 🎉",
+  "winRowMessage": "Completaste una fila.",
+  "winColumnMessage": "Completaste una columna.",
+  "winDiagonalMessage": "Completaste una diagonal.",
+  "winFullMessage": "¡Completaste todo el tablero!",
+  "paperA4": "Papel A4",
+  "paperLetter": "Papel carta",
+  "boards": "Tableros",
+  "boardsDescription": "16 cartas por hoja. Cada tablero sale diferente.",
+  "allCards": "Todas las cartas",
+  "allCardsDescription": "Las {cards} cartas para recortar y cantar. Son {sheets} hojas.",
+  "@allCardsDescription": {
+    "placeholders": {
+      "cards": {
+        "type": "int"
+      },
+      "sheets": {
+        "type": "int"
+      }
+    }
+  },
+  "print": "Imprimir",
+  "sharePdf": "Compartir PDF",
+  "pdfError": "No se pudo crear el PDF. Prueba con menos tableros.",
+  "boardCount": "{count, plural, =1{1 tablero} other{{count} tableros}}",
+  "@boardCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fewerBoards": "Menos tableros",
+  "moreBoards": "Más tableros",
+  "boardNumber": "Tablero {number}",
+  "@boardNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "boardsFile": "tableros-bingo-cristiano",
+  "cardsFile": "cartas-bingo-cristiano",
+  "charadesRules": "Uno actúa sin hablar y su equipo adivina. Son {rounds} rondas.",
+  "@charadesRules": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "teams": "Equipos",
+  "turnTime": "Tiempo por turno",
+  "difficulty": "Dificultad",
+  "easy": "Fácil",
+  "hard": "Difícil",
+  "all": "Todo",
+  "categories": "Categorías",
+  "chooseCategory": "Elige una categoría",
+  "start": "Empezar",
+  "teamRed": "Equipo Rojo",
+  "teamBlue": "Equipo Azul",
+  "teamGreen": "Equipo Verde",
+  "teamOrange": "Equipo Naranja",
+  "round": "Ronda {number} de {total}",
+  "@round": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "startTurn": "Empezar turno",
+  "passPhone": "Pasa el teléfono a quien va a actuar.\nLos demás, sin mirar.",
+  "pause": "Pausar",
+  "resume": "Seguir",
+  "seconds": "{count} segundos",
+  "@seconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skip": "Pasar",
+  "guessed": "Adivinaron",
+  "points": "{count, plural, =1{1 punto} other{{count} puntos}}",
+  "@points": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fixWords": "¿Algo mal? Toca la palabra para corregir.",
+  "seeResult": "Ver resultado",
+  "nextTeam": "Siguiente equipo",
+  "result": "Resultado",
+  "tie": "¡Empate!",
+  "winner": "¡Gana el\n{team}!",
+  "@winner": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "playAgain": "Jugar otra vez",
+  "leaveQuestion": "¿Salir?",
+  "leaveMessage": "Se perderán los puntos de esta partida.",
+  "leave": "Salir"
+}
