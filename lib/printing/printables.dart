@@ -10,23 +10,22 @@ import 'package:pdf/widgets.dart' as pw;
 import '../l10n/l10n.dart';
 import '../models/card.dart';
 
-const boardColumns = 4;
-const boardCards = boardColumns * boardColumns;
-
-/// Tableros al azar de 16 cartas, sin dos tableros con las mismas cartas.
-List<List<BingoCard>> randomBoards(int count, {Random? random}) {
+/// Tableros al azar de [size] x [size] cartas, sin dos tableros con las mismas cartas.
+List<List<BingoCard>> randomBoards(int count, {int size = 4, Random? random}) {
   final rng = random ?? Random();
   final seen = <String>{};
   final boards = <List<BingoCard>>[];
   while (boards.length < count) {
-    final board = (List.of(bingoCards)..shuffle(rng)).take(boardCards).toList();
+    final board = (List.of(
+      bingoCards,
+    )..shuffle(rng)).take(size * size).toList();
     final key = (board.map((c) => c.number).toList()..sort()).join(',');
     if (seen.add(key)) boards.add(board);
   }
   return boards;
 }
 
-/// PDF con un tablero por página.
+/// PDF con un tablero cuadrado por página.
 Future<Uint8List> boardsPdf(
   List<List<BingoCard>> boards,
   PdfPageFormat paper,
@@ -41,6 +40,7 @@ Future<Uint8List> boardsPdf(
   );
   final pdf = kit.document();
   for (final (index, board) in boards.indexed) {
+    final size = sqrt(board.length).round();
     pdf.addPage(
       pw.Page(
         pageFormat: paper,
@@ -57,9 +57,12 @@ Future<Uint8List> boardsPdf(
             pw.SizedBox(height: 8),
             pw.Expanded(
               child: _grid(
-                [for (final card in board) kit.card(card, nameSize: 12)],
-                columns: boardColumns,
-                rows: boardColumns,
+                [
+                  for (final card in board)
+                    kit.card(card, nameSize: size == 3 ? 16 : 12),
+                ],
+                columns: size,
+                rows: size,
                 gap: 6,
               ),
             ),

@@ -343,8 +343,8 @@ abstract class AppLocalizations {
   /// No description provided for @boardsDescription.
   ///
   /// In es, this message translates to:
-  /// **'16 cartas por hoja. Cada tablero sale diferente.'**
-  String get boardsDescription;
+  /// **'{count} cartas por hoja. Cada tablero sale diferente.'**
+  String boardsDescription(int count);
 
   /// No description provided for @allCards.
   ///

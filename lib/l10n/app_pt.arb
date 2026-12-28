@@ -40,7 +40,7 @@
   "paperA4": "Papel A4",
   "paperLetter": "Papel carta",
   "boards": "Cartelas",
-  "boardsDescription": "16 cartas por folha. Cada cartela sai diferente.",
+  "boardsDescription": "{count} cartas por folha. Cada cartela sai diferente.",
   "allCards": "Todas as cartas",
   "allCardsDescription": "As {cards} cartas para recortar e cantar. São {sheets} folhas.",
   "print": "Imprimir",

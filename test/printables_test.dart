@@ -43,6 +43,22 @@ void main() {
     });
   });
 
+  testWidgets('El PDF de 3x3 trae nueve cartas por tablero', (tester) async {
+    final boards = randomBoards(50, size: 3);
+    for (final board in boards) {
+      expect(board.toSet().length, 9);
+    }
+    await tester.runAsync(() async {
+      final bytes = await boardsPdf(
+        boards.take(2).toList(),
+        PdfPageFormat.a4,
+        l10n,
+      );
+      expect(_pages(bytes), 2);
+      _keep('tableros3.pdf', bytes);
+    });
+  });
+
   testWidgets('El PDF de cartas trae todas, nueve por hoja', (tester) async {
     await tester.runAsync(() async {
       final bytes = await allCardsPdf(PdfPageFormat.letter, l10n);
@@ -58,6 +74,12 @@ void main() {
     await tester.tap(find.text('Imprimibles'));
     await tester.pumpAndSettle();
     expect(find.text('10 tableros'), findsOneWidget);
+    expect(find.textContaining('16 cartas por hoja'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('3 × 3'));
+    await tester.tap(find.text('3 × 3'));
+    await tester.pump();
+    expect(find.textContaining('9 cartas por hoja'), findsOneWidget);
 
     await tester.ensureVisible(find.byTooltip('Más tableros'));
     await tester.tap(find.byTooltip('Más tableros'));

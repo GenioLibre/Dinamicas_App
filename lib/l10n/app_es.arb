@@ -60,7 +60,14 @@
   "paperA4": "Papel A4",
   "paperLetter": "Papel carta",
   "boards": "Tableros",
-  "boardsDescription": "16 cartas por hoja. Cada tablero sale diferente.",
+  "boardsDescription": "{count} cartas por hoja. Cada tablero sale diferente.",
+  "@boardsDescription": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "allCards": "Todas las cartas",
   "allCardsDescription": "Las {cards} cartas para recortar y cantar. Son {sheets} hojas.",
   "@allCardsDescription": {

@@ -40,7 +40,7 @@
   "paperA4": "A4 paper",
   "paperLetter": "Letter paper",
   "boards": "Boards",
-  "boardsDescription": "16 cards per sheet. Every board is different.",
+  "boardsDescription": "{count} cards per sheet. Every board is different.",
   "allCards": "All the cards",
   "allCardsDescription": "All {cards} cards to cut out and call. {sheets} sheets.",
   "print": "Print",

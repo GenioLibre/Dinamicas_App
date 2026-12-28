@@ -137,8 +137,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boards => 'Boards';
 
   @override
-  String get boardsDescription =>
-      '16 cards per sheet. Every board is different.';
+  String boardsDescription(int count) {
+    return '$count cards per sheet. Every board is different.';
+  }
 
   @override
   String get allCards => 'All the cards';

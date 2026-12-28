@@ -27,6 +27,7 @@ class _PrintablesPageState extends State<PrintablesPage> {
 
   PdfPageFormat _paper = PdfPageFormat.a4;
   int _boards = 10;
+  int _size = 4;
   double? _progress; // null: nada en marcha
 
   Future<void> _run(
@@ -102,17 +103,39 @@ class _PrintablesPageState extends State<PrintablesPage> {
                       const SizedBox(height: 16),
                       _PrintTile(
                         title: context.l10n.boards,
-                        description: context.l10n.boardsDescription,
+                        description: context.l10n.boardsDescription(
+                          _size * _size,
+                        ),
                         cover: const [28, 24, 37, 12],
                         busy: busy,
                         onPrint: () => _printBoards(share: false),
                         onShare: () => _printBoards(share: true),
-                        child: _BoardCounter(
-                          value: _boards,
-                          max: _maxBoards,
-                          onChanged: busy
-                              ? null
-                              : (v) => setState(() => _boards = v),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(height: 12),
+                            SegmentedButton<int>(
+                              showSelectedIcon: false,
+                              segments: [
+                                for (final size in const [3, 4])
+                                  ButtonSegment(
+                                    value: size,
+                                    label: Text('$size × $size'),
+                                  ),
+                              ],
+                              selected: {_size},
+                              onSelectionChanged: busy
+                                  ? null
+                                  : (v) => setState(() => _size = v.first),
+                            ),
+                            _BoardCounter(
+                              value: _boards,
+                              max: _maxBoards,
+                              onChanged: busy
+                                  ? null
+                                  : (v) => setState(() => _boards = v),
+                            ),
+                          ],
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -141,7 +164,7 @@ class _PrintablesPageState extends State<PrintablesPage> {
   Future<void> _printBoards({required bool share}) => _run(
     context.l10n.boardsFile,
     (paper, progress) => boardsPdf(
-      randomBoards(_boards),
+      randomBoards(_boards, size: _size),
       paper,
       context.l10n,
       onProgress: progress,
