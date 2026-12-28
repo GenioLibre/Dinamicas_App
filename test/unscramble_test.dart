@@ -422,7 +422,7 @@ void main() {
   ) async {
     SharedPreferences.setMockInitialValues({'descifralo.record.hard': 7});
     await SavedGame.init();
-    SavedGame.setScrambleRecord('hard', 10, 2);
+    SavedGame.setScrambleRecord('hard', 60, 2);
     for (final code in languageNames.keys) {
       await pump(tester, const UnscrambleSetupPage(), code: code);
       final l10n = lookupAppLocalizations(Locale(code));
@@ -431,13 +431,13 @@ void main() {
           tester.scrollUntilVisible(what, step, scrollable: list);
       // El récord de antes se conserva en 30 segundos.
       await seek(find.textContaining(l10n.record(7)), 100);
-      await seek(find.text('10 s'), -100);
-      expect(find.text('50 s'), findsOneWidget);
-      await tester.tap(find.text('10 s'));
+      await seek(find.text('60 s'), -100);
+      expect(find.text('90 s'), findsOneWidget);
+      await tester.tap(find.text('60 s'));
       await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.easy));
       await tester.pumpAndSettle();
-      expect(find.text('10'), findsOneWidget);
+      expect(find.text('60'), findsOneWidget);
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.leave));
