@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'l10n/l10n.dart';
+import 'models/covers.dart';
 import 'models/saved_game.dart';
 import 'pages/home_page.dart';
 import 'theme.dart';
@@ -7,6 +8,7 @@ import 'theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SavedGame.init();
+  await Covers.init();
   appLanguage.value = SavedGame.language;
   runApp(const MyApp());
 }

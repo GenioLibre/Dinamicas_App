@@ -79,6 +79,7 @@ flutter:
   assets:
     - assets/cartas/
     - assets/sonidos/
+    - assets/portadas/
 
   fonts:
     - family: BricolageDisplay

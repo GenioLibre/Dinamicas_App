@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../models/card.dart';
+import '../models/covers.dart';
 import '../theme.dart';
 import '../widgets/loteria_card.dart';
 import '../widgets/language_button.dart';
@@ -12,7 +13,8 @@ import 'unscramble_setup_page.dart';
 class GameEntry {
   final String title;
   final String description;
-  final List<int> cover; // Números de las cartas de portada
+  final String image; // Portada en assets/portadas/, sin extensión
+  final List<int> cover; // Cartas que se ven si no hay portada
   final Color color;
   final Color onColor;
   final WidgetBuilder builder;
@@ -20,6 +22,7 @@ class GameEntry {
   const GameEntry({
     required this.title,
     required this.description,
+    required this.image,
     required this.cover,
     required this.color,
     required this.onColor,
@@ -32,6 +35,7 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
   GameEntry(
     title: l10n.bingoTitle,
     description: l10n.bingoDescription,
+    image: 'bingo',
     cover: [28, 3, 10, 12],
     color: AppColors.purple,
     onColor: Colors.white,
@@ -40,6 +44,7 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
   GameEntry(
     title: l10n.charadesTitle,
     description: l10n.charadesDescription,
+    image: 'charada',
     cover: [4, 5, 33, 26],
     color: AppColors.gold,
     onColor: AppColors.onGold,
@@ -48,6 +53,7 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
   GameEntry(
     title: l10n.unscrambleTitle,
     description: l10n.unscrambleDescription,
+    image: 'descifralo',
     cover: [54, 22, 46, 17],
     color: AppColors.lilac,
     onColor: AppColors.onGold,
@@ -159,24 +165,7 @@ class _GameTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
-              height: 100,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final card in cardsByNumber(game.cover))
-                    Expanded(
-                      child: Image.asset(
-                        card.imagePath,
-                        fit: BoxFit.cover,
-                        alignment: const Alignment(0, -0.5),
-                        cacheWidth: 400,
-                        excludeFromSemantics: true,
-                      ),
-                    ),
-                ],
-              ),
-            ),
+            SizedBox(height: 100, child: _picture()),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               child: Column(
@@ -208,4 +197,34 @@ class _GameTile extends StatelessWidget {
       ),
     );
   }
+
+  Widget _picture() {
+    final image = Covers.of(game.image);
+    if (image != null) {
+      return Image.asset(
+        image,
+        fit: BoxFit.cover,
+        cacheWidth: 1680,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => _cards(),
+      );
+    }
+    return _cards();
+  }
+
+  Widget _cards() => Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final card in cardsByNumber(game.cover))
+        Expanded(
+          child: Image.asset(
+            card.imagePath,
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, -0.5),
+            cacheWidth: 400,
+            excludeFromSemantics: true,
+          ),
+        ),
+    ],
+  );
 }
