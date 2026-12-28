@@ -96,7 +96,11 @@ void main() {
         for (final word in scrambleWords(code, level)) {
           await pump(
             tester,
-            UnscramblePage(level: level, deck: ScrambleDeck([word])),
+            UnscramblePage(
+              seconds: 30,
+              level: level,
+              deck: ScrambleDeck([word]),
+            ),
             code: code,
           );
           final l10n = lookupAppLocalizations(Locale(code));
@@ -153,13 +157,17 @@ void main() {
     expect(second.next().text, seen.first);
   });
 
-  testWidgets('Se equivoca, corrige, y a los tres fallos ve su pergamino', (
+  testWidgets('Sube la torre, pasa tres veces y termina por tiempo', (
     tester,
   ) async {
     const word = ScrambleWord('Noé', 'Construyó un arca');
     await pump(
       tester,
-      UnscramblePage(level: ScrambleLevel.easy, deck: ScrambleDeck([word])),
+      UnscramblePage(
+        level: ScrambleLevel.easy,
+        seconds: 10,
+        deck: ScrambleDeck([word]),
+      ),
     );
     await spell(tester, 'Oné');
     expect(find.text('Casi. Toca una letra para quitarla.'), findsOneWidget);
@@ -167,33 +175,68 @@ void main() {
       await tester.tap(find.byKey(ValueKey(slot)));
       await tester.pump();
     }
-    await spell(tester, 'Noé');
-    expect(find.text('¡Muy bien!'), findsOneWidget);
-    expect(SavedGame.scrambleRecord('easy'), 1);
-
-    await tester.tap(find.text('Siguiente palabra'));
-    await tester.pump();
-    // Un fallo por tiempo y dos por rendirse.
-    for (var i = 0; i < 30; i++) {
-      await tester.pump(const Duration(seconds: 1));
-    }
-    expect(find.text('La palabra era'), findsOneWidget);
-    for (var i = 0; i < 2; i++) {
+    for (var floor = 1; floor <= 6; floor++) {
+      await spell(tester, 'Noé');
+      await tester.pumpAndSettle();
+      expect(find.text('¡Muy bien!'), findsOneWidget);
+      expect(SavedGame.scrambleRecord('easy', 10), floor);
       await tester.tap(find.text('Siguiente palabra'));
       await tester.pump();
-      await tester.tap(find.text('No la sé'));
+    }
+
+    // Tres pases; el cuarto ya no se puede, pero el juego sigue.
+    const left = ['no quedan vidas', 'queda 1 vida', 'quedan 2 vidas'];
+    for (var lives = 2; lives >= 0; lives--) {
+      await tester.tap(find.text('No la sé (${lives + 1})'));
+      await tester.pump();
+      expect(find.text('La palabra era'), findsOneWidget);
+      expect(find.text('6 pisos, ${left[lives]}'), findsOneWidget);
+      await tester.tap(find.text('Siguiente palabra'));
       await tester.pump();
     }
-    await tester.tap(find.text('Ver mi pergamino'));
+    await tester.tap(find.text('No la sé (0)'));
+    await tester.pump();
+    expect(find.text('La palabra era'), findsNothing);
+
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(find.textContaining('¡Se acabó el tiempo!'), findsOneWidget);
+    expect(find.text('Siguiente palabra'), findsNothing);
+    await tester.tap(find.text('Ver mi torre'));
     await tester.pumpAndSettle();
     expect(find.text('¡Nuevo récord!'), findsOneWidget);
-    expect(find.text('Construyó un arca'), findsOneWidget);
+    expect(find.text('Noé'), findsNWidgets(6));
+    // Cada tiempo tiene su propio récord.
+    expect(SavedGame.scrambleRecord('easy', 30), 0);
 
     await tester.tap(find.text('Jugar otra vez'));
     await tester.pump();
     expect(find.text('Letra (3)'), findsOneWidget);
-    expect(find.text('0 líneas'), findsOneWidget);
+    expect(find.text('0 pisos'), findsOneWidget);
+    expect(find.byIcon(Icons.favorite), findsNWidgets(3));
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('El tiempo termina el juego aunque queden vidas', (tester) async {
+    const word = ScrambleWord('Noé', 'Construyó un arca');
+    await pump(
+      tester,
+      UnscramblePage(
+        level: ScrambleLevel.easy,
+        seconds: 20,
+        deck: ScrambleDeck([word]),
+      ),
+    );
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    await tester.tap(find.text('Ver mi torre'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Esta vez no hubo pisos. ¡Prueba otra vez!'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Las ayudas se gastan y la pausa esconde las letras', (
@@ -202,7 +245,11 @@ void main() {
     const word = ScrambleWord('Melquisedec', 'Rey de Salem');
     await pump(
       tester,
-      UnscramblePage(level: ScrambleLevel.expert, deck: ScrambleDeck([word])),
+      UnscramblePage(
+        seconds: 30,
+        level: ScrambleLevel.expert,
+        deck: ScrambleDeck([word]),
+      ),
     );
     for (var left = 3; left > 0; left--) {
       await tester.tap(find.text('Letra ($left)'));
@@ -215,20 +262,38 @@ void main() {
     await tester.tap(find.byTooltip('Pausar'));
     await tester.pump(const Duration(seconds: 60));
     expect(find.text('M'), findsNothing);
-    expect(find.text('90'), findsOneWidget);
+    expect(find.text('30'), findsOneWidget);
     await tester.tap(find.text('Seguir'));
     await tester.pump();
     expect(find.text('M'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('El récord sale en la lista de niveles', (tester) async {
-    SavedGame.setScrambleRecord('hard', 7);
+  testWidgets('Se elige el tiempo, y cada uno muestra su récord', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'descifralo.record.hard': 7});
+    await SavedGame.init();
+    SavedGame.setScrambleRecord('hard', 10, 2);
     for (final code in languageNames.keys) {
       await pump(tester, const UnscrambleSetupPage(), code: code);
       final l10n = lookupAppLocalizations(Locale(code));
-      expect(find.textContaining(l10n.record(7)), findsOneWidget);
-      expect(find.textContaining(l10n.record(0)), findsNWidgets(3));
+      final list = find.byType(Scrollable).first;
+      Future<void> seek(Finder what, double step) =>
+          tester.scrollUntilVisible(what, step, scrollable: list);
+      // El récord de antes se conserva en 30 segundos.
+      await seek(find.textContaining(l10n.record(7)), 100);
+      await seek(find.text('10 s'), -100);
+      await tester.tap(find.text('10 s'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.easy));
+      await tester.pumpAndSettle();
+      expect(find.text('10'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.leave));
+      await tester.pumpAndSettle();
+      await seek(find.textContaining(l10n.record(2)), 100);
     }
   });
 }

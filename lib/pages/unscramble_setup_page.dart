@@ -14,11 +14,17 @@ class UnscrambleSetupPage extends StatefulWidget {
 }
 
 class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
+  int _seconds = 30;
+
   Future<void> _start(ScrambleLevel level) async {
     final words = scrambleWords(context.l10n.localeName, level);
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => UnscramblePage(level: level, deck: ScrambleDeck(words)),
+        builder: (_) => UnscramblePage(
+          level: level,
+          seconds: _seconds,
+          deck: ScrambleDeck(words),
+        ),
       ),
     );
     if (mounted) setState(() {}); // El récord pudo cambiar.
@@ -45,7 +51,18 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
                     color: AppColors.inkSoft,
                   ),
                 ),
-                const SizedBox(height: 16),
+                _heading(l10n.wordTime),
+                SegmentedButton<int>(
+                  showSelectedIcon: false,
+                  segments: [
+                    for (final seconds in const [10, 20, 30])
+                      ButtonSegment(value: seconds, label: Text('$seconds s')),
+                  ],
+                  selected: {_seconds},
+                  onSelectionChanged: (value) =>
+                      setState(() => _seconds = value.first),
+                ),
+                _heading(l10n.chooseLevel),
                 for (final level in ScrambleLevel.values)
                   Card(
                     color: AppColors.surface,
@@ -66,7 +83,7 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
                       ),
                       subtitle: Text(
                         '${l10n.scrambleLevelDetail(level)}\n'
-                        '${l10n.record(SavedGame.scrambleRecord(level.name))}',
+                        '${l10n.record(SavedGame.scrambleRecord(level.name, _seconds))}',
                         style: const TextStyle(
                           fontSize: 15,
                           height: 1.35,
@@ -89,4 +106,12 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
       ),
     );
   }
+
+  Widget _heading(String text) => Padding(
+    padding: const EdgeInsets.only(top: 20, bottom: 10),
+    child: Text(
+      text,
+      style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+    ),
+  );
 }

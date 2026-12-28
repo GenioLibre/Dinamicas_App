@@ -10,17 +10,25 @@ import '../models/saved_game.dart';
 import '../theme.dart';
 import '../unscramble/puzzle.dart';
 import '../widgets/confirm_leave.dart';
+import '../widgets/word_tower.dart';
 
 enum _Phase { playing, answer, result }
 
 class UnscramblePage extends StatefulWidget {
+  /// Cuántas palabras se pueden pasar.
   static const lives = 3;
   static const helps = 3;
 
   final ScrambleLevel level;
+  final int seconds; // Por palabra
   final ScrambleDeck deck;
 
-  const UnscramblePage({super.key, required this.level, required this.deck});
+  const UnscramblePage({
+    super.key,
+    required this.level,
+    required this.seconds,
+    required this.deck,
+  });
 
   @override
   State<UnscramblePage> createState() => _UnscramblePageState();
@@ -31,14 +39,19 @@ class _UnscramblePageState extends State<UnscramblePage>
   late ScramblePuzzle _puzzle;
   _Phase _phase = _Phase.playing;
 
-  /// Palabras acertadas: las líneas del pergamino.
-  final List<ScrambleWord> _scroll = [];
+  /// Palabras acertadas: los pisos de la torre.
+  final List<String> _tower = [];
   int _lives = UnscramblePage.lives;
   int _helps = UnscramblePage.helps;
   bool _hintShown = false;
   bool _newRecord = false;
   int _left = 0;
   Timer? _timer;
+
+  bool get _timedOut => _left <= 0;
+
+  int get _record =>
+      SavedGame.scrambleRecord(widget.level.name, widget.seconds);
 
   bool get _paused => _phase == _Phase.playing && _timer == null;
 
@@ -64,7 +77,7 @@ class _UnscramblePageState extends State<UnscramblePage>
   void _nextWord() {
     _puzzle = ScramblePuzzle(widget.deck.next());
     _hintShown = false;
-    _left = widget.level.seconds;
+    _left = widget.seconds;
     _phase = _Phase.playing;
     _runTimer();
   }
@@ -72,9 +85,9 @@ class _UnscramblePageState extends State<UnscramblePage>
   void _runTimer() {
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       setState(() => _left--);
-      if (_left <= 0) {
+      if (_timedOut) {
         ringBell();
-        _miss();
+        _showAnswer();
       }
     });
   }
@@ -89,12 +102,16 @@ class _UnscramblePageState extends State<UnscramblePage>
     _timer = null;
   }
 
-  void _miss() {
+  void _showAnswer() {
     setState(() {
       _stopTimer();
-      _lives--;
       _phase = _Phase.answer;
     });
+  }
+
+  void _pass() {
+    _lives--;
+    _showAnswer();
   }
 
   /// Cambia las fichas y revisa si la palabra ya está.
@@ -106,15 +123,16 @@ class _UnscramblePageState extends State<UnscramblePage>
       return;
     }
     HapticFeedback.mediumImpact();
-    setState(() {
-      _stopTimer();
-      _scroll.add(_puzzle.word);
-      _phase = _Phase.answer;
-      if (_scroll.length > SavedGame.scrambleRecord(widget.level.name)) {
-        SavedGame.setScrambleRecord(widget.level.name, _scroll.length);
-        _newRecord = true;
-      }
-    });
+    _tower.add(_puzzle.word.text);
+    if (_tower.length > _record) {
+      SavedGame.setScrambleRecord(
+        widget.level.name,
+        widget.seconds,
+        _tower.length,
+      );
+      _newRecord = true;
+    }
+    _showAnswer();
   }
 
   void _useHelp(VoidCallback help) {
@@ -124,13 +142,13 @@ class _UnscramblePageState extends State<UnscramblePage>
 
   void _continue() {
     setState(() {
-      _lives > 0 ? _nextWord() : _phase = _Phase.result;
+      _timedOut ? _phase = _Phase.result : _nextWord();
     });
   }
 
   void _playAgain() {
     setState(() {
-      _scroll.clear();
+      _tower.clear();
       _lives = UnscramblePage.lives;
       _helps = UnscramblePage.helps;
       _newRecord = false;
@@ -140,7 +158,7 @@ class _UnscramblePageState extends State<UnscramblePage>
 
   Future<void> _askExit() async {
     _pause();
-    final leave = await confirmLeave(context, context.l10n.leaveScroll);
+    final leave = await confirmLeave(context, context.l10n.leaveTower);
     if (leave && mounted) Navigator.of(context).pop();
   }
 
@@ -222,19 +240,33 @@ class _UnscramblePageState extends State<UnscramblePage>
             ],
           ),
         ),
-        TextButton(onPressed: _paused ? null : _miss, child: Text(l10n.giveUp)),
-        const SizedBox(height: 4),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
+          child: SizedBox(
+            width: double.infinity,
+            height: 54,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.gold,
+                foregroundColor: AppColors.onGold,
+              ),
+              onPressed: _paused || _lives == 0 ? null : _pass,
+              icon: const Icon(Icons.skip_next),
+              label: Text('${l10n.giveUp} ($_lives)'),
+            ),
+          ),
+        ),
       ],
     );
   }
 
   Widget _buildStatus() {
     final l10n = context.l10n;
-    final urgent = _left <= 10;
+    final urgent = _left <= 5;
     return Column(
       children: [
         LinearProgressIndicator(
-          value: _left / widget.level.seconds,
+          value: _left / widget.seconds,
           minHeight: 8,
           color: urgent ? AppColors.gold : AppColors.purple,
           backgroundColor: AppColors.surface,
@@ -280,7 +312,7 @@ class _UnscramblePageState extends State<UnscramblePage>
               ),
               Expanded(
                 child: Text(
-                  l10n.lines(_scroll.length),
+                  l10n.floors(_tower.length),
                   textAlign: TextAlign.end,
                   style: const TextStyle(
                     fontSize: 17,
@@ -410,6 +442,7 @@ class _UnscramblePageState extends State<UnscramblePage>
     final l10n = context.l10n;
     final word = _puzzle.word;
     final solved = _puzzle.solved;
+    final floors = l10n.floors(_tower.length);
     return Column(
       children: [
         Expanded(
@@ -419,7 +452,12 @@ class _UnscramblePageState extends State<UnscramblePage>
               child: Column(
                 children: [
                   Text(
-                    solved ? l10n.wellDone : l10n.theWordWas,
+                    solved
+                        ? l10n.wellDone
+                        : _timedOut
+                        ? '${l10n.timeUp} ${l10n.theWordWas}'
+                        : l10n.theWordWas,
+                    textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w500,
@@ -448,22 +486,20 @@ class _UnscramblePageState extends State<UnscramblePage>
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  const SizedBox(height: 28),
-                  Text(
-                    '${l10n.lines(_scroll.length)}, ${l10n.livesLeft(_lives)}',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.inkSoft,
-                    ),
-                  ),
                 ],
               ),
             ),
           ),
         ),
-        _bigButton(_lives > 0 ? l10n.nextWord : l10n.seeScroll, _continue),
+        if (solved) WordTower(words: _tower, visible: 4, dropLast: true),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Text(
+            solved ? floors : '$floors, ${l10n.livesLeft(_lives)}',
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          ),
+        ),
+        _bigButton(_timedOut ? l10n.seeTower : l10n.nextWord, _continue),
       ],
     );
   }
@@ -477,7 +513,7 @@ class _UnscramblePageState extends State<UnscramblePage>
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
             children: [
               Text(
-                _newRecord ? l10n.newRecord : l10n.yourScroll,
+                _newRecord ? l10n.newRecord : l10n.yourTower,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: displayFont,
@@ -488,8 +524,7 @@ class _UnscramblePageState extends State<UnscramblePage>
               ),
               const SizedBox(height: 4),
               Text(
-                '${l10n.lines(_scroll.length)}. '
-                '${l10n.record(SavedGame.scrambleRecord(widget.level.name))}',
+                '${l10n.floors(_tower.length)}. ${l10n.record(_record)}',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 17,
@@ -498,7 +533,14 @@ class _UnscramblePageState extends State<UnscramblePage>
                 ),
               ),
               const SizedBox(height: 20),
-              _Scroll(words: _scroll),
+              if (_tower.isEmpty)
+                Text(
+                  l10n.emptyTower,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 18),
+                )
+              else
+                WordTower(words: _tower),
             ],
           ),
         ),
@@ -568,69 +610,6 @@ class _Tile extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Pergamino con las palabras acertadas.
-class _Scroll extends StatelessWidget {
-  final List<ScrambleWord> words;
-
-  const _Scroll({required this.words});
-
-  @override
-  Widget build(BuildContext context) {
-    final roll = Container(
-      height: 18,
-      decoration: BoxDecoration(
-        color: AppColors.gold,
-        borderRadius: BorderRadius.circular(9),
-      ),
-    );
-    return Column(
-      children: [
-        roll,
-        Container(
-          width: double.infinity,
-          margin: const EdgeInsets.symmetric(horizontal: 12),
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          color: const Color(0xFFFFF6E0),
-          child: words.isEmpty
-              ? Text(
-                  context.l10n.emptyScroll,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 17),
-                )
-              : Column(
-                  children: [
-                    for (final word in words)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                word.text,
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              Text(
-                                word.hint,
-                                style: const TextStyle(fontSize: 15),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-        ),
-        roll,
-      ],
     );
   }
 }

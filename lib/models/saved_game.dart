@@ -52,11 +52,14 @@ abstract final class SavedGame {
   static set usedScramble(Set<String> words) =>
       _prefs?.setStringList(_usedScramble, words.toList());
 
-  /// Pergamino más largo de cada nivel de Descífralo.
-  static int scrambleRecord(String level) =>
-      _prefs?.getInt('$_scrambleRecord.$level') ?? 0;
-  static void setScrambleRecord(String level, int lines) =>
-      _prefs?.setInt('$_scrambleRecord.$level', lines);
+  /// Torre más alta de Descífralo, por nivel y segundos por palabra.
+  /// Los récords de antes de elegir el tiempo cuentan como los de 30.
+  static int scrambleRecord(String level, int seconds) =>
+      _prefs?.getInt('$_scrambleRecord.$level.$seconds') ??
+      (seconds == 30 ? _prefs?.getInt('$_scrambleRecord.$level') : null) ??
+      0;
+  static void setScrambleRecord(String level, int seconds, int floors) =>
+      _prefs?.setInt('$_scrambleRecord.$level.$seconds', floors);
 
   static List<int> _read(String key) => [
     for (final value in _prefs?.getStringList(key) ?? const <String>[])

@@ -625,7 +625,7 @@ abstract class AppLocalizations {
   /// No description provided for @unscrambleRules.
   ///
   /// In es, this message translates to:
-  /// **'Ordena las letras y escribe tu pergamino, una línea por palabra. Si fallas {lives} veces, se termina.'**
+  /// **'Ordena las letras y levanta tu torre, un piso por palabra. Puedes pasar {lives} veces. Si se acaba el tiempo, termina el juego.'**
   String unscrambleRules(int lives);
 
   /// No description provided for @medium.
@@ -643,32 +643,26 @@ abstract class AppLocalizations {
   /// No description provided for @letterRange.
   ///
   /// In es, this message translates to:
-  /// **'De {min} a {max} letras, {seconds} segundos'**
-  String letterRange(int min, int max, int seconds);
+  /// **'De {min} a {max} letras'**
+  String letterRange(int min, int max);
 
   /// No description provided for @letterMinimum.
   ///
   /// In es, this message translates to:
-  /// **'{min} letras o más, {seconds} segundos'**
-  String letterMinimum(int min, int seconds);
+  /// **'{min} letras o más'**
+  String letterMinimum(int min);
 
   /// No description provided for @record.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =0{Sin récord todavía} =1{Récord: 1 línea} other{Récord: {count} líneas}}'**
+  /// **'{count, plural, =0{Sin récord todavía} =1{Récord: 1 piso} other{Récord: {count} pisos}}'**
   String record(int count);
 
-  /// No description provided for @lines.
+  /// No description provided for @floors.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{1 línea} other{{count} líneas}}'**
-  String lines(int count);
-
-  /// No description provided for @livesLeft.
-  ///
-  /// In es, this message translates to:
-  /// **'{count, plural, =0{no quedan vidas} =1{queda 1 vida} other{quedan {count} vidas}}'**
-  String livesLeft(int count);
+  /// **'{count, plural, =1{1 piso} other{{count} pisos}}'**
+  String floors(int count);
 
   /// No description provided for @tapLetters.
   ///
@@ -700,11 +694,11 @@ abstract class AppLocalizations {
   /// **'Letra'**
   String get letter;
 
-  /// No description provided for @giveUp.
+  /// No description provided for @timeUp.
   ///
   /// In es, this message translates to:
-  /// **'No la sé'**
-  String get giveUp;
+  /// **'¡Se acabó el tiempo!'**
+  String get timeUp;
 
   /// No description provided for @wellDone.
   ///
@@ -724,17 +718,17 @@ abstract class AppLocalizations {
   /// **'Siguiente palabra'**
   String get nextWord;
 
-  /// No description provided for @seeScroll.
+  /// No description provided for @seeTower.
   ///
   /// In es, this message translates to:
-  /// **'Ver mi pergamino'**
-  String get seeScroll;
+  /// **'Ver mi torre'**
+  String get seeTower;
 
-  /// No description provided for @yourScroll.
+  /// No description provided for @yourTower.
   ///
   /// In es, this message translates to:
-  /// **'Tu pergamino'**
-  String get yourScroll;
+  /// **'Tu torre'**
+  String get yourTower;
 
   /// No description provided for @newRecord.
   ///
@@ -742,17 +736,41 @@ abstract class AppLocalizations {
   /// **'¡Nuevo récord!'**
   String get newRecord;
 
-  /// No description provided for @emptyScroll.
+  /// No description provided for @emptyTower.
   ///
   /// In es, this message translates to:
-  /// **'Esta vez quedó en blanco. ¡Prueba otra vez!'**
-  String get emptyScroll;
+  /// **'Esta vez no hubo pisos. ¡Prueba otra vez!'**
+  String get emptyTower;
 
-  /// No description provided for @leaveScroll.
+  /// No description provided for @wordTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo por palabra'**
+  String get wordTime;
+
+  /// No description provided for @leaveTower.
   ///
   /// In es, this message translates to:
   /// **'Se terminará esta partida. Tu récord queda guardado.'**
-  String get leaveScroll;
+  String get leaveTower;
+
+  /// No description provided for @chooseLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un nivel'**
+  String get chooseLevel;
+
+  /// No description provided for @giveUp.
+  ///
+  /// In es, this message translates to:
+  /// **'No la sé'**
+  String get giveUp;
+
+  /// No description provided for @livesLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{no quedan vidas} =1{queda 1 vida} other{quedan {count} vidas}}'**
+  String livesLeft(int count);
 }
 
 class _AppLocalizationsDelegate

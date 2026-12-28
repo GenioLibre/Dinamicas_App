@@ -3,18 +3,17 @@ import 'dart:math';
 import '../models/saved_game.dart';
 import 'words.dart';
 
-/// Nivel por cantidad de letras, con su tiempo por palabra.
+/// Nivel por cantidad de letras.
 enum ScrambleLevel {
-  easy(3, 5, 30),
-  medium(6, 7, 45),
-  hard(8, 10, 60),
-  expert(11, 99, 90);
+  easy(3, 5),
+  medium(6, 7),
+  hard(8, 10),
+  expert(11, 99);
 
-  const ScrambleLevel(this.minLetters, this.maxLetters, this.seconds);
+  const ScrambleLevel(this.minLetters, this.maxLetters);
 
   final int minLetters;
   final int maxLetters;
-  final int seconds;
 }
 
 /// Palabra en un idioma, con su pista.

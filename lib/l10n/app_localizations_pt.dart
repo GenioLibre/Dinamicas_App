@@ -312,7 +312,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String unscrambleRules(int lives) {
-    return 'Ordene as letras e escreva seu pergaminho, uma linha por palavra. Se errar $lives vezes, acaba.';
+    return 'Ordene as letras e construa sua torre, um andar por palavra. Você pode pular $lives vezes. Se o tempo acabar, o jogo termina.';
   }
 
   @override
@@ -322,13 +322,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get expert => 'Especialista';
 
   @override
-  String letterRange(int min, int max, int seconds) {
-    return 'De $min a $max letras, $seconds segundos';
+  String letterRange(int min, int max) {
+    return 'De $min a $max letras';
   }
 
   @override
-  String letterMinimum(int min, int seconds) {
-    return '$min letras ou mais, $seconds segundos';
+  String letterMinimum(int min) {
+    return '$min letras ou mais';
   }
 
   @override
@@ -336,32 +336,20 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Recorde: $count linhas',
-      one: 'Recorde: 1 linha',
+      other: 'Recorde: $count andares',
+      one: 'Recorde: 1 andar',
       zero: 'Ainda sem recorde',
     );
     return '$_temp0';
   }
 
   @override
-  String lines(int count) {
+  String floors(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count linhas',
-      one: '1 linha',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String livesLeft(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'restam $count vidas',
-      one: 'resta 1 vida',
-      zero: 'sem vidas',
+      other: '$count andares',
+      one: '1 andar',
     );
     return '$_temp0';
   }
@@ -382,7 +370,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get letter => 'Letra';
 
   @override
-  String get giveUp => 'Não sei';
+  String get timeUp => 'O tempo acabou!';
 
   @override
   String get wellDone => 'Muito bem!';
@@ -394,18 +382,38 @@ class AppLocalizationsPt extends AppLocalizations {
   String get nextWord => 'Próxima palavra';
 
   @override
-  String get seeScroll => 'Ver meu pergaminho';
+  String get seeTower => 'Ver minha torre';
 
   @override
-  String get yourScroll => 'Seu pergaminho';
+  String get yourTower => 'Sua torre';
 
   @override
   String get newRecord => 'Novo recorde!';
 
   @override
-  String get emptyScroll => 'Desta vez ficou em branco. Tente de novo!';
+  String get emptyTower => 'Desta vez não houve andares. Tente de novo!';
 
   @override
-  String get leaveScroll =>
-      'Esta partida vai terminar. Seu recorde fica salvo.';
+  String get wordTime => 'Tempo por palavra';
+
+  @override
+  String get leaveTower => 'Esta partida vai terminar. Seu recorde fica salvo.';
+
+  @override
+  String get chooseLevel => 'Escolha um nível';
+
+  @override
+  String get giveUp => 'Não sei';
+
+  @override
+  String livesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'restam $count vidas',
+      one: 'resta 1 vida',
+      zero: 'sem vidas',
+    );
+    return '$_temp0';
+  }
 }

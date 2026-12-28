@@ -56,8 +56,8 @@ extension LocalizedContent on AppLocalizations {
 
   String scrambleLevelDetail(ScrambleLevel level) =>
       level == ScrambleLevel.expert
-      ? letterMinimum(level.minLetters, level.seconds)
-      : letterRange(level.minLetters, level.maxLetters, level.seconds);
+      ? letterMinimum(level.minLetters)
+      : letterRange(level.minLetters, level.maxLetters);
 
   String winTitle(BingoWin win) => switch (win) {
     BingoWin.row || BingoWin.column => winLine,

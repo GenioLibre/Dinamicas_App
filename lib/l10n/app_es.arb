@@ -176,17 +176,10 @@
   "leave": "Salir",
   "unscrambleTitle": "Descífralo",
   "unscrambleDescription": "Ordena las letras antes de que acabe el tiempo.",
-  "unscrambleRules": "Ordena las letras y escribe tu pergamino, una línea por palabra. Si fallas {lives} veces, se termina.",
-  "@unscrambleRules": {
-    "placeholders": {
-      "lives": {
-        "type": "int"
-      }
-    }
-  },
+  "unscrambleRules": "Ordena las letras y levanta tu torre, un piso por palabra. Puedes pasar {lives} veces. Si se acaba el tiempo, termina el juego.",
   "medium": "Medio",
   "expert": "Experto",
-  "letterRange": "De {min} a {max} letras, {seconds} segundos",
+  "letterRange": "De {min} a {max} letras",
   "@letterRange": {
     "placeholders": {
       "min": {
@@ -194,24 +187,18 @@
       },
       "max": {
         "type": "int"
-      },
-      "seconds": {
-        "type": "int"
       }
     }
   },
-  "letterMinimum": "{min} letras o más, {seconds} segundos",
+  "letterMinimum": "{min} letras o más",
   "@letterMinimum": {
     "placeholders": {
       "min": {
         "type": "int"
-      },
-      "seconds": {
-        "type": "int"
       }
     }
   },
-  "record": "{count, plural, =0{Sin récord todavía} =1{Récord: 1 línea} other{Récord: {count} líneas}}",
+  "record": "{count, plural, =0{Sin récord todavía} =1{Récord: 1 piso} other{Récord: {count} pisos}}",
   "@record": {
     "placeholders": {
       "count": {
@@ -219,16 +206,8 @@
       }
     }
   },
-  "lines": "{count, plural, =1{1 línea} other{{count} líneas}}",
-  "@lines": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "livesLeft": "{count, plural, =0{no quedan vidas} =1{queda 1 vida} other{quedan {count} vidas}}",
-  "@livesLeft": {
+  "floors": "{count, plural, =1{1 piso} other{{count} pisos}}",
+  "@floors": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -240,13 +219,31 @@
   "shuffle": "Mezclar",
   "hint": "Pista",
   "letter": "Letra",
-  "giveUp": "No la sé",
+  "timeUp": "¡Se acabó el tiempo!",
   "wellDone": "¡Muy bien!",
   "theWordWas": "La palabra era",
   "nextWord": "Siguiente palabra",
-  "seeScroll": "Ver mi pergamino",
-  "yourScroll": "Tu pergamino",
+  "seeTower": "Ver mi torre",
+  "yourTower": "Tu torre",
   "newRecord": "¡Nuevo récord!",
-  "emptyScroll": "Esta vez quedó en blanco. ¡Prueba otra vez!",
-  "leaveScroll": "Se terminará esta partida. Tu récord queda guardado."
+  "emptyTower": "Esta vez no hubo pisos. ¡Prueba otra vez!",
+  "wordTime": "Tiempo por palabra",
+  "leaveTower": "Se terminará esta partida. Tu récord queda guardado.",
+  "chooseLevel": "Elige un nivel",
+  "giveUp": "No la sé",
+  "livesLeft": "{count, plural, =0{no quedan vidas} =1{queda 1 vida} other{quedan {count} vidas}}",
+  "@livesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@unscrambleRules": {
+    "placeholders": {
+      "lives": {
+        "type": "int"
+      }
+    }
+  }
 }
