@@ -10,7 +10,7 @@ import '../models/saved_game.dart';
 import '../theme.dart';
 import '../unscramble/puzzle.dart';
 import '../widgets/confirm_leave.dart';
-import '../widgets/word_tower.dart';
+import '../widgets/tower.dart';
 
 enum _Phase { playing, answer, result }
 
@@ -39,8 +39,8 @@ class _UnscramblePageState extends State<UnscramblePage>
   late ScramblePuzzle _puzzle;
   _Phase _phase = _Phase.playing;
 
-  /// Palabras acertadas: los pisos de la torre.
-  final List<String> _tower = [];
+  /// Pisos de la torre: uno por palabra acertada.
+  int _floors = 0;
   int _lives = UnscramblePage.lives;
   int _helps = UnscramblePage.helps;
   bool _hintShown = false;
@@ -123,13 +123,9 @@ class _UnscramblePageState extends State<UnscramblePage>
       return;
     }
     HapticFeedback.mediumImpact();
-    _tower.add(_puzzle.word.text);
-    if (_tower.length > _record) {
-      SavedGame.setScrambleRecord(
-        widget.level.name,
-        widget.seconds,
-        _tower.length,
-      );
+    _floors++;
+    if (_floors > _record) {
+      SavedGame.setScrambleRecord(widget.level.name, widget.seconds, _floors);
       _newRecord = true;
     }
     _showAnswer();
@@ -148,7 +144,7 @@ class _UnscramblePageState extends State<UnscramblePage>
 
   void _playAgain() {
     setState(() {
-      _tower.clear();
+      _floors = 0;
       _lives = UnscramblePage.lives;
       _helps = UnscramblePage.helps;
       _newRecord = false;
@@ -312,7 +308,7 @@ class _UnscramblePageState extends State<UnscramblePage>
               ),
               Expanded(
                 child: Text(
-                  l10n.floors(_tower.length),
+                  l10n.floors(_floors),
                   textAlign: TextAlign.end,
                   style: const TextStyle(
                     fontSize: 17,
@@ -442,7 +438,7 @@ class _UnscramblePageState extends State<UnscramblePage>
     final l10n = context.l10n;
     final word = _puzzle.word;
     final solved = _puzzle.solved;
-    final floors = l10n.floors(_tower.length);
+    final floors = l10n.floors(_floors);
     return Column(
       children: [
         Expanded(
@@ -491,11 +487,11 @@ class _UnscramblePageState extends State<UnscramblePage>
             ),
           ),
         ),
-        if (solved) WordTower(words: _tower, visible: 4, dropLast: true),
+        if (solved) Tower(floors: _floors, visible: 4, dropLast: true),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Text(
-            solved ? floors : '$floors, ${l10n.livesLeft(_lives)}',
+            solved || _timedOut ? floors : '$floors, ${l10n.livesLeft(_lives)}',
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
           ),
         ),
@@ -508,40 +504,43 @@ class _UnscramblePageState extends State<UnscramblePage>
     final l10n = context.l10n;
     return Column(
       children: [
+        const SizedBox(height: 12),
+        Text(
+          _newRecord ? l10n.newRecord : l10n.yourTower,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontFamily: displayFont,
+            fontSize: 38,
+            height: 1.1,
+            color: AppColors.purple,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '${l10n.floors(_floors)}. ${l10n.record(_record)}',
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w500,
+            color: AppColors.inkSoft,
+          ),
+        ),
         Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-            children: [
-              Text(
-                _newRecord ? l10n.newRecord : l10n.yourTower,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontFamily: displayFont,
-                  fontSize: 38,
-                  height: 1.1,
-                  color: AppColors.purple,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '${l10n.floors(_tower.length)}. ${l10n.record(_record)}',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.inkSoft,
-                ),
-              ),
-              const SizedBox(height: 20),
-              if (_tower.isEmpty)
-                Text(
-                  l10n.emptyTower,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 18),
-                )
-              else
-                WordTower(words: _tower),
-            ],
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Center(
+              child: _floors == 0
+                  ? Text(
+                      l10n.emptyTower,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 18),
+                    )
+                  // Se aleja lo necesario para verla completa.
+                  : FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Tower(floors: _floors),
+                    ),
+            ),
           ),
         ),
         _bigButton(l10n.playAgain, _playAgain),

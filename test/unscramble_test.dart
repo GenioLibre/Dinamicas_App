@@ -13,6 +13,7 @@ import 'package:cartas_cristianas/pages/unscramble_setup_page.dart';
 import 'package:cartas_cristianas/theme.dart';
 import 'package:cartas_cristianas/unscramble/puzzle.dart';
 import 'package:cartas_cristianas/unscramble/words.dart';
+import 'package:cartas_cristianas/widgets/tower.dart';
 
 void main() {
   setUpAll(() async {
@@ -206,7 +207,8 @@ void main() {
     await tester.tap(find.text('Ver mi torre'));
     await tester.pumpAndSettle();
     expect(find.text('¡Nuevo récord!'), findsOneWidget);
-    expect(find.text('Noé'), findsNWidgets(6));
+    expect(tester.widget<Tower>(find.byType(Tower)).floors, 6);
+    expect(find.text('Noé'), findsNothing); // La torre no lleva palabras.
     // Cada tiempo tiene su propio récord.
     expect(SavedGame.scrambleRecord('easy', 30), 0);
 
@@ -216,6 +218,34 @@ void main() {
     expect(find.text('0 pisos'), findsOneWidget);
     expect(find.byIcon(Icons.favorite), findsNWidgets(3));
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Una torre de 50 pisos se ve completa', (tester) async {
+    const word = ScrambleWord('Noé', 'Construyó un arca');
+    await pump(
+      tester,
+      UnscramblePage(
+        level: ScrambleLevel.easy,
+        seconds: 50,
+        deck: ScrambleDeck([word]),
+      ),
+    );
+    for (var floor = 1; floor <= 50; floor++) {
+      await spell(tester, 'Noé');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Siguiente palabra'));
+      await tester.pump();
+    }
+    for (var i = 0; i < 50; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(find.text('50 pisos'), findsOneWidget);
+    await tester.tap(find.text('Ver mi torre'));
+    await tester.pumpAndSettle();
+    expect(find.text('50 pisos. Récord: 50 pisos'), findsOneWidget);
+    final tower = tester.getRect(find.byType(Tower));
+    expect(tower.top, greaterThan(56));
+    expect(tower.bottom, lessThan(640 - 80));
   });
 
   testWidgets('El tiempo termina el juego aunque queden vidas', (tester) async {
@@ -284,6 +314,7 @@ void main() {
       // El récord de antes se conserva en 30 segundos.
       await seek(find.textContaining(l10n.record(7)), 100);
       await seek(find.text('10 s'), -100);
+      expect(find.text('50 s'), findsOneWidget);
       await tester.tap(find.text('10 s'));
       await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.easy));

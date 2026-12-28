@@ -55,7 +55,7 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
                 SegmentedButton<int>(
                   showSelectedIcon: false,
                   segments: [
-                    for (final seconds in const [10, 20, 30])
+                    for (final seconds in const [10, 20, 30, 50])
                       ButtonSegment(value: seconds, label: Text('$seconds s')),
                   ],
                   selected: {_seconds},
