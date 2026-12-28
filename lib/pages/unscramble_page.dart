@@ -448,14 +448,6 @@ class _UnscramblePageState extends State<UnscramblePage>
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    word.reference,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
                   const SizedBox(height: 28),
                   Text(
                     '${l10n.lines(_scroll.length)}, ${l10n.livesLeft(_lives)}',
@@ -580,7 +572,7 @@ class _Tile extends StatelessWidget {
   }
 }
 
-/// Pergamino con las palabras acertadas y sus citas.
+/// Pergamino con las palabras acertadas.
 class _Scroll extends StatelessWidget {
   final List<ScrambleWord> words;
 
@@ -614,26 +606,24 @@ class _Scroll extends StatelessWidget {
                     for (final word in words)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Row(
-                          spacing: 12,
-                          children: [
-                            Expanded(
-                              child: Text(
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
                                 word.text,
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
-                            ),
-                            Flexible(
-                              child: Text(
-                                word.reference,
-                                textAlign: TextAlign.end,
+                              Text(
+                                word.hint,
                                 style: const TextStyle(fontSize: 15),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                   ],

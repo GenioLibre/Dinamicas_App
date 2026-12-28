@@ -17,13 +17,12 @@ enum ScrambleLevel {
   final int seconds;
 }
 
-/// Palabra en un idioma, con su pista y su cita ya traducidas.
+/// Palabra en un idioma, con su pista.
 class ScrambleWord {
   final String text;
   final String hint;
-  final String reference;
 
-  const ScrambleWord(this.text, this.hint, this.reference);
+  const ScrambleWord(this.text, this.hint);
 
   /// Letras en mayúscula y sin tildes: `MOISES`.
   List<String> get letters => [
@@ -40,12 +39,10 @@ class ScrambleWord {
 List<ScrambleWord> scrambleWords(String language, ScrambleLevel level) {
   final words = <ScrambleWord>[];
   for (final entry in scrambleEntries) {
-    final (text, hint) = entry.texts[language]!;
-    if (text.length < level.minLetters || text.length > level.maxLetters) {
-      continue;
+    final (text, hint) = entry[language]!;
+    if (text.length >= level.minLetters && text.length <= level.maxLetters) {
+      words.add(ScrambleWord(text, hint));
     }
-    final [book, verse] = entry.reference.split(' ');
-    words.add(ScrambleWord(text, hint, '${bookNames[book]![language]} $verse'));
   }
   return words;
 }

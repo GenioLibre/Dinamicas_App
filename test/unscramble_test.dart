@@ -54,7 +54,7 @@ void main() {
 
   /// Escribe [text] tocando fichas.
   Future<void> spell(WidgetTester tester, String text) async {
-    for (final letter in ScrambleWord(text, '', '').letters) {
+    for (final letter in ScrambleWord(text, '').letters) {
       final tiles = find.byWidgetPredicate(
         (w) =>
             w.key is ValueKey<String> &&
@@ -68,7 +68,7 @@ void main() {
   }
 
   for (final code in languageNames.keys) {
-    test('$code: palabras, pistas y citas completas', () {
+    test('$code: palabras y pistas completas, sin citas', () {
       final all = [
         for (final level in ScrambleLevel.values) ...scrambleWords(code, level),
       ];
@@ -82,7 +82,7 @@ void main() {
       for (final word in all) {
         expect(word.letters.join(), matches(RegExp(r'^[A-ZÑ]+$')));
         expect(word.hint, isNotEmpty);
-        expect(word.reference, matches(RegExp(r'^.+ \d+:\d+$')));
+        expect(word.hint, isNot(matches(RegExp(r'\d+:\d+'))));
       }
       for (final level in ScrambleLevel.values) {
         expect(scrambleWords(code, level).length, greaterThanOrEqualTo(20));
@@ -109,7 +109,6 @@ void main() {
           expect(scroll.position.maxScrollExtent, 0, reason: word.text);
           await spell(tester, word.text);
           expect(find.text(l10n.wellDone), findsOneWidget, reason: word.text);
-          expect(find.text(word.reference), findsOneWidget);
         }
       }
       await tester.pumpWidget(const SizedBox());
@@ -157,7 +156,7 @@ void main() {
   testWidgets('Se equivoca, corrige, y a los tres fallos ve su pergamino', (
     tester,
   ) async {
-    const word = ScrambleWord('Noé', 'Construyó un arca', 'Génesis 6:14');
+    const word = ScrambleWord('Noé', 'Construyó un arca');
     await pump(
       tester,
       UnscramblePage(level: ScrambleLevel.easy, deck: ScrambleDeck([word])),
@@ -188,7 +187,7 @@ void main() {
     await tester.tap(find.text('Ver mi pergamino'));
     await tester.pumpAndSettle();
     expect(find.text('¡Nuevo récord!'), findsOneWidget);
-    expect(find.text('Génesis 6:14'), findsOneWidget);
+    expect(find.text('Construyó un arca'), findsOneWidget);
 
     await tester.tap(find.text('Jugar otra vez'));
     await tester.pump();
@@ -200,7 +199,7 @@ void main() {
   testWidgets('Las ayudas se gastan y la pausa esconde las letras', (
     tester,
   ) async {
-    const word = ScrambleWord('Melquisedec', 'Rey de Salem', 'Génesis 14:18');
+    const word = ScrambleWord('Melquisedec', 'Rey de Salem');
     await pump(
       tester,
       UnscramblePage(level: ScrambleLevel.expert, deck: ScrambleDeck([word])),
