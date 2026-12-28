@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -53,6 +55,46 @@ void main() {
       expect(SavedGame.usedWords.length, 1);
     },
   );
+
+  test('Al agotarse, no vuelve enseguida una palabra reciente', () {
+    for (var seed = 0; seed < 50; seed++) {
+      SavedGame.usedWords = {};
+      final deck = WordDeck(
+        [charadesCategories.first],
+        CharadesLevel.easy,
+        random: Random(seed),
+      );
+      final words = [for (var i = 0; i < 60; i++) deck.next()];
+      for (var i = 0; i < words.length; i++) {
+        final next = words.skip(i + 1).take(9);
+        expect(next, isNot(contains(words[i])), reason: 'semilla $seed');
+      }
+      expect(words.take(20).toSet().length, 20);
+    }
+  });
+
+  test('Dos palabras parecidas no salen seguidas', () {
+    const pairs = [
+      ('Zaqueo', 'Zaqueo sube al árbol'),
+      ('Moisés', 'Moisés en la canasta'),
+      ('Noé', 'El arca de Noé'),
+      ('Goliat', 'David y Goliat'),
+    ];
+    for (var seed = 0; seed < 50; seed++) {
+      SavedGame.usedWords = {};
+      final deck = WordDeck(
+        charadesCategories,
+        CharadesLevel.easy,
+        random: Random(seed),
+      );
+      final words = [for (var i = 0; i < 120; i++) deck.next()];
+      expect(words.toSet().length, 120);
+      for (final (a, b) in pairs) {
+        final gap = (words.indexOf(a) - words.indexOf(b)).abs();
+        expect(gap, greaterThan(5), reason: '$a / $b, semilla $seed');
+      }
+    }
+  });
 
   test('Los turnos rotan tres rondas y el marcador decide', () {
     final match = CharadesMatch(2);

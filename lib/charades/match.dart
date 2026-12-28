@@ -37,10 +37,15 @@ class TurnWord {
 }
 
 /// Mazo que no repite palabras hasta que salen todas, ni entre partidas.
+/// Separa las parecidas, como «Zaqueo» y «Zaqueo sube al árbol».
 class WordDeck {
+  /// Cuántas palabras atrás se mira para no sacar una parecida.
+  static const _memory = 12;
+
   final List<String> _all;
   final Random _random;
   final List<String> _left = [];
+  final List<String> _recent = [];
 
   WordDeck(
     List<CharadesCategory> categories,
@@ -57,19 +62,59 @@ class WordDeck {
   }
 
   String next() {
-    if (_left.isEmpty) {
-      final used = SavedGame.usedWords;
-      _left.addAll(_all.where((word) => !used.contains(word)));
-      if (_left.isEmpty) {
-        SavedGame.usedWords = used.difference(_all.toSet());
-        _left.addAll(_all);
-      }
-      _left.shuffle(_random);
+    if (_left.isEmpty) _refill();
+    var word = _left.first;
+    var best = -1;
+    for (final candidate in _left) {
+      final distance = _distance(candidate);
+      if (distance > best) (word, best) = (candidate, distance);
+      if (best == _memory) break;
     }
-    final word = _left.removeLast();
+    _left.remove(word);
+
+    _recent.add(word);
+    if (_recent.length > _memory) _recent.removeAt(0);
     SavedGame.usedWords = SavedGame.usedWords..add(word);
     return word;
   }
+
+  /// Hace cuántas palabras salió una parecida, hasta [_memory].
+  int _distance(String word) {
+    final keys = _keys(word);
+    final last = _recent.lastIndexWhere(
+      (other) => _keys(other).any(keys.contains),
+    );
+    return last < 0 ? _memory : _recent.length - 1 - last;
+  }
+
+  void _refill() {
+    final used = SavedGame.usedWords;
+    _left.addAll(_all.where((word) => !used.contains(word)));
+    if (_left.isNotEmpty) {
+      _left.shuffle(_random);
+      return;
+    }
+    // Ya salieron todas: vuelven primero las que salieron hace más tiempo.
+    final oldest = used.where(_all.toSet().contains).toList();
+    final half = oldest.length ~/ 2;
+    _left
+      ..addAll(oldest.take(half).toList()..shuffle(_random))
+      ..addAll(oldest.skip(half).toList()..shuffle(_random));
+    SavedGame.usedWords = used.difference(_all.toSet());
+  }
+
+  /// Partes que hacen parecidas a dos palabras, sin artículos ni plurales.
+  static Set<String> _keys(String word) => {
+    for (final part in word.toLowerCase().split(RegExp(r"[ ']")))
+      if (part.length > 2 && !_common.contains(part))
+        part.replaceFirst(RegExp(r's$'), ''),
+  };
+
+  static const _common = {
+    'los', 'las', 'del', 'una', 'con', 'por', 'sus', 'jesús', //
+    'the', 'and', 'his', 'her', 'with', 'jesus',
+    'dos', 'das', 'uma', 'com', 'seu', 'sua',
+  };
 }
 
 /// Marcador y orden de turnos de una partida.
