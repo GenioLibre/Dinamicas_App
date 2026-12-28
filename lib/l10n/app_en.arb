@@ -62,10 +62,10 @@
   "categories": "Categories",
   "chooseCategory": "Choose a category",
   "start": "Start",
-  "teamPurple": "Purple Team",
-  "teamGold": "Gold Team",
-  "teamPink": "Pink Team",
-  "teamGray": "Gray Team",
+  "teamRed": "Red Team",
+  "teamBlue": "Blue Team",
+  "teamYellow": "Yellow Team",
+  "teamGreen": "Green Team",
   "round": "Round {number} of {total}",
   "startTurn": "Start turn",
   "passPhone": "Hand the phone to the person acting.\nEveryone else, no peeking.",
@@ -125,5 +125,10 @@
   "categoryFeeling": "Feeling or virtue",
   "categoryVerb": "Verb",
   "categoryEvent": "Event",
-  "categoryBelief": "Teaching"
+  "categoryBelief": "Teaching",
+  "endMatch": "End the game",
+  "endMatchQuestion": "End the game?",
+  "endMatchMessage": "You will see the summary and who won.",
+  "endMatchUneven": "Note: not every team has played the same number of turns.",
+  "endMatchAction": "End"
 }

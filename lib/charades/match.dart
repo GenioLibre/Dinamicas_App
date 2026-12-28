@@ -7,10 +7,10 @@ import 'words.dart';
 enum CharadesLevel { easy, hard, all }
 
 enum CharadesTeam {
-  purple(Color(0xFF5A2A82)),
-  gold(Color(0xFFF4B942), onFill: Color(0xFF2A1638), text: Color(0xFF8A5C00)),
-  pink(Color(0xFFB03A78)),
-  gray(Color(0xFF5B5566));
+  red(Color(0xFFB3263E)),
+  blue(Color(0xFF2F4FA8)),
+  yellow(Color(0xFFF4B942), onFill: Color(0xFF2A1638), text: Color(0xFF8A5C00)),
+  green(Color(0xFF2B7A57));
 
   const CharadesTeam(
     this.fill, {
@@ -124,12 +124,18 @@ class CharadesMatch {
   final List<CharadesTeam> teams;
   final List<int> scores;
   int _turn = 0;
+  bool _ended = false;
 
   CharadesMatch(int teamCount)
     : teams = CharadesTeam.values.take(teamCount).toList(),
       scores = List.filled(teamCount, 0);
 
-  bool get finished => _turn >= rounds * teams.length;
+  bool get started => _turn > 0;
+
+  /// Si todos los equipos han jugado los mismos turnos.
+  bool get even => _turn % teams.length == 0;
+
+  bool get finished => _ended || _turn >= rounds * teams.length;
   bool get lastTurn => _turn == rounds * teams.length - 1;
   int get round => _turn ~/ teams.length + 1;
   CharadesTeam get team => teams[_turn % teams.length];
@@ -138,6 +144,9 @@ class CharadesMatch {
     scores[_turn % teams.length] += words.where((w) => w.guessed).length;
     _turn++;
   }
+
+  /// Termina antes de completar las rondas.
+  void end() => _ended = true;
 
   /// Equipos con el puntaje más alto; más de uno es empate.
   List<CharadesTeam> get winners {

@@ -472,29 +472,29 @@ abstract class AppLocalizations {
   /// **'Empezar'**
   String get start;
 
-  /// No description provided for @teamPurple.
+  /// No description provided for @teamRed.
   ///
   /// In es, this message translates to:
-  /// **'Equipo Morado'**
-  String get teamPurple;
+  /// **'Equipo Rojo'**
+  String get teamRed;
 
-  /// No description provided for @teamGold.
+  /// No description provided for @teamBlue.
   ///
   /// In es, this message translates to:
-  /// **'Equipo Dorado'**
-  String get teamGold;
+  /// **'Equipo Azul'**
+  String get teamBlue;
 
-  /// No description provided for @teamPink.
+  /// No description provided for @teamYellow.
   ///
   /// In es, this message translates to:
-  /// **'Equipo Rosa'**
-  String get teamPink;
+  /// **'Equipo Amarillo'**
+  String get teamYellow;
 
-  /// No description provided for @teamGray.
+  /// No description provided for @teamGreen.
   ///
   /// In es, this message translates to:
-  /// **'Equipo Gris'**
-  String get teamGray;
+  /// **'Equipo Verde'**
+  String get teamGreen;
 
   /// No description provided for @round.
   ///
@@ -855,6 +855,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Enseñanza'**
   String get categoryBelief;
+
+  /// No description provided for @endMatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Fin de la partida'**
+  String get endMatch;
+
+  /// No description provided for @endMatchQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Terminar la partida?'**
+  String get endMatchQuestion;
+
+  /// No description provided for @endMatchMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Verán el resumen y quién ganó.'**
+  String get endMatchMessage;
+
+  /// No description provided for @endMatchUneven.
+  ///
+  /// In es, this message translates to:
+  /// **'Ojo: no todos los equipos han jugado los mismos turnos.'**
+  String get endMatchUneven;
+
+  /// No description provided for @endMatchAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminar'**
+  String get endMatchAction;
 }
 
 class _AppLocalizationsDelegate

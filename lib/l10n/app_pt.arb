@@ -62,10 +62,10 @@
   "categories": "Categorias",
   "chooseCategory": "Escolha uma categoria",
   "start": "Começar",
-  "teamPurple": "Equipe Roxa",
-  "teamGold": "Equipe Dourada",
-  "teamPink": "Equipe Rosa",
-  "teamGray": "Equipe Cinza",
+  "teamRed": "Equipe Vermelha",
+  "teamBlue": "Equipe Azul",
+  "teamYellow": "Equipe Amarela",
+  "teamGreen": "Equipe Verde",
   "round": "Rodada {number} de {total}",
   "startTurn": "Começar turno",
   "passPhone": "Passe o celular para quem vai fazer a mímica.\nOs outros, sem olhar.",
@@ -125,5 +125,10 @@
   "categoryFeeling": "Sentimento ou virtude",
   "categoryVerb": "Verbo",
   "categoryEvent": "Acontecimento",
-  "categoryBelief": "Ensino"
+  "categoryBelief": "Ensino",
+  "endMatch": "Fim da partida",
+  "endMatchQuestion": "Terminar a partida?",
+  "endMatchMessage": "Vocês verão o resumo e quem ganhou.",
+  "endMatchUneven": "Atenção: nem todas as equipes jogaram o mesmo número de turnos.",
+  "endMatchAction": "Terminar"
 }

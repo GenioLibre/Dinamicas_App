@@ -2,12 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 
-/// Pregunta antes de abandonar una partida en curso.
-Future<bool> confirmLeave(BuildContext context, String message) async {
+/// Pregunta antes de abandonar o terminar una partida en curso.
+Future<bool> confirmLeave(
+  BuildContext context,
+  String message, {
+  String? title,
+  String? action,
+}) async {
   final leave = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text(context.l10n.leaveQuestion),
+      title: Text(title ?? context.l10n.leaveQuestion),
       content: Text(message),
       actions: [
         TextButton(
@@ -16,7 +21,7 @@ Future<bool> confirmLeave(BuildContext context, String message) async {
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: Text(context.l10n.leave),
+          child: Text(action ?? context.l10n.leave),
         ),
       ],
     ),

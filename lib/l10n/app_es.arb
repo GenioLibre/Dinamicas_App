@@ -120,10 +120,10 @@
   "categories": "Categorías",
   "chooseCategory": "Elige una categoría",
   "start": "Empezar",
-  "teamPurple": "Equipo Morado",
-  "teamGold": "Equipo Dorado",
-  "teamPink": "Equipo Rosa",
-  "teamGray": "Equipo Gris",
+  "teamRed": "Equipo Rojo",
+  "teamBlue": "Equipo Azul",
+  "teamYellow": "Equipo Amarillo",
+  "teamGreen": "Equipo Verde",
   "round": "Ronda {number} de {total}",
   "@round": {
     "placeholders": {
@@ -266,5 +266,10 @@
   "categoryFeeling": "Sentimiento o virtud",
   "categoryVerb": "Verbo",
   "categoryEvent": "Suceso",
-  "categoryBelief": "Enseñanza"
+  "categoryBelief": "Enseñanza",
+  "endMatch": "Fin de la partida",
+  "endMatchQuestion": "¿Terminar la partida?",
+  "endMatchMessage": "Verán el resumen y quién ganó.",
+  "endMatchUneven": "Ojo: no todos los equipos han jugado los mismos turnos.",
+  "endMatchAction": "Terminar"
 }

@@ -219,16 +219,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get start => 'Empezar';
 
   @override
-  String get teamPurple => 'Equipo Morado';
+  String get teamRed => 'Equipo Rojo';
 
   @override
-  String get teamGold => 'Equipo Dorado';
+  String get teamBlue => 'Equipo Azul';
 
   @override
-  String get teamPink => 'Equipo Rosa';
+  String get teamYellow => 'Equipo Amarillo';
 
   @override
-  String get teamGray => 'Equipo Gris';
+  String get teamGreen => 'Equipo Verde';
 
   @override
   String round(int number, int total) {
@@ -460,4 +460,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get categoryBelief => 'Enseñanza';
+
+  @override
+  String get endMatch => 'Fin de la partida';
+
+  @override
+  String get endMatchQuestion => '¿Terminar la partida?';
+
+  @override
+  String get endMatchMessage => 'Verán el resumen y quién ganó.';
+
+  @override
+  String get endMatchUneven =>
+      'Ojo: no todos los equipos han jugado los mismos turnos.';
+
+  @override
+  String get endMatchAction => 'Terminar';
 }

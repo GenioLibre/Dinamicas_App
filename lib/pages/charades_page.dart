@@ -7,6 +7,7 @@ import '../charades/match.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/confirm_leave.dart';
+import '../widgets/team_towers.dart';
 
 enum _Phase { ready, playing, review, result }
 
@@ -109,6 +110,23 @@ class _CharadesPageState extends State<CharadesPage>
     });
   }
 
+  Future<void> _askEnd() async {
+    final l10n = context.l10n;
+    final end = await confirmLeave(
+      context,
+      _match.even
+          ? l10n.endMatchMessage
+          : '${l10n.endMatchMessage}\n\n${l10n.endMatchUneven}',
+      title: l10n.endMatchQuestion,
+      action: l10n.endMatchAction,
+    );
+    if (!end || !mounted) return;
+    setState(() {
+      _match.end();
+      _phase = _Phase.result;
+    });
+  }
+
   Future<void> _askExit() async {
     _pause();
     final leave = await confirmLeave(context, context.l10n.leaveMessage);
@@ -156,6 +174,29 @@ class _CharadesPageState extends State<CharadesPage>
           onPressed: _startTurn,
           child: Text(context.l10n.startTurn),
         ),
+        secondary: OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: team.onFill,
+            disabledForegroundColor: team.onFill.withValues(alpha: 0.5),
+            side: BorderSide(
+              color: team.onFill.withValues(alpha: _match.started ? 1 : 0.4),
+              width: 2,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+          ),
+          // Sin turnos jugados no hay nada que resumir.
+          onPressed: _match.started ? _askEnd : null,
+          child: Text(
+            context.l10n.endMatch,
+            style: TextStyle(
+              fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
@@ -183,7 +224,7 @@ class _CharadesPageState extends State<CharadesPage>
                   ),
                 ),
                 const SizedBox(height: 36),
-                _Scoreboard(match: _match, onColor: true),
+                _Scoreboard(match: _match),
               ],
             ),
           ),
@@ -362,31 +403,29 @@ class _CharadesPageState extends State<CharadesPage>
           onPressed: _playAgain,
           child: Text(context.l10n.playAgain),
         ),
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: [
-                Text(
-                  winners.length > 1
-                      ? context.l10n.tie
-                      : context.l10n.winner(
-                          context.l10n.teamName(winners.single),
-                        ),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: displayFont,
-                    fontSize: 42,
-                    height: 1.05,
-                    color: winners.length > 1
-                        ? AppColors.ink
-                        : winners.single.text,
-                  ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Column(
+            children: [
+              Text(
+                winners.length > 1
+                    ? context.l10n.tie
+                    : context.l10n.winner(
+                        context.l10n.teamName(winners.single),
+                      ),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: displayFont,
+                  fontSize: 40,
+                  height: 1.05,
+                  color: winners.length > 1
+                      ? AppColors.ink
+                      : winners.single.text,
                 ),
-                const SizedBox(height: 32),
-                _Scoreboard(match: _match),
-              ],
-            ),
+              ),
+              const SizedBox(height: 12),
+              Expanded(child: TeamTowers(match: _match)),
+            ],
           ),
         ),
       ),
@@ -398,8 +437,9 @@ class _CharadesPageState extends State<CharadesPage>
 class _Body extends StatelessWidget {
   final Widget child;
   final Widget button;
+  final Widget? secondary; // Debajo del botón grande
 
-  const _Body({required this.child, required this.button});
+  const _Body({required this.child, required this.button, this.secondary});
 
   @override
   Widget build(BuildContext context) {
@@ -418,6 +458,15 @@ class _Body extends StatelessWidget {
                   child: button,
                 ),
               ),
+              if (secondary != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: secondary,
+                  ),
+                ),
             ],
           ),
         ),
@@ -453,9 +502,8 @@ class _WordText extends StatelessWidget {
 
 class _Scoreboard extends StatelessWidget {
   final CharadesMatch match;
-  final bool onColor;
 
-  const _Scoreboard({required this.match, this.onColor = false});
+  const _Scoreboard({required this.match});
 
   @override
   Widget build(BuildContext context) {
@@ -466,7 +514,7 @@ class _Scoreboard extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
-              color: onColor ? Colors.white : AppColors.surface,
+              color: Colors.white,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(

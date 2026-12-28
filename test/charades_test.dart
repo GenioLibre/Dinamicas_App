@@ -10,6 +10,9 @@ import 'package:cartas_cristianas/charades/words.dart';
 import 'package:cartas_cristianas/l10n/l10n.dart';
 import 'package:cartas_cristianas/main.dart';
 import 'package:cartas_cristianas/models/saved_game.dart';
+import 'package:cartas_cristianas/theme.dart';
+import 'package:cartas_cristianas/widgets/team_towers.dart';
+import 'package:cartas_cristianas/widgets/tower.dart';
 
 List<String> get _allWords => [
   for (final category in charadesCategories) ...[
@@ -109,7 +112,7 @@ void main() {
     }
     expect(match.finished, isTrue);
     expect(match.scores, [3, 4]);
-    expect(match.winners, [CharadesTeam.gold]);
+    expect(match.winners, [CharadesTeam.blue]);
   });
 
   test('Mismo puntaje es empate', () {
@@ -156,7 +159,9 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(rings, 6);
-    expect(find.text('¡Gana el\nEquipo Morado!'), findsOneWidget);
+    expect(find.text('¡Gana el\nEquipo Rojo!'), findsOneWidget);
+    final towers = tester.widgetList<Tower>(find.byType(Tower));
+    expect(towers.map((tower) => tower.floors), [3, 0]);
 
     await tester.tap(find.text('Jugar otra vez'));
     await tester.pumpAndSettle();
@@ -190,6 +195,90 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('54'), findsOneWidget);
     expect(find.text(word), findsOneWidget);
+  });
+
+  testWidgets('Fin de la partida da el resumen antes de tiempo', (
+    tester,
+  ) async {
+    await openGame(tester);
+    final end = find.widgetWithText(OutlinedButton, 'Fin de la partida');
+    expect(tester.widget<OutlinedButton>(end).onPressed, isNull);
+    expect(
+      tester.getTopLeft(end).dy,
+      greaterThan(tester.getBottomLeft(find.text('Empezar turno')).dy),
+    );
+
+    await tester.tap(find.text('Empezar turno'));
+    await tester.pump();
+    await tester.tap(find.text('Adivinaron'));
+    await tester.pump();
+    await runOut(tester);
+    await tester.tap(find.text('Siguiente equipo'));
+    await tester.pumpAndSettle();
+
+    // Falta el turno del otro equipo: avisa, y se puede cancelar.
+    await tester.tap(end);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('no todos los equipos'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Empezar turno'), findsOneWidget);
+
+    await tester.tap(end);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Terminar'));
+    await tester.pumpAndSettle();
+    expect(find.text('¡Gana el\nEquipo Rojo!'), findsOneWidget);
+    expect(find.byIcon(Icons.emoji_events), findsOneWidget);
+
+    await tester.tap(find.text('Jugar otra vez'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ronda 1 de 3'), findsOneWidget);
+    expect(tester.widget<OutlinedButton>(end).onPressed, isNull);
+  });
+
+  testWidgets('Las torres caben y comparten escala', (tester) async {
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    for (final scores in [
+      [0, 0],
+      [1, 2],
+      [50, 25],
+      [12, 9, 12, 0],
+    ]) {
+      for (final code in languageNames.keys) {
+        final match = CharadesMatch(scores.length);
+        for (final score in scores) {
+          match.finishTurn([
+            for (var i = 0; i < score; i++) TurnWord('$i', guessed: true),
+          ]);
+        }
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(code),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: buildTheme(),
+            home: Scaffold(
+              body: SizedBox(height: 380, child: TeamTowers(match: match)),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final rects = [
+          for (var i = 0; i < scores.length; i++)
+            tester.getRect(find.byType(Tower).at(i)),
+        ];
+        final scale = rects.first.width / Tower.width;
+        for (final (i, rect) in rects.indexed) {
+          expect(rect.top, greaterThanOrEqualTo(0));
+          expect(rect.bottom, closeTo(rects.first.bottom, 0.1));
+          expect(rect.height, closeTo(Tower.heightOf(scores[i]) * scale, 0.1));
+        }
+      }
+    }
   });
 
   testWidgets('Salir a medias pide confirmación', (tester) async {
