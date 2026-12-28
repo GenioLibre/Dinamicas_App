@@ -75,7 +75,7 @@
   "skip": "Pular",
   "guessed": "Acertaram",
   "points": "{count, plural, =1{1 ponto} other{{count} pontos}}",
-  "fixWords": "Algo errado? Toque na palavra para corrigir.",
+  "fixWords": "Confirme as palavras que adivinharam.",
   "seeResult": "Ver resultado",
   "nextTeam": "Próxima equipe",
   "result": "Resultado",

@@ -75,7 +75,7 @@
   "skip": "Skip",
   "guessed": "Got it",
   "points": "{count, plural, =1{1 point} other{{count} points}}",
-  "fixWords": "Something wrong? Tap the word to fix it.",
+  "fixWords": "Confirm the words they guessed.",
   "seeResult": "See result",
   "nextTeam": "Next team",
   "result": "Result",

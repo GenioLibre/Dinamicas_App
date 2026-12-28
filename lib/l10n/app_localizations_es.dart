@@ -271,7 +271,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get fixWords => '¿Algo mal? Toca la palabra para corregir.';
+  String get fixWords => 'Confirma las palabras que adivinaron.';
 
   @override
   String get seeResult => 'Ver resultado';

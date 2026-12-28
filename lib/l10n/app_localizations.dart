@@ -553,7 +553,7 @@ abstract class AppLocalizations {
   /// No description provided for @fixWords.
   ///
   /// In es, this message translates to:
-  /// **'¿Algo mal? Toca la palabra para corregir.'**
+  /// **'Confirma las palabras que adivinaron.'**
   String get fixWords;
 
   /// No description provided for @seeResult.

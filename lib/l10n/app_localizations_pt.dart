@@ -272,7 +272,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get fixWords => 'Algo errado? Toque na palavra para corrigir.';
+  String get fixWords => 'Confirme as palavras que adivinharam.';
 
   @override
   String get seeResult => 'Ver resultado';
