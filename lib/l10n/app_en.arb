@@ -111,5 +111,19 @@
   "leaveTower": "This game will end. Your record is saved.",
   "chooseLevel": "Choose a level",
   "giveUp": "I don't know",
-  "livesLeft": "{count, plural, =0{no lives left} =1{1 life left} other{{count} lives left}}"
+  "livesLeft": "{count, plural, =0{no lives left} =1{1 life left} other{{count} lives left}}",
+  "showCategory": "Show category",
+  "showCategoryDetail": "Says if it is a name, a place, a verb…",
+  "categoryIs": "Category: {name}",
+  "categoryName": "Name",
+  "categoryPlace": "Place",
+  "categoryPeople": "Role or group",
+  "categoryBook": "Book of the Bible",
+  "categoryThing": "Object",
+  "categoryFood": "Food",
+  "categoryNature": "Nature",
+  "categoryFeeling": "Feeling or virtue",
+  "categoryVerb": "Verb",
+  "categoryEvent": "Event",
+  "categoryBelief": "Teaching"
 }

@@ -245,5 +245,26 @@
         "type": "int"
       }
     }
-  }
+  },
+  "showCategory": "Mostrar categoría",
+  "showCategoryDetail": "Dice si es un nombre, un lugar, un verbo…",
+  "categoryIs": "Categoría: {name}",
+  "@categoryIs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryName": "Nombre",
+  "categoryPlace": "Lugar",
+  "categoryPeople": "Personaje o grupo",
+  "categoryBook": "Libro de la Biblia",
+  "categoryThing": "Objeto",
+  "categoryFood": "Comida",
+  "categoryNature": "Naturaleza",
+  "categoryFeeling": "Sentimiento o virtud",
+  "categoryVerb": "Verbo",
+  "categoryEvent": "Suceso",
+  "categoryBelief": "Enseñanza"
 }

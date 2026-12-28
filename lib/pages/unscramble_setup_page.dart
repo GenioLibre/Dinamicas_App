@@ -15,6 +15,7 @@ class UnscrambleSetupPage extends StatefulWidget {
 
 class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
   int _seconds = 30;
+  bool _showCategory = SavedGame.scrambleCategory;
 
   Future<void> _start(ScrambleLevel level) async {
     final words = scrambleWords(context.l10n.localeName, level);
@@ -23,6 +24,7 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
         builder: (_) => UnscramblePage(
           level: level,
           seconds: _seconds,
+          showCategory: _showCategory,
           deck: ScrambleDeck(words),
         ),
       ),
@@ -61,6 +63,30 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
                   selected: {_seconds},
                   onSelectionChanged: (value) =>
                       setState(() => _seconds = value.first),
+                ),
+                const SizedBox(height: 12),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  activeColor: AppColors.purple,
+                  title: Text(
+                    l10n.showCategory,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  subtitle: Text(
+                    l10n.showCategoryDetail,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      color: AppColors.inkSoft,
+                    ),
+                  ),
+                  value: _showCategory,
+                  onChanged: (value) => setState(
+                    () => SavedGame.scrambleCategory = _showCategory = value!,
+                  ),
                 ),
                 _heading(l10n.chooseLevel),
                 for (final level in ScrambleLevel.values)

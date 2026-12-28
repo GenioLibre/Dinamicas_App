@@ -111,5 +111,19 @@
   "leaveTower": "Esta partida vai terminar. Seu recorde fica salvo.",
   "chooseLevel": "Escolha um nível",
   "giveUp": "Não sei",
-  "livesLeft": "{count, plural, =0{sem vidas} =1{resta 1 vida} other{restam {count} vidas}}"
+  "livesLeft": "{count, plural, =0{sem vidas} =1{resta 1 vida} other{restam {count} vidas}}",
+  "showCategory": "Mostrar categoria",
+  "showCategoryDetail": "Diz se é um nome, um lugar, um verbo…",
+  "categoryIs": "Categoria: {name}",
+  "categoryName": "Nome",
+  "categoryPlace": "Lugar",
+  "categoryPeople": "Personagem ou grupo",
+  "categoryBook": "Livro da Bíblia",
+  "categoryThing": "Objeto",
+  "categoryFood": "Comida",
+  "categoryNature": "Natureza",
+  "categoryFeeling": "Sentimento ou virtude",
+  "categoryVerb": "Verbo",
+  "categoryEvent": "Acontecimento",
+  "categoryBelief": "Ensino"
 }

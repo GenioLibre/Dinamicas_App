@@ -771,6 +771,90 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =0{no quedan vidas} =1{queda 1 vida} other{quedan {count} vidas}}'**
   String livesLeft(int count);
+
+  /// No description provided for @showCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar categoría'**
+  String get showCategory;
+
+  /// No description provided for @showCategoryDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Dice si es un nombre, un lugar, un verbo…'**
+  String get showCategoryDetail;
+
+  /// No description provided for @categoryIs.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría: {name}'**
+  String categoryIs(String name);
+
+  /// No description provided for @categoryName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get categoryName;
+
+  /// No description provided for @categoryPlace.
+  ///
+  /// In es, this message translates to:
+  /// **'Lugar'**
+  String get categoryPlace;
+
+  /// No description provided for @categoryPeople.
+  ///
+  /// In es, this message translates to:
+  /// **'Personaje o grupo'**
+  String get categoryPeople;
+
+  /// No description provided for @categoryBook.
+  ///
+  /// In es, this message translates to:
+  /// **'Libro de la Biblia'**
+  String get categoryBook;
+
+  /// No description provided for @categoryThing.
+  ///
+  /// In es, this message translates to:
+  /// **'Objeto'**
+  String get categoryThing;
+
+  /// No description provided for @categoryFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Comida'**
+  String get categoryFood;
+
+  /// No description provided for @categoryNature.
+  ///
+  /// In es, this message translates to:
+  /// **'Naturaleza'**
+  String get categoryNature;
+
+  /// No description provided for @categoryFeeling.
+  ///
+  /// In es, this message translates to:
+  /// **'Sentimiento o virtud'**
+  String get categoryFeeling;
+
+  /// No description provided for @categoryVerb.
+  ///
+  /// In es, this message translates to:
+  /// **'Verbo'**
+  String get categoryVerb;
+
+  /// No description provided for @categoryEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'Suceso'**
+  String get categoryEvent;
+
+  /// No description provided for @categoryBelief.
+  ///
+  /// In es, this message translates to:
+  /// **'Enseñanza'**
+  String get categoryBelief;
 }
 
 class _AppLocalizationsDelegate

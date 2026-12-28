@@ -21,12 +21,14 @@ class UnscramblePage extends StatefulWidget {
 
   final ScrambleLevel level;
   final int seconds; // Por palabra
+  final bool showCategory;
   final ScrambleDeck deck;
 
   const UnscramblePage({
     super.key,
     required this.level,
     required this.seconds,
+    this.showCategory = false,
     required this.deck,
   });
 
@@ -344,6 +346,28 @@ class _UnscramblePageState extends State<UnscramblePage>
         );
         return Column(
           children: [
+            if (widget.showCategory)
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.lilac,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  l10n.categoryIs(l10n.scrambleCategory(_puzzle.word.category)),
+                  textScaler: MediaQuery.textScalerOf(
+                    context,
+                  ).clamp(maxScaleFactor: 1.1),
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.onGold,
+                  ),
+                ),
+              ),
             SizedBox(
               height: 48,
               child: Center(

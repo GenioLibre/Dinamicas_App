@@ -415,4 +415,48 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get showCategory => 'Show category';
+
+  @override
+  String get showCategoryDetail => 'Says if it is a name, a place, a verb…';
+
+  @override
+  String categoryIs(String name) {
+    return 'Category: $name';
+  }
+
+  @override
+  String get categoryName => 'Name';
+
+  @override
+  String get categoryPlace => 'Place';
+
+  @override
+  String get categoryPeople => 'Role or group';
+
+  @override
+  String get categoryBook => 'Book of the Bible';
+
+  @override
+  String get categoryThing => 'Object';
+
+  @override
+  String get categoryFood => 'Food';
+
+  @override
+  String get categoryNature => 'Nature';
+
+  @override
+  String get categoryFeeling => 'Feeling or virtue';
+
+  @override
+  String get categoryVerb => 'Verb';
+
+  @override
+  String get categoryEvent => 'Event';
+
+  @override
+  String get categoryBelief => 'Teaching';
 }

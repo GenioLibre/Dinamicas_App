@@ -9,6 +9,7 @@ abstract final class SavedGame {
   static const _marked = 'bingo.jugador.marcadas';
   static const _usedWords = 'charada.palabras';
   static const _usedScramble = 'descifralo.palabras';
+  static const _scrambleCategory = 'descifralo.categoria';
   static const _scrambleRecord = 'descifralo.record';
 
   static SharedPreferences? _prefs;
@@ -51,6 +52,12 @@ abstract final class SavedGame {
   };
   static set usedScramble(Set<String> words) =>
       _prefs?.setStringList(_usedScramble, words.toList());
+
+  /// Si Descífralo muestra la categoría de cada palabra.
+  static bool get scrambleCategory =>
+      _prefs?.getBool(_scrambleCategory) ?? false;
+  static set scrambleCategory(bool show) =>
+      _prefs?.setBool(_scrambleCategory, show);
 
   /// Torre más alta de Descífralo, por nivel y segundos por palabra.
   /// Los récords de antes de elegir el tiempo cuentan como los de 30.

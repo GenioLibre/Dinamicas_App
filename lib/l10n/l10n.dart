@@ -54,6 +54,20 @@ extension LocalizedContent on AppLocalizations {
     ScrambleLevel.expert => expert,
   };
 
+  String scrambleCategory(ScrambleCategory category) => switch (category) {
+    ScrambleCategory.name => categoryName,
+    ScrambleCategory.place => categoryPlace,
+    ScrambleCategory.people => categoryPeople,
+    ScrambleCategory.book => categoryBook,
+    ScrambleCategory.thing => categoryThing,
+    ScrambleCategory.food => categoryFood,
+    ScrambleCategory.nature => categoryNature,
+    ScrambleCategory.feeling => categoryFeeling,
+    ScrambleCategory.verb => categoryVerb,
+    ScrambleCategory.event => categoryEvent,
+    ScrambleCategory.belief => categoryBelief,
+  };
+
   String scrambleLevelDetail(ScrambleLevel level) =>
       level == ScrambleLevel.expert
       ? letterMinimum(level.minLetters)
