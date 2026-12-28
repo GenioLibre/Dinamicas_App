@@ -20,14 +20,23 @@ class PlayerPage extends StatefulWidget {
 class _PlayerPageState extends State<PlayerPage> {
   late List<BingoCard> playerCards;
   late Set<int> markedCards;
-  int gridSize = 4; // 4x4 = 16 cartas
+  int gridSize = 4;
+
+  static const _sizes = [3, 4];
 
   @override
   void initState() {
     super.initState();
     playerCards = cardsByNumber(SavedGame.board);
     markedCards = SavedGame.marked.toSet();
-    if (playerCards.length != gridSize * gridSize) _dealBoard();
+    // El tamaño guardado se sabe por la cantidad de cartas.
+    for (final size in _sizes) {
+      if (playerCards.length == size * size) {
+        gridSize = size;
+        return;
+      }
+    }
+    _dealBoard();
   }
 
   void _dealBoard() {
@@ -55,11 +64,16 @@ class _PlayerPageState extends State<PlayerPage> {
 
   void _newGame() => setState(_dealBoard);
 
-  Future<void> _askNewGame() async {
+  /// Reparte otro tablero, de [size] si se indica. Pregunta si hay marcas.
+  Future<void> _askNewGame({int? size}) async {
     final confirmed =
         markedCards.isEmpty ||
         await confirmNewGame(context, context.l10n.eraseMarks);
-    if (confirmed && mounted) _newGame();
+    if (!confirmed || !mounted) return;
+    setState(() {
+      gridSize = size ?? gridSize;
+      _dealBoard();
+    });
   }
 
   void _showWinDialog(Set<BingoWin> wins) {
@@ -106,6 +120,20 @@ class _PlayerPageState extends State<PlayerPage> {
               padding: const EdgeInsets.fromLTRB(10, 4, 10, 12),
               child: Column(
                 children: [
+                  SegmentedButton<int>(
+                    showSelectedIcon: false,
+                    segments: [
+                      for (final size in _sizes)
+                        ButtonSegment(
+                          value: size,
+                          label: Text('$size × $size'),
+                        ),
+                    ],
+                    selected: {gridSize},
+                    onSelectionChanged: (value) =>
+                        _askNewGame(size: value.first),
+                  ),
+                  const SizedBox(height: 8),
                   Expanded(child: _buildBoard(winning)),
                   const SizedBox(height: 12),
                   Row(
@@ -124,7 +152,7 @@ class _PlayerPageState extends State<PlayerPage> {
                         ),
                       ),
                       FilledButton.icon(
-                        onPressed: _askNewGame,
+                        onPressed: () => _askNewGame(),
                         icon: const Icon(Icons.refresh),
                         label: Text(context.l10n.newGame),
                       ),
@@ -174,6 +202,7 @@ class _PlayerPageState extends State<PlayerPage> {
                     onTap: () => _toggleCard(index),
                     child: LoteriaCard(
                       card: playerCards[index],
+                      nameSize: gridSize == 3 ? 17 : 13.5,
                       marked: marked,
                       winning: winning.contains(index),
                     ),

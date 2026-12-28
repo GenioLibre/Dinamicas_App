@@ -120,6 +120,32 @@ void main() {
       },
     );
 
+    testWidgets('$code: los nombres caben en el tablero de 3x3', (tester) async {
+      final tooLong = <String>[];
+      for (final card in bingoCards) {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(code),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: buildTheme(),
+            home: Center(
+              child: SizedBox(
+                width: 104,
+                height: 150,
+                child: LoteriaCard(card: card, nameSize: 17),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        final name = l10n.cardName(card);
+        final text = tester.renderObject<RenderParagraph>(find.text(name));
+        if (text.didExceedMaxLines) tooLong.add(name);
+      }
+      expect(tooLong, isEmpty);
+    });
+
     testWidgets('$code: todas las pantallas caben en un teléfono pequeño', (
       tester,
     ) async {

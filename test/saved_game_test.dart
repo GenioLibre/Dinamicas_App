@@ -92,6 +92,43 @@ void main() {
     expect(SavedGame.marked.toSet(), {1, 2});
   });
 
+  testWidgets('Se juega en 3x3 y el tamaño queda guardado', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await _open(tester, const PlayerPage());
+    expect(find.text('0 de 16 marcadas'), findsOneWidget);
+
+    await tester.tap(find.text('3 × 3'));
+    await tester.pumpAndSettle();
+    expect(find.text('0 de 9 marcadas'), findsOneWidget);
+    expect(SavedGame.board.toSet().length, 9);
+
+    for (final cell in [0, 4, 8]) {
+      await tester.tap(find.byType(LoteriaCard).at(cell));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('¡Diagonal!'), findsOneWidget);
+    await tester.tap(find.text('Seguir jugando'));
+    await tester.pumpAndSettle();
+
+    await _open(tester, const PlayerPage());
+    expect(find.text('3 de 9 marcadas'), findsOneWidget);
+
+    // Con marcas, cambiar de tamaño pide confirmación.
+    await tester.tap(find.text('4 × 4'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 de 9 marcadas'), findsOneWidget);
+
+    await tester.tap(find.text('4 × 4'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Empezar de cero'));
+    await tester.pumpAndSettle();
+    expect(find.text('0 de 16 marcadas'), findsOneWidget);
+  });
+
   testWidgets('Un tablero guardado incompleto se reemplaza', (tester) async {
     SharedPreferences.setMockInitialValues({
       'bingo.jugador.tablero': ['1', '2', '999', 'x'],
