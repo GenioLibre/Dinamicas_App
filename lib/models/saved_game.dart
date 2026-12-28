@@ -9,6 +9,7 @@ abstract final class SavedGame {
   static const _marked = 'bingo.jugador.marcadas';
   static const _usedWords = 'charada.palabras';
   static const _usedScramble = 'descifralo.palabras';
+  static const _scrambleSkipped = 'descifralo.sin_categorias';
   static const _scrambleCategory = 'descifralo.categoria';
   static const _scrambleRecord = 'descifralo.record';
 
@@ -52,6 +53,13 @@ abstract final class SavedGame {
   };
   static set usedScramble(Set<String> words) =>
       _prefs?.setStringList(_usedScramble, words.toList());
+
+  /// Categorías que se quitaron en Descífralo; así, una nueva sale marcada.
+  static Set<String> get skippedCategories => {
+    ...?_prefs?.getStringList(_scrambleSkipped),
+  };
+  static set skippedCategories(Set<String> names) =>
+      _prefs?.setStringList(_scrambleSkipped, names.toList());
 
   /// Si Descífralo muestra la categoría de cada palabra.
   static bool get scrambleCategory =>

@@ -16,7 +16,7 @@ enum ScrambleLevel {
   final int maxLetters;
 }
 
-/// Grupo de la palabra, que se puede mostrar como ayuda.
+/// Tema de una palabra; puede tener varios.
 enum ScrambleCategory {
   name,
   place,
@@ -24,20 +24,22 @@ enum ScrambleCategory {
   book,
   thing,
   food,
+  animal,
   nature,
   feeling,
   verb,
   event,
   belief,
+  parable,
 }
 
-/// Palabra en un idioma, con su pista y su categoría.
+/// Palabra en un idioma, con su pista y sus categorías.
 class ScrambleWord {
   final String text;
   final String hint;
-  final ScrambleCategory category;
+  final Set<ScrambleCategory> categories;
 
-  const ScrambleWord(this.text, this.hint, this.category);
+  const ScrambleWord(this.text, this.hint, this.categories);
 
   /// Letras en mayúscula y sin tildes: `MOISES`.
   List<String> get letters => [
@@ -50,16 +52,19 @@ class ScrambleWord {
   };
 }
 
-/// Palabras de un nivel en el idioma pedido.
-List<ScrambleWord> scrambleWords(String language, ScrambleLevel level) {
+/// Palabras de un nivel que tengan alguna de las categorías pedidas.
+List<ScrambleWord> scrambleWords(
+  String language,
+  ScrambleLevel level, {
+  Iterable<ScrambleCategory> categories = ScrambleCategory.values,
+}) {
   final words = <ScrambleWord>[];
-  for (final MapEntry(key: category, value: entries)
-      in scrambleEntries.entries) {
-    for (final entry in entries) {
-      final (text, hint) = entry[language]!;
-      if (text.length >= level.minLetters && text.length <= level.maxLetters) {
-        words.add(ScrambleWord(text, hint, category));
-      }
+  for (final (own, texts) in scrambleEntries) {
+    final (text, hint) = texts[language]!;
+    if (text.length >= level.minLetters &&
+        text.length <= level.maxLetters &&
+        categories.any(own.contains)) {
+      words.add(ScrambleWord(text, hint, own));
     }
   }
   return words;

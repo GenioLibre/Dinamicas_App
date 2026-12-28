@@ -885,6 +885,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Terminar'**
   String get endMatchAction;
+
+  /// No description provided for @categoryAnimal.
+  ///
+  /// In es, this message translates to:
+  /// **'Animal'**
+  String get categoryAnimal;
+
+  /// No description provided for @categoryParable.
+  ///
+  /// In es, this message translates to:
+  /// **'Parábola'**
+  String get categoryParable;
+
+  /// No description provided for @categoryCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} de {total} marcadas'**
+  String categoryCount(int count, int total);
+
+  /// No description provided for @selectAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar todas'**
+  String get selectAll;
+
+  /// No description provided for @selectNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar todas'**
+  String get selectNone;
+
+  /// No description provided for @wordCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 palabra} other{{count} palabras}}'**
+  String wordCount(int count);
+
+  /// No description provided for @needCategories.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca más categorías para este nivel'**
+  String get needCategories;
 }
 
 class _AppLocalizationsDelegate

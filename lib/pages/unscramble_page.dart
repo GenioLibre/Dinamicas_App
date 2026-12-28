@@ -356,15 +356,22 @@ class _UnscramblePageState extends State<UnscramblePage>
                   color: AppColors.lilac,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(
-                  l10n.categoryIs(l10n.scrambleCategory(_puzzle.word.category)),
-                  textScaler: MediaQuery.textScalerOf(
-                    context,
-                  ).clamp(maxScaleFactor: 1.1),
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.onGold,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    l10n.categoryIs(
+                      _puzzle.word.categories
+                          .map(l10n.scrambleCategory)
+                          .join(', '),
+                    ),
+                    textScaler: MediaQuery.textScalerOf(
+                      context,
+                    ).clamp(maxScaleFactor: 1.1),
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.onGold,
+                    ),
                   ),
                 ),
               ),

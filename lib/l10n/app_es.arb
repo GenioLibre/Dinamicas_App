@@ -271,5 +271,29 @@
   "endMatchQuestion": "¿Terminar la partida?",
   "endMatchMessage": "Verán el resumen y quién ganó.",
   "endMatchUneven": "Ojo: no todos los equipos han jugado los mismos turnos.",
-  "endMatchAction": "Terminar"
+  "endMatchAction": "Terminar",
+  "categoryAnimal": "Animal",
+  "categoryParable": "Parábola",
+  "categoryCount": "{count} de {total} marcadas",
+  "@categoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "selectAll": "Marcar todas",
+  "selectNone": "Quitar todas",
+  "wordCount": "{count, plural, =1{1 palabra} other{{count} palabras}}",
+  "@wordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needCategories": "Marca más categorías para este nivel"
 }

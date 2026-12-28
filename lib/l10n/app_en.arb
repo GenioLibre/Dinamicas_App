@@ -130,5 +130,12 @@
   "endMatchQuestion": "End the game?",
   "endMatchMessage": "You will see the summary and who won.",
   "endMatchUneven": "Note: not every team has played the same number of turns.",
-  "endMatchAction": "End"
+  "endMatchAction": "End",
+  "categoryAnimal": "Animal",
+  "categoryParable": "Parable",
+  "categoryCount": "{count} of {total} selected",
+  "selectAll": "Select all",
+  "selectNone": "Clear all",
+  "wordCount": "{count, plural, =1{1 word} other{{count} words}}",
+  "needCategories": "Select more categories for this level"
 }

@@ -15,10 +15,25 @@ class UnscrambleSetupPage extends StatefulWidget {
 
 class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
   int _seconds = 30;
+
+  /// Con menos palabras un nivel se repetiría enseguida.
+  static const _minWords = 10;
+
+  late final Set<ScrambleCategory> _categories = {
+    for (final category in ScrambleCategory.values)
+      if (!SavedGame.skippedCategories.contains(category.name)) category,
+  };
   bool _showCategory = SavedGame.scrambleCategory;
 
-  Future<void> _start(ScrambleLevel level) async {
-    final words = scrambleWords(context.l10n.localeName, level);
+  void _choose(void Function() change) {
+    setState(change);
+    SavedGame.skippedCategories = {
+      for (final category in ScrambleCategory.values)
+        if (!_categories.contains(category)) category.name,
+    };
+  }
+
+  Future<void> _start(ScrambleLevel level, List<ScrambleWord> words) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => UnscramblePage(
@@ -88,47 +103,113 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
                     () => SavedGame.scrambleCategory = _showCategory = value!,
                   ),
                 ),
+                _buildCategories(),
                 _heading(l10n.chooseLevel),
-                for (final level in ScrambleLevel.values)
-                  Card(
-                    color: AppColors.surface,
-                    elevation: 0,
-                    margin: const EdgeInsets.only(bottom: 12),
-                    clipBehavior: Clip.antiAlias,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: ListTile(
-                      contentPadding: const EdgeInsets.fromLTRB(18, 10, 14, 10),
-                      title: Text(
-                        l10n.scrambleLevelName(level),
-                        style: const TextStyle(
-                          fontFamily: displayFont,
-                          fontSize: 24,
-                        ),
-                      ),
-                      subtitle: Text(
-                        '${l10n.scrambleLevelDetail(level)}\n'
-                        '${l10n.record(SavedGame.scrambleRecord(level.name, _seconds))}',
-                        style: const TextStyle(
-                          fontSize: 15,
-                          height: 1.35,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.inkSoft,
-                        ),
-                      ),
-                      trailing: const Icon(
-                        Icons.play_circle_fill,
-                        size: 40,
-                        color: AppColors.purple,
-                      ),
-                      onTap: () => _start(level),
-                    ),
-                  ),
+                for (final level in ScrambleLevel.values) _buildLevel(level),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildCategories() {
+    final l10n = context.l10n;
+    final all = _categories.length == ScrambleCategory.values.length;
+    return Card(
+      color: AppColors.surface,
+      elevation: 0,
+      margin: const EdgeInsets.only(top: 12),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: ExpansionTile(
+        shape: const Border(),
+        tilePadding: const EdgeInsets.fromLTRB(18, 4, 14, 4),
+        childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        iconColor: AppColors.purple,
+        title: Text(
+          l10n.categories,
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+        ),
+        subtitle: Text(
+          l10n.categoryCount(
+            _categories.length,
+            ScrambleCategory.values.length,
+          ),
+          style: const TextStyle(fontSize: 15, color: AppColors.inkSoft),
+        ),
+        children: [
+          TextButton(
+            onPressed: () => _choose(
+              () => all
+                  ? _categories.clear()
+                  : _categories.addAll(ScrambleCategory.values),
+            ),
+            child: Text(all ? l10n.selectNone : l10n.selectAll),
+          ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final category in ScrambleCategory.values)
+                FilterChip(
+                  label: Text(l10n.scrambleCategory(category)),
+                  selected: _categories.contains(category),
+                  onSelected: (selected) => _choose(
+                    () => selected
+                        ? _categories.add(category)
+                        : _categories.remove(category),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLevel(ScrambleLevel level) {
+    final l10n = context.l10n;
+    final words = scrambleWords(
+      l10n.localeName,
+      level,
+      categories: _categories,
+    );
+    final ready = words.length >= _minWords;
+    return Card(
+      color: AppColors.surface,
+      elevation: 0,
+      margin: const EdgeInsets.only(bottom: 12),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: ListTile(
+        enabled: ready,
+        contentPadding: const EdgeInsets.fromLTRB(18, 10, 14, 10),
+        title: Text(
+          l10n.scrambleLevelName(level),
+          style: const TextStyle(fontFamily: displayFont, fontSize: 24),
+        ),
+        subtitle: Text(
+          '${l10n.scrambleLevelDetail(level)}, '
+          '${l10n.wordCount(words.length)}\n'
+          '${ready ? l10n.record(SavedGame.scrambleRecord(level.name, _seconds)) : l10n.needCategories}',
+          style: const TextStyle(
+            fontSize: 15,
+            height: 1.35,
+            fontWeight: FontWeight.w500,
+            color: AppColors.inkSoft,
+          ),
+        ),
+        trailing: Icon(
+          Icons.play_circle_fill,
+          size: 40,
+          color: ready
+              ? AppColors.purple
+              : AppColors.purpleLight.withValues(alpha: .4),
+        ),
+        onTap: () => _start(level, words),
       ),
     );
   }

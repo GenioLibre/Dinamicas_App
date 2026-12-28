@@ -475,4 +475,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get endMatchAction => 'End';
+
+  @override
+  String get categoryAnimal => 'Animal';
+
+  @override
+  String get categoryParable => 'Parable';
+
+  @override
+  String categoryCount(int count, int total) {
+    return '$count of $total selected';
+  }
+
+  @override
+  String get selectAll => 'Select all';
+
+  @override
+  String get selectNone => 'Clear all';
+
+  @override
+  String wordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get needCategories => 'Select more categories for this level';
 }

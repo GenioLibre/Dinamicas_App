@@ -55,11 +55,9 @@ void main() {
 
   /// Escribe [text] tocando fichas.
   Future<void> spell(WidgetTester tester, String text) async {
-    for (final letter in ScrambleWord(
-      text,
-      '',
+    for (final letter in ScrambleWord(text, '', {
       ScrambleCategory.name,
-    ).letters) {
+    }).letters) {
       final tiles = find.byWidgetPredicate(
         (w) =>
             w.key is ValueKey<String> &&
@@ -77,10 +75,7 @@ void main() {
       final all = [
         for (final level in ScrambleLevel.values) ...scrambleWords(code, level),
       ];
-      expect(
-        all.length,
-        scrambleEntries.values.fold(0, (sum, list) => sum + list.length),
-      );
+      expect(all.length, scrambleEntries.length);
       expect(all.map((w) => w.text).toSet().length, all.length);
       // Dos palabras con las mismas letras tendrían dos respuestas.
       expect(
@@ -113,7 +108,9 @@ void main() {
             code: code,
           );
           final l10n = lookupAppLocalizations(Locale(code));
-          final category = l10n.scrambleCategory(word.category);
+          final category = word.categories
+              .map(l10n.scrambleCategory)
+              .join(', ');
           expect(find.text(l10n.categoryIs(category)), findsOneWidget);
           await tester.tap(find.text('${l10n.hint} (3)'));
           await tester.pump();
@@ -171,11 +168,9 @@ void main() {
   testWidgets('Sube la torre, pasa tres veces y termina por tiempo', (
     tester,
   ) async {
-    const word = ScrambleWord(
-      'Noé',
-      'Construyó un arca',
+    const word = ScrambleWord('Noé', 'Construyó un arca', {
       ScrambleCategory.name,
-    );
+    });
     await pump(
       tester,
       UnscramblePage(
@@ -235,11 +230,9 @@ void main() {
   });
 
   testWidgets('Una torre de 50 pisos se ve completa', (tester) async {
-    const word = ScrambleWord(
-      'Noé',
-      'Construyó un arca',
+    const word = ScrambleWord('Noé', 'Construyó un arca', {
       ScrambleCategory.name,
-    );
+    });
     await pump(
       tester,
       UnscramblePage(
@@ -271,7 +264,11 @@ void main() {
   ) async {
     await pump(tester, const UnscrambleSetupPage());
     Future<void> play() async {
-      await tester.ensureVisible(find.text('Fácil'));
+      await tester.scrollUntilVisible(
+        find.text('Fácil'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Fácil'));
       await tester.pumpAndSettle();
@@ -284,7 +281,11 @@ void main() {
     await tester.tap(find.text('Salir'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Mostrar categoría'));
+    await tester.scrollUntilVisible(
+      find.text('Mostrar categoría'),
+      -100,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Mostrar categoría'));
     await tester.pumpAndSettle();
@@ -294,12 +295,77 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('El tiempo termina el juego aunque queden vidas', (tester) async {
-    const word = ScrambleWord(
-      'Noé',
-      'Construyó un arca',
-      ScrambleCategory.name,
+  test('Una palabra puede estar en varias categorías', () {
+    Set<String> texts(ScrambleCategory category) => {
+      for (final level in ScrambleLevel.values)
+        for (final word in scrambleWords('es', level, categories: [category]))
+          word.text,
+    };
+    for (final word in ['Josué', 'Ester', 'Daniel', 'Oseas', 'Filemón']) {
+      expect(texts(ScrambleCategory.name), contains(word));
+      expect(texts(ScrambleCategory.book), contains(word));
+    }
+    expect(texts(ScrambleCategory.animal), containsAll(['León', 'Oveja']));
+    expect(texts(ScrambleCategory.parable), containsAll(['Oveja', 'Perla']));
+    // Dos categorías a la vez no repiten la palabra.
+    final both = scrambleWords(
+      'es',
+      ScrambleLevel.easy,
+      categories: [ScrambleCategory.name, ScrambleCategory.book],
+    ).map((word) => word.text);
+    expect(both.toSet().length, both.length);
+    for (final category in ScrambleCategory.values) {
+      expect(texts(category).length, greaterThanOrEqualTo(15));
+    }
+  });
+
+  testWidgets('Se eligen categorías, y un nivel sin palabras se apaga', (
+    tester,
+  ) async {
+    await pump(tester, const UnscrambleSetupPage());
+    final list = find.byType(Scrollable).first;
+    Future<void> tapOn(Finder what) async {
+      await tester.ensureVisible(what);
+      await tester.pumpAndSettle();
+      await tester.tap(what);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('13 de 13 marcadas'), findsOneWidget);
+    await tapOn(find.text('Categorías'));
+    await tapOn(find.text('Quitar todas'));
+    await tapOn(find.widgetWithText(FilterChip, 'Animal'));
+    expect(find.text('1 de 13 marcadas'), findsOneWidget);
+    expect(SavedGame.skippedCategories.length, 12);
+
+    ListTile level(String name) =>
+        tester.widget(find.widgetWithText(ListTile, name));
+    await tester.scrollUntilVisible(
+      find.text('Experto'),
+      150,
+      scrollable: list,
     );
+    expect(level('Experto').enabled, isFalse);
+    expect(
+      find.textContaining('Marca más categorías para este nivel'),
+      findsOneWidget,
+    );
+    expect(level('Medio').enabled, isTrue);
+    await tapOn(find.text('Medio'));
+    final game = tester.widget<UnscramblePage>(find.byType(UnscramblePage));
+    for (var i = 0; i < 15; i++) {
+      expect(game.deck.next().categories, contains(ScrambleCategory.animal));
+    }
+
+    // Al volver a abrir se recuerda.
+    await pump(tester, const UnscrambleSetupPage());
+    expect(find.text('1 de 13 marcadas'), findsOneWidget);
+  });
+
+  testWidgets('El tiempo termina el juego aunque queden vidas', (tester) async {
+    const word = ScrambleWord('Noé', 'Construyó un arca', {
+      ScrambleCategory.name,
+    });
     await pump(
       tester,
       UnscramblePage(
@@ -322,11 +388,9 @@ void main() {
   testWidgets('Las ayudas se gastan y la pausa esconde las letras', (
     tester,
   ) async {
-    const word = ScrambleWord(
-      'Melquisedec',
-      'Rey de Salem',
+    const word = ScrambleWord('Melquisedec', 'Rey de Salem', {
       ScrambleCategory.name,
-    );
+    });
     await pump(
       tester,
       UnscramblePage(

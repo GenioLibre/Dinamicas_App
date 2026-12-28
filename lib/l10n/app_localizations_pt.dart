@@ -476,4 +476,35 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get endMatchAction => 'Terminar';
+
+  @override
+  String get categoryAnimal => 'Animal';
+
+  @override
+  String get categoryParable => 'Parábola';
+
+  @override
+  String categoryCount(int count, int total) {
+    return '$count de $total marcadas';
+  }
+
+  @override
+  String get selectAll => 'Marcar todas';
+
+  @override
+  String get selectNone => 'Desmarcar todas';
+
+  @override
+  String wordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count palavras',
+      one: '1 palavra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get needCategories => 'Marque mais categorias para este nível';
 }

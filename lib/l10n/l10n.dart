@@ -61,11 +61,13 @@ extension LocalizedContent on AppLocalizations {
     ScrambleCategory.book => categoryBook,
     ScrambleCategory.thing => categoryThing,
     ScrambleCategory.food => categoryFood,
+    ScrambleCategory.animal => categoryAnimal,
     ScrambleCategory.nature => categoryNature,
     ScrambleCategory.feeling => categoryFeeling,
     ScrambleCategory.verb => categoryVerb,
     ScrambleCategory.event => categoryEvent,
     ScrambleCategory.belief => categoryBelief,
+    ScrambleCategory.parable => categoryParable,
   };
 
   String scrambleLevelDetail(ScrambleLevel level) =>

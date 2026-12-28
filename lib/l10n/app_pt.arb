@@ -130,5 +130,12 @@
   "endMatchQuestion": "Terminar a partida?",
   "endMatchMessage": "Vocês verão o resumo e quem ganhou.",
   "endMatchUneven": "Atenção: nem todas as equipes jogaram o mesmo número de turnos.",
-  "endMatchAction": "Terminar"
+  "endMatchAction": "Terminar",
+  "categoryAnimal": "Animal",
+  "categoryParable": "Parábola",
+  "categoryCount": "{count} de {total} marcadas",
+  "selectAll": "Marcar todas",
+  "selectNone": "Desmarcar todas",
+  "wordCount": "{count, plural, =1{1 palavra} other{{count} palavras}}",
+  "needCategories": "Marque mais categorias para este nível"
 }
