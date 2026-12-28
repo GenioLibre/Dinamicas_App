@@ -6,6 +6,7 @@ import '../charades/bell.dart';
 import '../charades/match.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
+import '../widgets/confirm_leave.dart';
 
 enum _Phase { ready, playing, review, result }
 
@@ -110,24 +111,8 @@ class _CharadesPageState extends State<CharadesPage>
 
   Future<void> _askExit() async {
     _pause();
-    final exit = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.leaveQuestion),
-        content: Text(context.l10n.leaveMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(context.l10n.leave),
-          ),
-        ],
-      ),
-    );
-    if (exit == true && mounted) Navigator.of(context).pop();
+    final leave = await confirmLeave(context, context.l10n.leaveMessage);
+    if (leave && mounted) Navigator.of(context).pop();
   }
 
   @override

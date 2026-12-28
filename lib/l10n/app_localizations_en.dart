@@ -301,4 +301,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leave => 'Leave';
+
+  @override
+  String get unscrambleTitle => 'Unscramble It';
+
+  @override
+  String get unscrambleDescription =>
+      'Put the letters in order before time runs out.';
+
+  @override
+  String unscrambleRules(int lives) {
+    return 'Put the letters in order and write your scroll, one line per word. Miss $lives times and it\'s over.';
+  }
+
+  @override
+  String get medium => 'Medium';
+
+  @override
+  String get expert => 'Expert';
+
+  @override
+  String letterRange(int min, int max, int seconds) {
+    return '$min to $max letters, $seconds seconds';
+  }
+
+  @override
+  String letterMinimum(int min, int seconds) {
+    return '$min letters or more, $seconds seconds';
+  }
+
+  @override
+  String record(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Record: $count lines',
+      one: 'Record: 1 line',
+      zero: 'No record yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '1 line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String livesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lives left',
+      one: '1 life left',
+      zero: 'no lives left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tapLetters => 'Tap the letters in order';
+
+  @override
+  String get almost => 'Almost. Tap a letter to take it back.';
+
+  @override
+  String get shuffle => 'Shuffle';
+
+  @override
+  String get hint => 'Hint';
+
+  @override
+  String get letter => 'Letter';
+
+  @override
+  String get giveUp => 'I don\'t know';
+
+  @override
+  String get wellDone => 'Well done!';
+
+  @override
+  String get theWordWas => 'The word was';
+
+  @override
+  String get nextWord => 'Next word';
+
+  @override
+  String get seeScroll => 'See my scroll';
+
+  @override
+  String get yourScroll => 'Your scroll';
+
+  @override
+  String get newRecord => 'New record!';
+
+  @override
+  String get emptyScroll => 'Blank this time. Try again!';
+
+  @override
+  String get leaveScroll => 'This game will end. Your record is saved.';
 }

@@ -609,6 +609,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Salir'**
   String get leave;
+
+  /// No description provided for @unscrambleTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Descífralo'**
+  String get unscrambleTitle;
+
+  /// No description provided for @unscrambleDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordena las letras antes de que acabe el tiempo.'**
+  String get unscrambleDescription;
+
+  /// No description provided for @unscrambleRules.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordena las letras y escribe tu pergamino, una línea por palabra. Si fallas {lives} veces, se termina.'**
+  String unscrambleRules(int lives);
+
+  /// No description provided for @medium.
+  ///
+  /// In es, this message translates to:
+  /// **'Medio'**
+  String get medium;
+
+  /// No description provided for @expert.
+  ///
+  /// In es, this message translates to:
+  /// **'Experto'**
+  String get expert;
+
+  /// No description provided for @letterRange.
+  ///
+  /// In es, this message translates to:
+  /// **'De {min} a {max} letras, {seconds} segundos'**
+  String letterRange(int min, int max, int seconds);
+
+  /// No description provided for @letterMinimum.
+  ///
+  /// In es, this message translates to:
+  /// **'{min} letras o más, {seconds} segundos'**
+  String letterMinimum(int min, int seconds);
+
+  /// No description provided for @record.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Sin récord todavía} =1{Récord: 1 línea} other{Récord: {count} líneas}}'**
+  String record(int count);
+
+  /// No description provided for @lines.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 línea} other{{count} líneas}}'**
+  String lines(int count);
+
+  /// No description provided for @livesLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{no quedan vidas} =1{queda 1 vida} other{quedan {count} vidas}}'**
+  String livesLeft(int count);
+
+  /// No description provided for @tapLetters.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca las letras en orden'**
+  String get tapLetters;
+
+  /// No description provided for @almost.
+  ///
+  /// In es, this message translates to:
+  /// **'Casi. Toca una letra para quitarla.'**
+  String get almost;
+
+  /// No description provided for @shuffle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mezclar'**
+  String get shuffle;
+
+  /// No description provided for @hint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista'**
+  String get hint;
+
+  /// No description provided for @letter.
+  ///
+  /// In es, this message translates to:
+  /// **'Letra'**
+  String get letter;
+
+  /// No description provided for @giveUp.
+  ///
+  /// In es, this message translates to:
+  /// **'No la sé'**
+  String get giveUp;
+
+  /// No description provided for @wellDone.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Muy bien!'**
+  String get wellDone;
+
+  /// No description provided for @theWordWas.
+  ///
+  /// In es, this message translates to:
+  /// **'La palabra era'**
+  String get theWordWas;
+
+  /// No description provided for @nextWord.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente palabra'**
+  String get nextWord;
+
+  /// No description provided for @seeScroll.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver mi pergamino'**
+  String get seeScroll;
+
+  /// No description provided for @yourScroll.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu pergamino'**
+  String get yourScroll;
+
+  /// No description provided for @newRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Nuevo récord!'**
+  String get newRecord;
+
+  /// No description provided for @emptyScroll.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta vez quedó en blanco. ¡Prueba otra vez!'**
+  String get emptyScroll;
+
+  /// No description provided for @leaveScroll.
+  ///
+  /// In es, this message translates to:
+  /// **'Se terminará esta partida. Tu récord queda guardado.'**
+  String get leaveScroll;
 }
 
 class _AppLocalizationsDelegate

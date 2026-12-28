@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
 /// Púrpura y oro sobre fondo blanco, en toda la app.
-/// Sobre oro el texto va en [onGold]; el oro no sirve para texto sobre blanco.
+/// Sobre oro y lila el texto va en [onGold]; el oro no sirve para texto sobre blanco.
 abstract final class AppColors {
   static const purple = Color(0xFF5A2A82);
   static const purpleDeep = Color(0xFF3A1659);
   static const purpleLight = Color(0xFF9A68C4);
   static const gold = Color(0xFFF4B942);
+  static const lilac = Color(0xFFD9C2EE);
   static const onGold = Color(0xFF2A1638);
   static const surface = Color(0xFFF5F1F8);
   static const ink = Color(0xFF24172F);

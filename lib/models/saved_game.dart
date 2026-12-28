@@ -8,6 +8,8 @@ abstract final class SavedGame {
   static const _board = 'bingo.jugador.tablero';
   static const _marked = 'bingo.jugador.marcadas';
   static const _usedWords = 'charada.palabras';
+  static const _usedScramble = 'descifralo.palabras';
+  static const _scrambleRecord = 'descifralo.record';
 
   static SharedPreferences? _prefs;
 
@@ -42,6 +44,19 @@ abstract final class SavedGame {
   static Set<String> get usedWords => {...?_prefs?.getStringList(_usedWords)};
   static set usedWords(Set<String> words) =>
       _prefs?.setStringList(_usedWords, words.toList());
+
+  /// Palabras de Descífralo que ya salieron, la más antigua primero.
+  static Set<String> get usedScramble => {
+    ...?_prefs?.getStringList(_usedScramble),
+  };
+  static set usedScramble(Set<String> words) =>
+      _prefs?.setStringList(_usedScramble, words.toList());
+
+  /// Pergamino más largo de cada nivel de Descífralo.
+  static int scrambleRecord(String level) =>
+      _prefs?.getInt('$_scrambleRecord.$level') ?? 0;
+  static void setScrambleRecord(String level, int lines) =>
+      _prefs?.setInt('$_scrambleRecord.$level', lines);
 
   static List<int> _read(String key) => [
     for (final value in _prefs?.getStringList(key) ?? const <String>[])

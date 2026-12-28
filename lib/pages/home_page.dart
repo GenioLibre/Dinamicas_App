@@ -7,6 +7,7 @@ import '../widgets/language_button.dart';
 import 'bingo_role_selection.dart';
 import 'charades_setup_page.dart';
 import 'printables_page.dart';
+import 'unscramble_setup_page.dart';
 
 class GameEntry {
   final String title;
@@ -43,6 +44,14 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
     color: AppColors.gold,
     onColor: AppColors.onGold,
     builder: (_) => const CharadesSetupPage(),
+  ),
+  GameEntry(
+    title: l10n.unscrambleTitle,
+    description: l10n.unscrambleDescription,
+    cover: [54, 22, 46, 17],
+    color: AppColors.lilac,
+    onColor: AppColors.onGold,
+    builder: (_) => const UnscrambleSetupPage(),
   ),
 ];
 

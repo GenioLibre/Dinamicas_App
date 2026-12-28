@@ -301,4 +301,110 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get leave => 'Salir';
+
+  @override
+  String get unscrambleTitle => 'Descífralo';
+
+  @override
+  String get unscrambleDescription =>
+      'Ordena las letras antes de que acabe el tiempo.';
+
+  @override
+  String unscrambleRules(int lives) {
+    return 'Ordena las letras y escribe tu pergamino, una línea por palabra. Si fallas $lives veces, se termina.';
+  }
+
+  @override
+  String get medium => 'Medio';
+
+  @override
+  String get expert => 'Experto';
+
+  @override
+  String letterRange(int min, int max, int seconds) {
+    return 'De $min a $max letras, $seconds segundos';
+  }
+
+  @override
+  String letterMinimum(int min, int seconds) {
+    return '$min letras o más, $seconds segundos';
+  }
+
+  @override
+  String record(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Récord: $count líneas',
+      one: 'Récord: 1 línea',
+      zero: 'Sin récord todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas',
+      one: '1 línea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String livesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'quedan $count vidas',
+      one: 'queda 1 vida',
+      zero: 'no quedan vidas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tapLetters => 'Toca las letras en orden';
+
+  @override
+  String get almost => 'Casi. Toca una letra para quitarla.';
+
+  @override
+  String get shuffle => 'Mezclar';
+
+  @override
+  String get hint => 'Pista';
+
+  @override
+  String get letter => 'Letra';
+
+  @override
+  String get giveUp => 'No la sé';
+
+  @override
+  String get wellDone => '¡Muy bien!';
+
+  @override
+  String get theWordWas => 'La palabra era';
+
+  @override
+  String get nextWord => 'Siguiente palabra';
+
+  @override
+  String get seeScroll => 'Ver mi pergamino';
+
+  @override
+  String get yourScroll => 'Tu pergamino';
+
+  @override
+  String get newRecord => '¡Nuevo récord!';
+
+  @override
+  String get emptyScroll => 'Esta vez quedó en blanco. ¡Prueba otra vez!';
+
+  @override
+  String get leaveScroll =>
+      'Se terminará esta partida. Tu récord queda guardado.';
 }

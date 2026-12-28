@@ -173,5 +173,80 @@
   "playAgain": "Jugar otra vez",
   "leaveQuestion": "¿Salir?",
   "leaveMessage": "Se perderán los puntos de esta partida.",
-  "leave": "Salir"
+  "leave": "Salir",
+  "unscrambleTitle": "Descífralo",
+  "unscrambleDescription": "Ordena las letras antes de que acabe el tiempo.",
+  "unscrambleRules": "Ordena las letras y escribe tu pergamino, una línea por palabra. Si fallas {lives} veces, se termina.",
+  "@unscrambleRules": {
+    "placeholders": {
+      "lives": {
+        "type": "int"
+      }
+    }
+  },
+  "medium": "Medio",
+  "expert": "Experto",
+  "letterRange": "De {min} a {max} letras, {seconds} segundos",
+  "@letterRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "letterMinimum": "{min} letras o más, {seconds} segundos",
+  "@letterMinimum": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "record": "{count, plural, =0{Sin récord todavía} =1{Récord: 1 línea} other{Récord: {count} líneas}}",
+  "@record": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lines": "{count, plural, =1{1 línea} other{{count} líneas}}",
+  "@lines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "livesLeft": "{count, plural, =0{no quedan vidas} =1{queda 1 vida} other{quedan {count} vidas}}",
+  "@livesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tapLetters": "Toca las letras en orden",
+  "almost": "Casi. Toca una letra para quitarla.",
+  "shuffle": "Mezclar",
+  "hint": "Pista",
+  "letter": "Letra",
+  "giveUp": "No la sé",
+  "wellDone": "¡Muy bien!",
+  "theWordWas": "La palabra era",
+  "nextWord": "Siguiente palabra",
+  "seeScroll": "Ver mi pergamino",
+  "yourScroll": "Tu pergamino",
+  "newRecord": "¡Nuevo récord!",
+  "emptyScroll": "Esta vez quedó en blanco. ¡Prueba otra vez!",
+  "leaveScroll": "Se terminará esta partida. Tu récord queda guardado."
 }
