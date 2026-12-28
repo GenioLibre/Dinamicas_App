@@ -33,11 +33,11 @@ class LoteriaCard extends StatelessWidget {
         final pixels = (width * MediaQuery.devicePixelRatioOf(context)).round();
         return DecoratedBox(
           decoration: BoxDecoration(
-            color: winning ? AppColors.win : Colors.white,
+            color: winning ? AppColors.gold : Colors.white,
             borderRadius: BorderRadius.circular(frame + 2),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x33101828),
+                color: Color(0x3324172F),
                 offset: Offset(0, 3),
                 blurRadius: 5,
               ),
@@ -111,7 +111,7 @@ class LoteriaCard extends StatelessWidget {
   );
 }
 
-/// Ficha roja que cae sobre la carta.
+/// Ficha que cae sobre la carta.
 class _Chip extends StatelessWidget {
   final bool visible;
   final double size;
@@ -139,7 +139,11 @@ class _Chip extends StatelessWidget {
             gradient: RadialGradient(
               center: Alignment(-0.35, -0.45),
               radius: 0.95,
-              colors: [Color(0xFFF0606B), AppColors.chip, AppColors.chipDeep],
+              colors: [
+                AppColors.purpleLight,
+                AppColors.purple,
+                AppColors.purpleDeep,
+              ],
               stops: [0, 0.45, 1],
             ),
             boxShadow: [

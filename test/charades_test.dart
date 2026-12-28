@@ -67,7 +67,7 @@ void main() {
     }
     expect(match.finished, isTrue);
     expect(match.scores, [3, 4]);
-    expect(match.winners, [CharadesTeam.blue]);
+    expect(match.winners, [CharadesTeam.gold]);
   });
 
   test('Mismo puntaje es empate', () {
@@ -114,7 +114,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(rings, 6);
-    expect(find.text('¡Gana el\nEquipo Rojo!'), findsOneWidget);
+    expect(find.text('¡Gana el\nEquipo Morado!'), findsOneWidget);
 
     await tester.tap(find.text('Jugar otra vez'));
     await tester.pumpAndSettle();

@@ -1,20 +1,24 @@
 import 'package:flutter/material.dart';
 
-/// Fondo blanco, tinta oscura y un color fuerte por juego.
+/// Púrpura y oro sobre fondo blanco, en toda la app.
+/// Sobre oro el texto va en [onGold]; el oro no sirve para texto sobre blanco.
 abstract final class AppColors {
-  static const surface = Color(0xFFEFF2F7);
-  static const charades = Color(0xFF0B7568);
-  static const chip = Color(0xFFC8202F);
-  static const chipDeep = Color(0xFF8E1220);
-  static const ink = Color(0xFF141B2D);
-  static const inkSoft = Color(0xFF566079);
-  static const win = Color(0xFFFFC62E);
+  static const purple = Color(0xFF5A2A82);
+  static const purpleDeep = Color(0xFF3A1659);
+  static const purpleLight = Color(0xFF9A68C4);
+  static const gold = Color(0xFFF4B942);
+  static const onGold = Color(0xFF2A1638);
+  static const surface = Color(0xFFF5F1F8);
+  static const ink = Color(0xFF24172F);
+  static const inkSoft = Color(0xFF6A5E75);
 }
 
 const displayFont = 'BricolageDisplay';
 
 ThemeData buildTheme() {
-  final rounded = RoundedRectangleBorder(borderRadius: BorderRadius.circular(10));
+  final rounded = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(10),
+  );
   const buttonText = TextStyle(
     fontFamily: 'Bricolage',
     fontSize: 18,
@@ -25,7 +29,7 @@ ThemeData buildTheme() {
     fontFamily: 'Bricolage',
     textTheme: const TextTheme(bodyMedium: TextStyle(letterSpacing: 0)),
     colorScheme: const ColorScheme.light(
-      primary: AppColors.chip,
+      primary: AppColors.purple,
       onPrimary: Colors.white,
       secondary: AppColors.ink,
       onSecondary: Colors.white,
@@ -66,7 +70,7 @@ ThemeData buildTheme() {
       titleTextStyle: const TextStyle(
         fontFamily: displayFont,
         fontSize: 30,
-        color: AppColors.chip,
+        color: AppColors.purple,
       ),
       contentTextStyle: const TextStyle(
         fontFamily: 'Bricolage',

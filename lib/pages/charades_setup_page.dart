@@ -107,7 +107,8 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
                     height: 60,
                     child: FilledButton(
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.charades,
+                        backgroundColor: AppColors.gold,
+                        foregroundColor: AppColors.onGold,
                       ),
                       onPressed: _categories.isEmpty ? null : _start,
                       child: Text(

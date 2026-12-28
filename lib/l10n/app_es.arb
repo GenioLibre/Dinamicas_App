@@ -113,10 +113,10 @@
   "categories": "Categorías",
   "chooseCategory": "Elige una categoría",
   "start": "Empezar",
-  "teamRed": "Equipo Rojo",
-  "teamBlue": "Equipo Azul",
-  "teamGreen": "Equipo Verde",
-  "teamOrange": "Equipo Naranja",
+  "teamPurple": "Equipo Morado",
+  "teamGold": "Equipo Dorado",
+  "teamPink": "Equipo Rosa",
+  "teamGray": "Equipo Gris",
   "round": "Ronda {number} de {total}",
   "@round": {
     "placeholders": {

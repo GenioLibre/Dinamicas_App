@@ -218,16 +218,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get start => 'Start';
 
   @override
-  String get teamRed => 'Red Team';
+  String get teamPurple => 'Purple Team';
 
   @override
-  String get teamBlue => 'Blue Team';
+  String get teamGold => 'Gold Team';
 
   @override
-  String get teamGreen => 'Green Team';
+  String get teamPink => 'Pink Team';
 
   @override
-  String get teamOrange => 'Orange Team';
+  String get teamGray => 'Gray Team';
 
   @override
   String round(int number, int total) {

@@ -34,10 +34,10 @@ extension LocalizedContent on AppLocalizations {
   };
 
   String teamName(CharadesTeam team) => switch (team) {
-    CharadesTeam.red => teamRed,
-    CharadesTeam.blue => teamBlue,
-    CharadesTeam.green => teamGreen,
-    CharadesTeam.orange => teamOrange,
+    CharadesTeam.purple => teamPurple,
+    CharadesTeam.gold => teamGold,
+    CharadesTeam.pink => teamPink,
+    CharadesTeam.gray => teamGray,
   };
 
   String levelName(CharadesLevel level) => switch (level) {

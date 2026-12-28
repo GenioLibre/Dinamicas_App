@@ -472,29 +472,29 @@ abstract class AppLocalizations {
   /// **'Empezar'**
   String get start;
 
-  /// No description provided for @teamRed.
+  /// No description provided for @teamPurple.
   ///
   /// In es, this message translates to:
-  /// **'Equipo Rojo'**
-  String get teamRed;
+  /// **'Equipo Morado'**
+  String get teamPurple;
 
-  /// No description provided for @teamBlue.
+  /// No description provided for @teamGold.
   ///
   /// In es, this message translates to:
-  /// **'Equipo Azul'**
-  String get teamBlue;
+  /// **'Equipo Dorado'**
+  String get teamGold;
 
-  /// No description provided for @teamGreen.
+  /// No description provided for @teamPink.
   ///
   /// In es, this message translates to:
-  /// **'Equipo Verde'**
-  String get teamGreen;
+  /// **'Equipo Rosa'**
+  String get teamPink;
 
-  /// No description provided for @teamOrange.
+  /// No description provided for @teamGray.
   ///
   /// In es, this message translates to:
-  /// **'Equipo Naranja'**
-  String get teamOrange;
+  /// **'Equipo Gris'**
+  String get teamGray;
 
   /// No description provided for @round.
   ///

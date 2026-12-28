@@ -149,16 +149,16 @@ class _CharadesPageState extends State<CharadesPage>
   Widget _buildReady() {
     final team = _match.team;
     return Scaffold(
-      backgroundColor: team.color,
+      backgroundColor: team.fill,
       appBar: AppBar(
-        backgroundColor: team.color,
-        foregroundColor: Colors.white,
+        backgroundColor: team.fill,
+        foregroundColor: team.onFill,
         title: Text(
           context.l10n.round(_match.round, CharadesMatch.rounds),
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: displayFont,
             fontSize: 22,
-            color: Colors.white,
+            color: team.onFill,
           ),
         ),
       ),
@@ -166,7 +166,7 @@ class _CharadesPageState extends State<CharadesPage>
         button: FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: Colors.white,
-            foregroundColor: team.color,
+            foregroundColor: team.text,
           ),
           onPressed: _startTurn,
           child: Text(context.l10n.startTurn),
@@ -179,11 +179,11 @@ class _CharadesPageState extends State<CharadesPage>
                 Text(
                   context.l10n.teamName(team),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: displayFont,
                     fontSize: 46,
                     height: 1.05,
-                    color: Colors.white,
+                    color: team.onFill,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -194,7 +194,7 @@ class _CharadesPageState extends State<CharadesPage>
                     fontSize: 19,
                     height: 1.35,
                     fontWeight: FontWeight.w500,
-                    color: Colors.white,
+                    color: team.onFill,
                   ),
                 ),
                 const SizedBox(height: 36),
@@ -226,18 +226,26 @@ class _CharadesPageState extends State<CharadesPage>
             LinearProgressIndicator(
               value: _left / widget.seconds,
               minHeight: 8,
-              color: urgent ? AppColors.chip : AppColors.charades,
+              color: urgent ? AppColors.gold : AppColors.purple,
               backgroundColor: AppColors.surface,
             ),
             const SizedBox(height: 12),
-            Text(
-              '$_left',
-              semanticsLabel: context.l10n.seconds(_left),
-              style: TextStyle(
-                fontFamily: displayFont,
-                fontSize: 56,
-                height: 1,
-                color: urgent ? AppColors.chip : AppColors.ink,
+            // Los últimos segundos se avisan con una placa dorada.
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 6),
+              decoration: BoxDecoration(
+                color: urgent ? AppColors.gold : null,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Text(
+                '$_left',
+                semanticsLabel: context.l10n.seconds(_left),
+                style: TextStyle(
+                  fontFamily: displayFont,
+                  fontSize: 56,
+                  height: 1,
+                  color: urgent ? AppColors.onGold : AppColors.ink,
+                ),
               ),
             ),
             Expanded(
@@ -280,7 +288,8 @@ class _CharadesPageState extends State<CharadesPage>
                       height: 84,
                       child: FilledButton.icon(
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.charades,
+                          backgroundColor: AppColors.gold,
+                          foregroundColor: AppColors.onGold,
                         ),
                         onPressed: _paused
                             ? null
@@ -305,7 +314,10 @@ class _CharadesPageState extends State<CharadesPage>
       appBar: AppBar(title: Text(context.l10n.teamName(_match.team))),
       body: _Body(
         button: FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: AppColors.charades),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.gold,
+            foregroundColor: AppColors.onGold,
+          ),
           onPressed: _finishTurn,
           child: Text(
             _match.lastTurn ? context.l10n.seeResult : context.l10n.nextTeam,
@@ -320,7 +332,7 @@ class _CharadesPageState extends State<CharadesPage>
               style: TextStyle(
                 fontFamily: displayFont,
                 fontSize: 44,
-                color: _match.team.color,
+                color: _match.team.text,
               ),
             ),
             Text(
@@ -336,7 +348,7 @@ class _CharadesPageState extends State<CharadesPage>
             for (final word in _words)
               CheckboxListTile(
                 value: word.guessed,
-                activeColor: AppColors.charades,
+                activeColor: AppColors.purple,
                 title: Text(
                   word.text,
                   style: const TextStyle(
@@ -358,7 +370,10 @@ class _CharadesPageState extends State<CharadesPage>
       appBar: AppBar(title: Text(context.l10n.result)),
       body: _Body(
         button: FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: AppColors.charades),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.gold,
+            foregroundColor: AppColors.onGold,
+          ),
           onPressed: _playAgain,
           child: Text(context.l10n.playAgain),
         ),
@@ -380,7 +395,7 @@ class _CharadesPageState extends State<CharadesPage>
                     height: 1.05,
                     color: winners.length > 1
                         ? AppColors.ink
-                        : winners.single.color,
+                        : winners.single.text,
                   ),
                 ),
                 const SizedBox(height: 32),
@@ -471,7 +486,7 @@ class _Scoreboard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                CircleAvatar(radius: 8, backgroundColor: team.color),
+                CircleAvatar(radius: 8, backgroundColor: team.fill),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(

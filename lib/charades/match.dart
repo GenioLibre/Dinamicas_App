@@ -7,14 +7,25 @@ import 'words.dart';
 enum CharadesLevel { easy, hard, all }
 
 enum CharadesTeam {
-  red(Color(0xFFC8202F)),
-  blue(Color(0xFF1F5FBF)),
-  green(Color(0xFF2E7D32)),
-  orange(Color(0xFFB84A00));
+  purple(Color(0xFF5A2A82)),
+  gold(Color(0xFFF4B942), onFill: Color(0xFF2A1638), text: Color(0xFF8A5C00)),
+  pink(Color(0xFFB03A78)),
+  gray(Color(0xFF5B5566));
 
-  const CharadesTeam(this.color);
+  const CharadesTeam(
+    this.fill, {
+    this.onFill = const Color(0xFFFFFFFF),
+    Color? text,
+  }) : text = text ?? fill;
 
-  final Color color;
+  /// Fondo del equipo.
+  final Color fill;
+
+  /// Texto sobre [fill].
+  final Color onFill;
+
+  /// Color del equipo para texto sobre blanco.
+  final Color text;
 }
 
 /// Una palabra mostrada en el turno y si el equipo la adivinó.

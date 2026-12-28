@@ -13,6 +13,7 @@ class GameEntry {
   final String description;
   final List<int> cover; // Números de las cartas de portada
   final Color color;
+  final Color onColor;
   final WidgetBuilder builder;
 
   const GameEntry({
@@ -20,6 +21,7 @@ class GameEntry {
     required this.description,
     required this.cover,
     required this.color,
+    required this.onColor,
     required this.builder,
   });
 }
@@ -30,14 +32,16 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
     title: l10n.bingoTitle,
     description: l10n.bingoDescription,
     cover: [28, 3, 10, 12],
-    color: AppColors.chip,
+    color: AppColors.purple,
+    onColor: Colors.white,
     builder: (_) => const BingoRoleSelection(),
   ),
   GameEntry(
     title: l10n.charadesTitle,
     description: l10n.charadesDescription,
     cover: [4, 5, 33, 26],
-    color: AppColors.charades,
+    color: AppColors.gold,
+    onColor: AppColors.onGold,
     builder: (_) => const CharadesSetupPage(),
   ),
 ];
@@ -171,20 +175,20 @@ class _GameTile extends StatelessWidget {
                 children: [
                   Text(
                     game.title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: displayFont,
                       fontSize: 26,
-                      color: Colors.white,
+                      color: game.onColor,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     game.description,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       height: 1.25,
                       fontWeight: FontWeight.w500,
-                      color: Colors.white,
+                      color: game.onColor,
                     ),
                   ),
                 ],

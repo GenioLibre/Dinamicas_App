@@ -179,7 +179,7 @@ void main() {
       expect(find.text(l10n.points(1)), findsOneWidget);
       await tester.tap(find.text(l10n.nextTeam));
       await tester.pumpAndSettle();
-      expect(find.text(l10n.teamBlue), findsWidgets);
+      expect(find.text(l10n.teamGold), findsWidgets);
     });
 
     testWidgets('$code: cada palabra de Charada cabe en la pantalla', (
