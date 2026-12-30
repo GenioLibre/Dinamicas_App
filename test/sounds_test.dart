@@ -17,7 +17,9 @@ void main() {
   final played = <Sound>[];
 
   setUp(() async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      'instrucciones.vistas': ['bingo', 'charada', 'descifralo', 'impostor'],
+    });
     await SavedGame.init();
     appLanguage.value = 'es';
     played.clear();

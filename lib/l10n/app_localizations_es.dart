@@ -187,11 +187,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardsFile => 'cartas-bingo-cristiano';
 
   @override
-  String charadesRules(int rounds) {
-    return 'Uno actúa sin hablar y su equipo adivina. Son $rounds rondas.';
-  }
-
-  @override
   String get teams => 'Equipos';
 
   @override
@@ -308,11 +303,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get unscrambleDescription =>
       'Ordena las letras antes de que acabe el tiempo.';
-
-  @override
-  String unscrambleRules(int lives) {
-    return 'Ordena las letras y levanta tu torre, un piso por palabra. Puedes pasar $lives veces. Si se acaba el tiempo, termina el juego.';
-  }
 
   @override
   String get medium => 'Medio';
@@ -521,10 +511,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get impostorDescription => 'Uno finge saber la palabra. ¡Descúbranlo!';
 
   @override
-  String get impostorRules =>
-      'Todos ven la palabra secreta, menos el impostor. En cada ronda dan una pista y eliminan a alguien. Si el impostor llega al final, gana.';
-
-  @override
   String get players => 'Jugadores';
 
   @override
@@ -677,4 +663,64 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get leaveImpostor => 'Se terminará esta partida.';
+
+  @override
+  String get instructions => 'Cómo se juega';
+
+  @override
+  String get whoWins => 'Quién gana';
+
+  @override
+  String get understood => 'Entendido';
+
+  @override
+  String get bingoSteps =>
+      'Uno es el moderador. Los demás son jugadores, cada uno con su teléfono o un tablero impreso.\nEl moderador saca las cartas y dice su nombre en voz alta.\nSi tienes la carta en tu tablero, tócala para marcarla.\nCuando completes una línea, grita: ¡Bingo!';
+
+  @override
+  String get bingoGoal =>
+      'Antes de empezar, elijan cómo se gana: una fila o columna, una diagonal o el tablero lleno.';
+
+  @override
+  String get bingoTip =>
+      'El moderador puede comprobar el tablero con la lista de cartas que ya salieron.';
+
+  @override
+  String get charadesSteps =>
+      'Formen los equipos. En cada turno juega un equipo, y uno de sus integrantes actúa.\nSolo quien actúa ve la palabra. No puede hablar ni hacer sonidos.\nSi su equipo adivina, toca «Adivinaron». Si es muy difícil, toca «Pasar».\nAl acabar el tiempo, confirmen las palabras y pasen el teléfono al otro equipo.';
+
+  @override
+  String charadesGoal(int rounds) {
+    return 'Cada palabra adivinada es un punto. Tras $rounds rondas, gana el equipo con más puntos.';
+  }
+
+  @override
+  String get charadesTip =>
+      '¿Poco tiempo? Con «Fin de la partida» ven el resumen antes de terminar las rondas.';
+
+  @override
+  String unscrambleSteps(int lives) {
+    return 'Elige las categorías, el tiempo y un nivel.\nToca las letras en orden para formar la palabra. Si te equivocas, toca una letra para quitarla.\nCada acierto suma un piso a tu torre.\nSi no sabes la palabra, toca «No la sé». Solo puedes pasar $lives veces.';
+  }
+
+  @override
+  String get unscrambleGoal =>
+      'Haz la torre más alta y supera tu récord. Si se acaba el tiempo, termina el juego.';
+
+  @override
+  String unscrambleTip(int helps) {
+    return '«Pista» explica la palabra y «Letra» pone una en su lugar. Tienes $helps ayudas por partida.';
+  }
+
+  @override
+  String get impostorSteps =>
+      'Pasen el teléfono. Todos ven la misma palabra secreta, menos el impostor.\nPor turnos, cada uno dice una sola palabra como pista. El impostor finge.\nDiscutan y voten. El más votado queda eliminado y la app revela quién era.\nSi no era el impostor, siguen con otra ronda y la misma palabra.';
+
+  @override
+  String get impostorGoal =>
+      'El grupo, si elimina al impostor. El impostor, si llega al final o si adivina la palabra al ser descubierto.';
+
+  @override
+  String get impostorTip =>
+      'Den pistas ni muy claras ni muy raras. Los eliminados no hablan.';
 }

@@ -26,7 +26,9 @@ void main() {
   });
 
   setUp(() async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      'instrucciones.vistas': ['bingo', 'charada', 'descifralo', 'impostor'],
+    });
     await SavedGame.init();
   });
 
@@ -418,7 +420,10 @@ void main() {
   testWidgets('Se elige el tiempo, y cada uno muestra su récord', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({'descifralo.record.hard': 7});
+    SharedPreferences.setMockInitialValues({
+      'descifralo.record.hard': 7,
+      'instrucciones.vistas': ['descifralo'],
+    });
     await SavedGame.init();
     SavedGame.setScrambleRecord('hard', 60, 2);
     for (final code in languageNames.keys) {
@@ -431,7 +436,11 @@ void main() {
       await seek(find.textContaining(l10n.record(7)), 100);
       await seek(find.text('60 s'), -100);
       expect(find.text('90 s'), findsOneWidget);
+      await tester.ensureVisible(find.text('60 s'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('60 s'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(l10n.easy));
       await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.easy));
       await tester.pumpAndSettle();

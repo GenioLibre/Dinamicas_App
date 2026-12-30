@@ -412,12 +412,6 @@ abstract class AppLocalizations {
   /// **'cartas-bingo-cristiano'**
   String get cardsFile;
 
-  /// No description provided for @charadesRules.
-  ///
-  /// In es, this message translates to:
-  /// **'Uno actúa sin hablar y su equipo adivina. Son {rounds} rondas.'**
-  String charadesRules(int rounds);
-
   /// No description provided for @teams.
   ///
   /// In es, this message translates to:
@@ -621,12 +615,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ordena las letras antes de que acabe el tiempo.'**
   String get unscrambleDescription;
-
-  /// No description provided for @unscrambleRules.
-  ///
-  /// In es, this message translates to:
-  /// **'Ordena las letras y levanta tu torre, un piso por palabra. Puedes pasar {lives} veces. Si se acaba el tiempo, termina el juego.'**
-  String unscrambleRules(int lives);
 
   /// No description provided for @medium.
   ///
@@ -952,12 +940,6 @@ abstract class AppLocalizations {
   /// **'Uno finge saber la palabra. ¡Descúbranlo!'**
   String get impostorDescription;
 
-  /// No description provided for @impostorRules.
-  ///
-  /// In es, this message translates to:
-  /// **'Todos ven la palabra secreta, menos el impostor. En cada ronda dan una pista y eliminan a alguien. Si el impostor llega al final, gana.'**
-  String get impostorRules;
-
   /// No description provided for @players.
   ///
   /// In es, this message translates to:
@@ -1203,6 +1185,96 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Se terminará esta partida.'**
   String get leaveImpostor;
+
+  /// No description provided for @instructions.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo se juega'**
+  String get instructions;
+
+  /// No description provided for @whoWins.
+  ///
+  /// In es, this message translates to:
+  /// **'Quién gana'**
+  String get whoWins;
+
+  /// No description provided for @understood.
+  ///
+  /// In es, this message translates to:
+  /// **'Entendido'**
+  String get understood;
+
+  /// No description provided for @bingoSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno es el moderador. Los demás son jugadores, cada uno con su teléfono o un tablero impreso.\nEl moderador saca las cartas y dice su nombre en voz alta.\nSi tienes la carta en tu tablero, tócala para marcarla.\nCuando completes una línea, grita: ¡Bingo!'**
+  String get bingoSteps;
+
+  /// No description provided for @bingoGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Antes de empezar, elijan cómo se gana: una fila o columna, una diagonal o el tablero lleno.'**
+  String get bingoGoal;
+
+  /// No description provided for @bingoTip.
+  ///
+  /// In es, this message translates to:
+  /// **'El moderador puede comprobar el tablero con la lista de cartas que ya salieron.'**
+  String get bingoTip;
+
+  /// No description provided for @charadesSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Formen los equipos. En cada turno juega un equipo, y uno de sus integrantes actúa.\nSolo quien actúa ve la palabra. No puede hablar ni hacer sonidos.\nSi su equipo adivina, toca «Adivinaron». Si es muy difícil, toca «Pasar».\nAl acabar el tiempo, confirmen las palabras y pasen el teléfono al otro equipo.'**
+  String get charadesSteps;
+
+  /// No description provided for @charadesGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada palabra adivinada es un punto. Tras {rounds} rondas, gana el equipo con más puntos.'**
+  String charadesGoal(int rounds);
+
+  /// No description provided for @charadesTip.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Poco tiempo? Con «Fin de la partida» ven el resumen antes de terminar las rondas.'**
+  String get charadesTip;
+
+  /// No description provided for @unscrambleSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige las categorías, el tiempo y un nivel.\nToca las letras en orden para formar la palabra. Si te equivocas, toca una letra para quitarla.\nCada acierto suma un piso a tu torre.\nSi no sabes la palabra, toca «No la sé». Solo puedes pasar {lives} veces.'**
+  String unscrambleSteps(int lives);
+
+  /// No description provided for @unscrambleGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Haz la torre más alta y supera tu récord. Si se acaba el tiempo, termina el juego.'**
+  String get unscrambleGoal;
+
+  /// No description provided for @unscrambleTip.
+  ///
+  /// In es, this message translates to:
+  /// **'«Pista» explica la palabra y «Letra» pone una en su lugar. Tienes {helps} ayudas por partida.'**
+  String unscrambleTip(int helps);
+
+  /// No description provided for @impostorSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasen el teléfono. Todos ven la misma palabra secreta, menos el impostor.\nPor turnos, cada uno dice una sola palabra como pista. El impostor finge.\nDiscutan y voten. El más votado queda eliminado y la app revela quién era.\nSi no era el impostor, siguen con otra ronda y la misma palabra.'**
+  String get impostorSteps;
+
+  /// No description provided for @impostorGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'El grupo, si elimina al impostor. El impostor, si llega al final o si adivina la palabra al ser descubierto.'**
+  String get impostorGoal;
+
+  /// No description provided for @impostorTip.
+  ///
+  /// In es, this message translates to:
+  /// **'Den pistas ni muy claras ni muy raras. Los eliminados no hablan.'**
+  String get impostorTip;
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,7 @@ import '../l10n/l10n.dart';
 import '../models/card.dart';
 import '../theme.dart';
 import '../widgets/loteria_card.dart';
+import '../widgets/how_to_play.dart';
 import 'narrator_page.dart';
 import 'player_page.dart';
 
@@ -12,7 +13,18 @@ class BingoRoleSelection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.bingoTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.bingoTitle),
+        actions: [
+          HowToPlayButton(
+            id: 'bingo',
+            title: context.l10n.bingoTitle,
+            steps: context.l10n.bingoSteps,
+            goal: context.l10n.bingoGoal,
+            tip: context.l10n.bingoTip,
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(

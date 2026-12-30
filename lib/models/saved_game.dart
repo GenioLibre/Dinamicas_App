@@ -12,6 +12,7 @@ abstract final class SavedGame {
   static const _usedScramble = 'descifralo.palabras';
   static const _scrambleSkipped = 'descifralo.sin_categorias';
   static const _scrambleCategory = 'descifralo.categoria';
+  static const _seenHelp = 'instrucciones.vistas';
   static const _playerNames = 'impostor.jugadores';
   static const _impostorSkipped = 'impostor.sin_categorias';
   static const _impostorHint = 'impostor.pista';
@@ -34,6 +35,16 @@ abstract final class SavedGame {
   static set language(String? code) => code == null
       ? _prefs?.remove(_language)
       : _prefs?.setString(_language, code);
+
+  /// Si ya se mostraron las instrucciones de [game].
+  static bool sawHelp(String game) =>
+      _prefs == null ||
+      (_prefs!.getStringList(_seenHelp)?.contains(game) ?? false);
+
+  static void rememberHelp(String game) => _prefs?.setStringList(_seenHelp, [
+    ...?_prefs!.getStringList(_seenHelp),
+    game,
+  ]);
 
   /// Si los sonidos están apagados.
   static bool get muted => _prefs?.getBool(_muted) ?? false;

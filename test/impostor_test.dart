@@ -21,7 +21,9 @@ void main() {
   final played = <Sound>[];
 
   setUp(() async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      'instrucciones.vistas': ['bingo', 'charada', 'descifralo', 'impostor'],
+    });
     await SavedGame.init();
     played.clear();
     playSound = played.add;

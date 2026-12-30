@@ -8,6 +8,7 @@ import '../unscramble/puzzle.dart';
 import '../widgets/category_picker.dart';
 import '../widgets/game_body.dart';
 import '../widgets/player_avatar.dart';
+import '../widgets/how_to_play.dart';
 import 'impostor_page.dart';
 
 class ImpostorSetupPage extends StatefulWidget {
@@ -89,7 +90,18 @@ class _ImpostorSetupPageState extends State<ImpostorSetupPage> {
     final l10n = context.l10n;
     final two = _names.length >= ImpostorGame.minForTwo;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.impostorTitle)),
+      appBar: AppBar(
+        title: Text(l10n.impostorTitle),
+        actions: [
+          HowToPlayButton(
+            id: 'impostor',
+            title: l10n.impostorTitle,
+            steps: l10n.impostorSteps,
+            goal: l10n.impostorGoal,
+            tip: l10n.impostorTip,
+          ),
+        ],
+      ),
       body: GameBody(
         button: FilledButton(
           style: FilledButton.styleFrom(
@@ -104,15 +116,6 @@ class _ImpostorSetupPageState extends State<ImpostorSetupPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                l10n.impostorRules,
-                style: const TextStyle(
-                  fontSize: 17,
-                  height: 1.3,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.inkSoft,
-                ),
-              ),
               _heading('${l10n.players} (${_names.length})'),
               for (var i = 0; i < _names.length; i++) _playerRow(i),
               if (_names.length < ImpostorGame.maxPlayers)

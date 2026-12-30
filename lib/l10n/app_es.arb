@@ -103,14 +103,6 @@
   },
   "boardsFile": "tableros-bingo-cristiano",
   "cardsFile": "cartas-bingo-cristiano",
-  "charadesRules": "Uno actúa sin hablar y su equipo adivina. Son {rounds} rondas.",
-  "@charadesRules": {
-    "placeholders": {
-      "rounds": {
-        "type": "int"
-      }
-    }
-  },
   "teams": "Equipos",
   "turnTime": "Tiempo por turno",
   "difficulty": "Dificultad",
@@ -176,7 +168,6 @@
   "leave": "Salir",
   "unscrambleTitle": "Descífralo",
   "unscrambleDescription": "Ordena las letras antes de que acabe el tiempo.",
-  "unscrambleRules": "Ordena las letras y levanta tu torre, un piso por palabra. Puedes pasar {lives} veces. Si se acaba el tiempo, termina el juego.",
   "medium": "Medio",
   "expert": "Experto",
   "letterRange": "De {min} a {max} letras",
@@ -239,13 +230,6 @@
       }
     }
   },
-  "@unscrambleRules": {
-    "placeholders": {
-      "lives": {
-        "type": "int"
-      }
-    }
-  },
   "showCategory": "Mostrar categoría",
   "showCategoryDetail": "Dice si es un nombre, un lugar, un verbo…",
   "categoryIs": "Categoría: {name}",
@@ -300,7 +284,6 @@
   "soundOff": "Silenciar",
   "impostorTitle": "El Impostor",
   "impostorDescription": "Uno finge saber la palabra. ¡Descúbranlo!",
-  "impostorRules": "Todos ven la palabra secreta, menos el impostor. En cada ronda dan una pista y eliminan a alguien. Si el impostor llega al final, gana.",
   "players": "Jugadores",
   "playerNumber": "Jugador {number}",
   "@playerNumber": {
@@ -404,5 +387,41 @@
       }
     }
   },
-  "leaveImpostor": "Se terminará esta partida."
+  "leaveImpostor": "Se terminará esta partida.",
+  "instructions": "Cómo se juega",
+  "whoWins": "Quién gana",
+  "understood": "Entendido",
+  "bingoSteps": "Uno es el moderador. Los demás son jugadores, cada uno con su teléfono o un tablero impreso.\nEl moderador saca las cartas y dice su nombre en voz alta.\nSi tienes la carta en tu tablero, tócala para marcarla.\nCuando completes una línea, grita: ¡Bingo!",
+  "bingoGoal": "Antes de empezar, elijan cómo se gana: una fila o columna, una diagonal o el tablero lleno.",
+  "bingoTip": "El moderador puede comprobar el tablero con la lista de cartas que ya salieron.",
+  "charadesSteps": "Formen los equipos. En cada turno juega un equipo, y uno de sus integrantes actúa.\nSolo quien actúa ve la palabra. No puede hablar ni hacer sonidos.\nSi su equipo adivina, toca «Adivinaron». Si es muy difícil, toca «Pasar».\nAl acabar el tiempo, confirmen las palabras y pasen el teléfono al otro equipo.",
+  "charadesGoal": "Cada palabra adivinada es un punto. Tras {rounds} rondas, gana el equipo con más puntos.",
+  "@charadesGoal": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "charadesTip": "¿Poco tiempo? Con «Fin de la partida» ven el resumen antes de terminar las rondas.",
+  "unscrambleSteps": "Elige las categorías, el tiempo y un nivel.\nToca las letras en orden para formar la palabra. Si te equivocas, toca una letra para quitarla.\nCada acierto suma un piso a tu torre.\nSi no sabes la palabra, toca «No la sé». Solo puedes pasar {lives} veces.",
+  "@unscrambleSteps": {
+    "placeholders": {
+      "lives": {
+        "type": "int"
+      }
+    }
+  },
+  "unscrambleGoal": "Haz la torre más alta y supera tu récord. Si se acaba el tiempo, termina el juego.",
+  "unscrambleTip": "«Pista» explica la palabra y «Letra» pone una en su lugar. Tienes {helps} ayudas por partida.",
+  "@unscrambleTip": {
+    "placeholders": {
+      "helps": {
+        "type": "int"
+      }
+    }
+  },
+  "impostorSteps": "Pasen el teléfono. Todos ven la misma palabra secreta, menos el impostor.\nPor turnos, cada uno dice una sola palabra como pista. El impostor finge.\nDiscutan y voten. El más votado queda eliminado y la app revela quién era.\nSi no era el impostor, siguen con otra ronda y la misma palabra.",
+  "impostorGoal": "El grupo, si elimina al impostor. El impostor, si llega al final o si adivina la palabra al ser descubierto.",
+  "impostorTip": "Den pistas ni muy claras ni muy raras. Los eliminados no hablan."
 }

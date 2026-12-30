@@ -35,7 +35,9 @@ void main() {
   });
 
   setUp(() async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      'instrucciones.vistas': ['bingo', 'charada', 'descifralo', 'impostor'],
+    });
     await SavedGame.init();
     appLanguage.value = null;
   });

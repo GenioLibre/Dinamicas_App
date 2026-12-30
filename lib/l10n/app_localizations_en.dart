@@ -187,11 +187,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardsFile => 'christian-bingo-cards';
 
   @override
-  String charadesRules(int rounds) {
-    return 'One person acts without talking and their team guesses. $rounds rounds.';
-  }
-
-  @override
   String get teams => 'Teams';
 
   @override
@@ -308,11 +303,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get unscrambleDescription =>
       'Put the letters in order before time runs out.';
-
-  @override
-  String unscrambleRules(int lives) {
-    return 'Put the letters in order and build your tower, one floor per word. You can skip $lives times. If time runs out, the game ends.';
-  }
 
   @override
   String get medium => 'Medium';
@@ -520,10 +510,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get impostorDescription => 'One is faking the word. Find out who!';
 
   @override
-  String get impostorRules =>
-      'Everyone sees the secret word except the impostor. Each round, give one clue and vote someone out. If the impostor makes it to the end, they win.';
-
-  @override
   String get players => 'Players';
 
   @override
@@ -677,4 +663,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leaveImpostor => 'This game will end.';
+
+  @override
+  String get instructions => 'How to play';
+
+  @override
+  String get whoWins => 'Who wins';
+
+  @override
+  String get understood => 'Got it';
+
+  @override
+  String get bingoSteps =>
+      'One person is the caller. Everyone else plays, each with their own phone or a printed board.\nThe caller draws the cards and reads each name out loud.\nIf the card is on your board, tap it to mark it.\nWhen you complete a line, shout: Bingo!';
+
+  @override
+  String get bingoGoal =>
+      'Before you start, agree on how to win: a row or column, a diagonal, or the full board.';
+
+  @override
+  String get bingoTip =>
+      'The caller can check a board against the list of cards already drawn.';
+
+  @override
+  String get charadesSteps =>
+      'Split into teams. One team plays each turn, and one of its members acts.\nOnly the actor sees the word. No talking and no sounds.\nIf the team guesses it, tap “Got it”. If it is too hard, tap “Skip”.\nWhen time is up, confirm the words and hand the phone to the next team.';
+
+  @override
+  String charadesGoal(int rounds) {
+    return 'Each guessed word is one point. After $rounds rounds, the team with the most points wins.';
+  }
+
+  @override
+  String get charadesTip =>
+      'Short on time? “End the game” shows the final score before all rounds are played.';
+
+  @override
+  String unscrambleSteps(int lives) {
+    return 'Choose the categories, the time and a level.\nTap the letters in order to form the word. If you make a mistake, tap a letter to remove it.\nEach correct word adds a floor to your tower.\nIf you don\'t know the word, tap “I don\'t know”. You can only skip $lives times.';
+  }
+
+  @override
+  String get unscrambleGoal =>
+      'Build the tallest tower and beat your record. If time runs out, the game ends.';
+
+  @override
+  String unscrambleTip(int helps) {
+    return '“Hint” explains the word and “Letter” places one for you. You get $helps helps per game.';
+  }
+
+  @override
+  String get impostorSteps =>
+      'Pass the phone around. Everyone sees the same secret word, except the impostor.\nTaking turns, each player says one single word as a clue. The impostor pretends.\nDiscuss and vote. The player with the most votes is out, and the app reveals who they were.\nIf it wasn\'t the impostor, play another round with the same word.';
+
+  @override
+  String get impostorGoal =>
+      'The group, if they vote out the impostor. The impostor, if they make it to the end or guess the word when caught.';
+
+  @override
+  String get impostorTip =>
+      'Give clues that are not too obvious and not too odd. Players who are out stay quiet.';
 }

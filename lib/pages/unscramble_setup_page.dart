@@ -5,6 +5,7 @@ import '../models/saved_game.dart';
 import '../theme.dart';
 import '../unscramble/puzzle.dart';
 import '../widgets/category_picker.dart';
+import '../widgets/how_to_play.dart';
 import 'unscramble_page.dart';
 
 class UnscrambleSetupPage extends StatefulWidget {
@@ -52,7 +53,18 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.unscrambleTitle)),
+      appBar: AppBar(
+        title: Text(l10n.unscrambleTitle),
+        actions: [
+          HowToPlayButton(
+            id: 'descifralo',
+            title: l10n.unscrambleTitle,
+            steps: l10n.unscrambleSteps(UnscramblePage.lives),
+            goal: l10n.unscrambleGoal,
+            tip: l10n.unscrambleTip(UnscramblePage.helps),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -60,15 +72,6 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
-                Text(
-                  l10n.unscrambleRules(UnscramblePage.lives),
-                  style: const TextStyle(
-                    fontSize: 17,
-                    height: 1.3,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.inkSoft,
-                  ),
-                ),
                 _heading(l10n.wordTime),
                 SegmentedButton<int>(
                   showSelectedIcon: false,

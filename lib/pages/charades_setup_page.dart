@@ -4,6 +4,7 @@ import '../charades/match.dart';
 import '../charades/words.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
+import '../widgets/how_to_play.dart';
 import 'charades_page.dart';
 
 class CharadesSetupPage extends StatefulWidget {
@@ -38,7 +39,18 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.charadesTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.charadesTitle),
+        actions: [
+          HowToPlayButton(
+            id: 'charada',
+            title: context.l10n.charadesTitle,
+            steps: context.l10n.charadesSteps,
+            goal: context.l10n.charadesGoal(CharadesMatch.rounds),
+            tip: context.l10n.charadesTip,
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -49,15 +61,6 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                     children: [
-                      Text(
-                        context.l10n.charadesRules(CharadesMatch.rounds),
-                        style: const TextStyle(
-                          fontSize: 17,
-                          height: 1.3,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.inkSoft,
-                        ),
-                      ),
                       _Heading(context.l10n.teams),
                       _choice(
                         const {2: '2', 3: '3', 4: '4'},
