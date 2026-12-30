@@ -939,6 +939,270 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Silenciar'**
   String get soundOff;
+
+  /// No description provided for @impostorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'El Impostor'**
+  String get impostorTitle;
+
+  /// No description provided for @impostorDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno finge saber la palabra. ¡Descúbranlo!'**
+  String get impostorDescription;
+
+  /// No description provided for @impostorRules.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos ven la palabra secreta, menos el impostor. En cada ronda dan una pista y eliminan a alguien. Si el impostor llega al final, gana.'**
+  String get impostorRules;
+
+  /// No description provided for @players.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugadores'**
+  String get players;
+
+  /// No description provided for @playerNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugador {number}'**
+  String playerNumber(int number);
+
+  /// No description provided for @addPlayer.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar jugador'**
+  String get addPlayer;
+
+  /// No description provided for @removePlayer.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar jugador'**
+  String get removePlayer;
+
+  /// No description provided for @impostors.
+  ///
+  /// In es, this message translates to:
+  /// **'Impostores'**
+  String get impostors;
+
+  /// No description provided for @twoNeeds.
+  ///
+  /// In es, this message translates to:
+  /// **'Para 2 impostores hacen falta {count} jugadores.'**
+  String twoNeeds(int count);
+
+  /// No description provided for @talkTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo para discutir'**
+  String get talkTime;
+
+  /// No description provided for @impostorHint.
+  ///
+  /// In es, this message translates to:
+  /// **'El impostor ve la categoría'**
+  String get impostorHint;
+
+  /// No description provided for @impostorHintDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Más fácil para él. Bueno para empezar.'**
+  String get impostorHintDetail;
+
+  /// No description provided for @passTo.
+  ///
+  /// In es, this message translates to:
+  /// **'Pásale el teléfono a'**
+  String get passTo;
+
+  /// No description provided for @onlyYou.
+  ///
+  /// In es, this message translates to:
+  /// **'Que nadie más mire.'**
+  String get onlyYou;
+
+  /// No description provided for @seeSecret.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver mi palabra'**
+  String get seeSecret;
+
+  /// No description provided for @yourWord.
+  ///
+  /// In es, this message translates to:
+  /// **'La palabra secreta es'**
+  String get yourWord;
+
+  /// No description provided for @youAreImpostor.
+  ///
+  /// In es, this message translates to:
+  /// **'Eres el impostor'**
+  String get youAreImpostor;
+
+  /// No description provided for @pretend.
+  ///
+  /// In es, this message translates to:
+  /// **'Finge que sabes la palabra.'**
+  String get pretend;
+
+  /// No description provided for @yourPartner.
+  ///
+  /// In es, this message translates to:
+  /// **'El otro impostor es {name}'**
+  String yourPartner(String name);
+
+  /// No description provided for @hideSecret.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya la vi, esconder'**
+  String get hideSecret;
+
+  /// No description provided for @roundNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Ronda {number}'**
+  String roundNumber(int number);
+
+  /// No description provided for @giveClues.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada uno dice una sola palabra como pista, en este orden:'**
+  String get giveClues;
+
+  /// No description provided for @startTalk.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya dieron sus pistas'**
+  String get startTalk;
+
+  /// No description provided for @whoIsIt.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quién es el impostor?'**
+  String get whoIsIt;
+
+  /// No description provided for @talkNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Hablen y decidan por quién votar.'**
+  String get talkNow;
+
+  /// No description provided for @voteNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Votar'**
+  String get voteNow;
+
+  /// No description provided for @voteTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿A quién eliminan?'**
+  String get voteTitle;
+
+  /// No description provided for @voteHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Señalen todos a la vez. Toca al más votado.'**
+  String get voteHelp;
+
+  /// No description provided for @voteOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar a {name}'**
+  String voteOut(String name);
+
+  /// No description provided for @choosePlayer.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca un jugador'**
+  String get choosePlayer;
+
+  /// No description provided for @nobodyOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Empate: nadie sale'**
+  String get nobodyOut;
+
+  /// No description provided for @wasInnocent.
+  ///
+  /// In es, this message translates to:
+  /// **'No era el impostor'**
+  String get wasInnocent;
+
+  /// No description provided for @wasImpostor.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Era el impostor!'**
+  String get wasImpostor;
+
+  /// No description provided for @playersLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedan {count} jugadores'**
+  String playersLeft(int count);
+
+  /// No description provided for @nextRound.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente ronda'**
+  String get nextRound;
+
+  /// No description provided for @seeWinner.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver quién ganó'**
+  String get seeWinner;
+
+  /// No description provided for @lastChance.
+  ///
+  /// In es, this message translates to:
+  /// **'Última oportunidad'**
+  String get lastChance;
+
+  /// No description provided for @lastChanceHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}, di la palabra secreta en voz alta. Si aciertas, ganas.'**
+  String lastChanceHelp(String name);
+
+  /// No description provided for @guessRight.
+  ///
+  /// In es, this message translates to:
+  /// **'Acertó'**
+  String get guessRight;
+
+  /// No description provided for @guessWrong.
+  ///
+  /// In es, this message translates to:
+  /// **'No acertó'**
+  String get guessWrong;
+
+  /// No description provided for @groupWins.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Gana el grupo!'**
+  String get groupWins;
+
+  /// No description provided for @impostorWins.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{¡Gana el impostor!} other{¡Ganan los impostores!}}'**
+  String impostorWins(int count);
+
+  /// No description provided for @impostorWas.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{El impostor era} other{Los impostores eran}}'**
+  String impostorWas(int count);
+
+  /// No description provided for @leaveImpostor.
+  ///
+  /// In es, this message translates to:
+  /// **'Se terminará esta partida.'**
+  String get leaveImpostor;
 }
 
 class _AppLocalizationsDelegate

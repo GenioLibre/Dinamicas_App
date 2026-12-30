@@ -7,6 +7,8 @@ import '../l10n/l10n.dart';
 import '../sounds.dart';
 import '../theme.dart';
 import '../widgets/confirm_leave.dart';
+import '../widgets/fitted_word.dart';
+import '../widgets/game_body.dart';
 import '../widgets/team_towers.dart';
 
 enum _Phase { ready, playing, review, result }
@@ -180,7 +182,7 @@ class _CharadesPageState extends State<CharadesPage>
           ),
         ),
       ),
-      body: _Body(
+      body: GameBody(
         button: FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: Colors.white,
@@ -299,7 +301,7 @@ class _CharadesPageState extends State<CharadesPage>
                           icon: const Icon(Icons.play_arrow),
                           label: Text(context.l10n.resume),
                         )
-                      : _WordText(_word),
+                      : FittedWord(_word),
                 ),
               ),
             ),
@@ -353,7 +355,7 @@ class _CharadesPageState extends State<CharadesPage>
     final points = _words.where((word) => word.guessed).length;
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.teamName(_match.team))),
-      body: _Body(
+      body: GameBody(
         button: FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.gold,
@@ -409,7 +411,7 @@ class _CharadesPageState extends State<CharadesPage>
     final winners = _match.winners;
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.result)),
-      body: _Body(
+      body: GameBody(
         button: FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.gold,
@@ -443,73 +445,6 @@ class _CharadesPageState extends State<CharadesPage>
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Contenido con un botón grande fijo abajo.
-class _Body extends StatelessWidget {
-  final Widget child;
-  final Widget button;
-  final Widget? secondary; // Debajo del botón grande
-
-  const _Body({required this.child, required this.button, this.secondary});
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: Column(
-            children: [
-              Expanded(child: child),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 60,
-                  child: button,
-                ),
-              ),
-              if (secondary != null)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 50,
-                    child: secondary,
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Palabra tan grande como quepa sin partir ninguna de sus partes.
-class _WordText extends StatelessWidget {
-  final String text;
-
-  const _WordText(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    final longest = text
-        .split(' ')
-        .fold(0, (n, part) => part.length > n ? part.length : n);
-    final width = MediaQuery.sizeOf(context).width - 40;
-    return Text(
-      text,
-      textAlign: TextAlign.center,
-      textScaler: TextScaler.noScaling,
-      style: TextStyle(
-        fontFamily: displayFont,
-        fontSize: (width / (longest * 0.66)).clamp(26.0, 60.0),
-        height: 1.08,
       ),
     );
   }

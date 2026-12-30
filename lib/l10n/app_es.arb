@@ -297,5 +297,112 @@
   },
   "needCategories": "Marca más categorías para este nivel",
   "soundOn": "Activar sonido",
-  "soundOff": "Silenciar"
+  "soundOff": "Silenciar",
+  "impostorTitle": "El Impostor",
+  "impostorDescription": "Uno finge saber la palabra. ¡Descúbranlo!",
+  "impostorRules": "Todos ven la palabra secreta, menos el impostor. En cada ronda dan una pista y eliminan a alguien. Si el impostor llega al final, gana.",
+  "players": "Jugadores",
+  "playerNumber": "Jugador {number}",
+  "@playerNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "addPlayer": "Agregar jugador",
+  "removePlayer": "Quitar jugador",
+  "impostors": "Impostores",
+  "twoNeeds": "Para 2 impostores hacen falta {count} jugadores.",
+  "@twoNeeds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkTime": "Tiempo para discutir",
+  "impostorHint": "El impostor ve la categoría",
+  "impostorHintDetail": "Más fácil para él. Bueno para empezar.",
+  "passTo": "Pásale el teléfono a",
+  "onlyYou": "Que nadie más mire.",
+  "seeSecret": "Ver mi palabra",
+  "yourWord": "La palabra secreta es",
+  "youAreImpostor": "Eres el impostor",
+  "pretend": "Finge que sabes la palabra.",
+  "yourPartner": "El otro impostor es {name}",
+  "@yourPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hideSecret": "Ya la vi, esconder",
+  "roundNumber": "Ronda {number}",
+  "@roundNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "giveClues": "Cada uno dice una sola palabra como pista, en este orden:",
+  "startTalk": "Ya dieron sus pistas",
+  "whoIsIt": "¿Quién es el impostor?",
+  "talkNow": "Hablen y decidan por quién votar.",
+  "voteNow": "Votar",
+  "voteTitle": "¿A quién eliminan?",
+  "voteHelp": "Señalen todos a la vez. Toca al más votado.",
+  "voteOut": "Eliminar a {name}",
+  "@voteOut": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "choosePlayer": "Toca un jugador",
+  "nobodyOut": "Empate: nadie sale",
+  "wasInnocent": "No era el impostor",
+  "wasImpostor": "¡Era el impostor!",
+  "playersLeft": "Quedan {count} jugadores",
+  "@playersLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nextRound": "Siguiente ronda",
+  "seeWinner": "Ver quién ganó",
+  "lastChance": "Última oportunidad",
+  "lastChanceHelp": "{name}, di la palabra secreta en voz alta. Si aciertas, ganas.",
+  "@lastChanceHelp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guessRight": "Acertó",
+  "guessWrong": "No acertó",
+  "groupWins": "¡Gana el grupo!",
+  "impostorWins": "{count, plural, =1{¡Gana el impostor!} other{¡Ganan los impostores!}}",
+  "@impostorWins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "impostorWas": "{count, plural, =1{El impostor era} other{Los impostores eran}}",
+  "@impostorWas": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveImpostor": "Se terminará esta partida."
 }

@@ -3,6 +3,7 @@ Portadas del menú. Pon aquí tus imágenes con estos nombres:
   bingo.png
   charada.png
   descifralo.png
+  impostor.png
 
 También sirven .jpg y .webp. Tamaño: 1680 x 480 px, sin texto,
 con lo importante en el centro. Si falta una, se ven las 4 cartas.

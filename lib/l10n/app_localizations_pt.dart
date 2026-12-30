@@ -513,4 +513,167 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get soundOff => 'Silenciar';
+
+  @override
+  String get impostorTitle => 'O Impostor';
+
+  @override
+  String get impostorDescription => 'Alguém finge saber a palavra. Descubram!';
+
+  @override
+  String get impostorRules =>
+      'Todos veem a palavra secreta, menos o impostor. Em cada rodada dão uma dica e eliminam alguém. Se o impostor chegar ao final, ele ganha.';
+
+  @override
+  String get players => 'Jogadores';
+
+  @override
+  String playerNumber(int number) {
+    return 'Jogador $number';
+  }
+
+  @override
+  String get addPlayer => 'Adicionar jogador';
+
+  @override
+  String get removePlayer => 'Remover jogador';
+
+  @override
+  String get impostors => 'Impostores';
+
+  @override
+  String twoNeeds(int count) {
+    return 'Para 2 impostores são precisos $count jogadores.';
+  }
+
+  @override
+  String get talkTime => 'Tempo para discutir';
+
+  @override
+  String get impostorHint => 'O impostor vê a categoria';
+
+  @override
+  String get impostorHintDetail => 'Mais fácil para ele. Bom para começar.';
+
+  @override
+  String get passTo => 'Passe o telefone para';
+
+  @override
+  String get onlyYou => 'Que ninguém mais olhe.';
+
+  @override
+  String get seeSecret => 'Ver minha palavra';
+
+  @override
+  String get yourWord => 'A palavra secreta é';
+
+  @override
+  String get youAreImpostor => 'Você é o impostor';
+
+  @override
+  String get pretend => 'Finja que sabe a palavra.';
+
+  @override
+  String yourPartner(String name) {
+    return 'O outro impostor é $name';
+  }
+
+  @override
+  String get hideSecret => 'Já vi, esconder';
+
+  @override
+  String roundNumber(int number) {
+    return 'Rodada $number';
+  }
+
+  @override
+  String get giveClues => 'Cada um diz uma só palavra como dica, nesta ordem:';
+
+  @override
+  String get startTalk => 'Já deram as dicas';
+
+  @override
+  String get whoIsIt => 'Quem é o impostor?';
+
+  @override
+  String get talkNow => 'Conversem e decidam em quem votar.';
+
+  @override
+  String get voteNow => 'Votar';
+
+  @override
+  String get voteTitle => 'Quem será eliminado?';
+
+  @override
+  String get voteHelp => 'Todos apontam ao mesmo tempo. Toque no mais votado.';
+
+  @override
+  String voteOut(String name) {
+    return 'Eliminar $name';
+  }
+
+  @override
+  String get choosePlayer => 'Toque em um jogador';
+
+  @override
+  String get nobodyOut => 'Empate: ninguém sai';
+
+  @override
+  String get wasInnocent => 'Não era o impostor';
+
+  @override
+  String get wasImpostor => 'Era o impostor!';
+
+  @override
+  String playersLeft(int count) {
+    return 'Restam $count jogadores';
+  }
+
+  @override
+  String get nextRound => 'Próxima rodada';
+
+  @override
+  String get seeWinner => 'Ver quem ganhou';
+
+  @override
+  String get lastChance => 'Última chance';
+
+  @override
+  String lastChanceHelp(String name) {
+    return '$name, diga a palavra secreta em voz alta. Se acertar, você ganha.';
+  }
+
+  @override
+  String get guessRight => 'Acertou';
+
+  @override
+  String get guessWrong => 'Não acertou';
+
+  @override
+  String get groupWins => 'O grupo ganha!';
+
+  @override
+  String impostorWins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Os impostores ganham!',
+      one: 'O impostor ganha!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String impostorWas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Os impostores eram',
+      one: 'O impostor era',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaveImpostor => 'Esta partida vai terminar.';
 }

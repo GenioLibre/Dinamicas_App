@@ -4,6 +4,7 @@ import '../l10n/l10n.dart';
 import '../models/saved_game.dart';
 import '../theme.dart';
 import '../unscramble/puzzle.dart';
+import '../widgets/category_picker.dart';
 import 'unscramble_page.dart';
 
 class UnscrambleSetupPage extends StatefulWidget {
@@ -25,8 +26,8 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
   };
   bool _showCategory = SavedGame.scrambleCategory;
 
-  void _choose(void Function() change) {
-    setState(change);
+  void _saveCategories() {
+    setState(() {});
     SavedGame.skippedCategories = {
       for (final category in ScrambleCategory.values)
         if (!_categories.contains(category)) category.name,
@@ -103,69 +104,16 @@ class _UnscrambleSetupPageState extends State<UnscrambleSetupPage> {
                     () => SavedGame.scrambleCategory = _showCategory = value!,
                   ),
                 ),
-                _buildCategories(),
+                CategoryPicker(
+                  selected: _categories,
+                  onChanged: _saveCategories,
+                ),
                 _heading(l10n.chooseLevel),
                 for (final level in ScrambleLevel.values) _buildLevel(level),
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildCategories() {
-    final l10n = context.l10n;
-    final all = _categories.length == ScrambleCategory.values.length;
-    return Card(
-      color: AppColors.surface,
-      elevation: 0,
-      margin: const EdgeInsets.only(top: 12),
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: ExpansionTile(
-        shape: const Border(),
-        tilePadding: const EdgeInsets.fromLTRB(18, 4, 14, 4),
-        childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
-        expandedCrossAxisAlignment: CrossAxisAlignment.start,
-        iconColor: AppColors.purple,
-        title: Text(
-          l10n.categories,
-          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
-        ),
-        subtitle: Text(
-          l10n.categoryCount(
-            _categories.length,
-            ScrambleCategory.values.length,
-          ),
-          style: const TextStyle(fontSize: 15, color: AppColors.inkSoft),
-        ),
-        children: [
-          TextButton(
-            onPressed: () => _choose(
-              () => all
-                  ? _categories.clear()
-                  : _categories.addAll(ScrambleCategory.values),
-            ),
-            child: Text(all ? l10n.selectNone : l10n.selectAll),
-          ),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              for (final category in ScrambleCategory.values)
-                FilterChip(
-                  label: Text(l10n.scrambleCategory(category)),
-                  selected: _categories.contains(category),
-                  onSelected: (selected) => _choose(
-                    () => selected
-                        ? _categories.add(category)
-                        : _categories.remove(category),
-                  ),
-                ),
-            ],
-          ),
-        ],
       ),
     );
   }

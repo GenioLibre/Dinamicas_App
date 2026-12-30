@@ -8,6 +8,7 @@ import '../widgets/language_button.dart';
 import '../widgets/sound_button.dart';
 import 'bingo_role_selection.dart';
 import 'charades_setup_page.dart';
+import 'impostor_setup_page.dart';
 import 'printables_page.dart';
 import 'unscramble_setup_page.dart';
 
@@ -59,6 +60,15 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
     color: AppColors.lilac,
     onColor: AppColors.onGold,
     builder: (_) => const UnscrambleSetupPage(),
+  ),
+  GameEntry(
+    title: l10n.impostorTitle,
+    description: l10n.impostorDescription,
+    image: 'impostor',
+    cover: [44, 14, 50, 49],
+    color: AppColors.purpleDeep,
+    onColor: Colors.white,
+    builder: (_) => const ImpostorSetupPage(),
   ),
 ];
 

@@ -155,6 +155,9 @@ void main() {
       await tester.pumpAndSettle();
 
       Future<void> open(String text) async {
+        // El menú pudo quedar abajo: se busca desde arriba.
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+        await tester.pumpAndSettle();
         await tester.scrollUntilVisible(
           find.text(text),
           120,
@@ -206,6 +209,26 @@ void main() {
       await tester.tap(find.text(l10n.nextTeam));
       await tester.pumpAndSettle();
       expect(find.text(l10n.teamBlue), findsWidgets);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.leave));
+      await tester.pumpAndSettle();
+      await back();
+
+      await open(l10n.impostorTitle);
+      await tester.tap(find.text(l10n.start));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 4; i++) {
+        await tester.tap(find.text(l10n.seeSecret));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l10n.hideSecret));
+        await tester.pump(const Duration(seconds: 1));
+      }
+      await tester.tap(find.text(l10n.startTalk));
+      await tester.pump();
+      await tester.tap(find.text(l10n.voteNow));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.nobodyOut), findsOneWidget);
     });
 
     testWidgets('$code: cada palabra de Charada cabe en la pantalla', (

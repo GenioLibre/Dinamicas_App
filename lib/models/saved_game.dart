@@ -12,6 +12,10 @@ abstract final class SavedGame {
   static const _usedScramble = 'descifralo.palabras';
   static const _scrambleSkipped = 'descifralo.sin_categorias';
   static const _scrambleCategory = 'descifralo.categoria';
+  static const _playerNames = 'impostor.jugadores';
+  static const _impostorSkipped = 'impostor.sin_categorias';
+  static const _impostorHint = 'impostor.pista';
+  static const _usedSecrets = 'impostor.palabras';
   static const _scrambleRecord = 'descifralo.record';
 
   static SharedPreferences? _prefs;
@@ -80,6 +84,30 @@ abstract final class SavedGame {
       0;
   static void setScrambleRecord(String level, int seconds, int floors) =>
       _prefs?.setInt('$_scrambleRecord.$level.$seconds', floors);
+
+  /// Nombres de la última partida de El Impostor; vacío si no lo pusieron.
+  static List<String> get playerNames =>
+      _prefs?.getStringList(_playerNames) ?? const [];
+  static set playerNames(List<String> names) =>
+      _prefs?.setStringList(_playerNames, names);
+
+  /// Categorías que se quitaron en El Impostor.
+  static Set<String> get impostorSkipped => {
+    ...?_prefs?.getStringList(_impostorSkipped),
+  };
+  static set impostorSkipped(Set<String> names) =>
+      _prefs?.setStringList(_impostorSkipped, names.toList());
+
+  /// Si el impostor ve la categoría de la palabra.
+  static bool get impostorHint => _prefs?.getBool(_impostorHint) ?? true;
+  static set impostorHint(bool show) => _prefs?.setBool(_impostorHint, show);
+
+  /// Palabras secretas que ya salieron, en español.
+  static Set<String> get usedSecrets => {
+    ...?_prefs?.getStringList(_usedSecrets),
+  };
+  static set usedSecrets(Set<String> words) =>
+      _prefs?.setStringList(_usedSecrets, words.toList());
 
   static List<int> _read(String key) => [
     for (final value in _prefs?.getStringList(key) ?? const <String>[])
