@@ -117,14 +117,10 @@ void main() {
     for (var i = 0; i < 16; i++) {
       await tester.tap(cards.at(i));
       await tester.pumpAndSettle();
-      if (i == 3) expect(find.text('¡Línea!'), findsOneWidget);
-      if (i < 15 && find.byType(AlertDialog).evaluate().isNotEmpty) {
-        await tester.tap(find.text('Seguir jugando'));
-        await tester.pumpAndSettle();
-      }
+      // Las líneas no interrumpen; solo el tablero lleno avisa.
+      if (i < 15) expect(find.byType(AlertDialog), findsNothing);
     }
     expect(find.text('🎉 BINGO 🎉'), findsOneWidget);
-    expect(find.text('Seguir jugando'), findsNothing);
   });
 
   test('Las casillas ganadoras son las de líneas completas', () {

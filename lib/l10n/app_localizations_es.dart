@@ -104,25 +104,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get keepPlaying => 'Seguir jugando';
-
-  @override
-  String get winLine => '¡Línea!';
-
-  @override
-  String get winDiagonal => '¡Diagonal!';
-
-  @override
   String get winFull => '🎉 BINGO 🎉';
-
-  @override
-  String get winRowMessage => 'Completaste una fila.';
-
-  @override
-  String get winColumnMessage => 'Completaste una columna.';
-
-  @override
-  String get winDiagonalMessage => 'Completaste una diagonal.';
 
   @override
   String get winFullMessage => '¡Completaste todo el tablero!';

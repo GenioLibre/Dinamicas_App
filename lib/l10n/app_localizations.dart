@@ -274,47 +274,11 @@ abstract class AppLocalizations {
   /// **'{number} de {total} marcadas'**
   String markedCount(int number, int total);
 
-  /// No description provided for @keepPlaying.
-  ///
-  /// In es, this message translates to:
-  /// **'Seguir jugando'**
-  String get keepPlaying;
-
-  /// No description provided for @winLine.
-  ///
-  /// In es, this message translates to:
-  /// **'¡Línea!'**
-  String get winLine;
-
-  /// No description provided for @winDiagonal.
-  ///
-  /// In es, this message translates to:
-  /// **'¡Diagonal!'**
-  String get winDiagonal;
-
   /// No description provided for @winFull.
   ///
   /// In es, this message translates to:
   /// **'🎉 BINGO 🎉'**
   String get winFull;
-
-  /// No description provided for @winRowMessage.
-  ///
-  /// In es, this message translates to:
-  /// **'Completaste una fila.'**
-  String get winRowMessage;
-
-  /// No description provided for @winColumnMessage.
-  ///
-  /// In es, this message translates to:
-  /// **'Completaste una columna.'**
-  String get winColumnMessage;
-
-  /// No description provided for @winDiagonalMessage.
-  ///
-  /// In es, this message translates to:
-  /// **'Completaste una diagonal.'**
-  String get winDiagonalMessage;
 
   /// No description provided for @winFullMessage.
   ///

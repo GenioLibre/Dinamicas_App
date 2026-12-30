@@ -60,7 +60,13 @@ class _PlayerPageState extends State<PlayerPage> {
     SavedGame.marked = markedCards.toList();
 
     final wins = winsAt(index, markedCards, gridSize);
-    if (wins.isNotEmpty) _showWinDialog(wins);
+    if (wins.contains(BingoWin.full)) {
+      playSound(Sound.win);
+      _showBingo();
+    } else if (wins.isNotEmpty) {
+      // La línea solo suena y se resalta en el tablero.
+      playSound(Sound.achievement);
+    }
   }
 
   void _newGame() => setState(_dealBoard);
@@ -77,20 +83,13 @@ class _PlayerPageState extends State<PlayerPage> {
     });
   }
 
-  void _showWinDialog(Set<BingoWin> wins) {
-    playSound(wins.contains(BingoWin.full) ? Sound.win : Sound.achievement);
+  void _showBingo() {
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: Text(
-          wins.map(context.l10n.winTitle).toSet().join(' '),
-          textAlign: TextAlign.center,
-        ),
-        content: Text(
-          wins.map(context.l10n.winMessage).join('\n'),
-          textAlign: TextAlign.center,
-        ),
+        title: Text(context.l10n.winFull, textAlign: TextAlign.center),
+        content: Text(context.l10n.winFullMessage, textAlign: TextAlign.center),
         actions: [
           TextButton(
             onPressed: () {
@@ -99,11 +98,6 @@ class _PlayerPageState extends State<PlayerPage> {
             },
             child: Text(context.l10n.newGame),
           ),
-          if (!wins.contains(BingoWin.full))
-            FilledButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(context.l10n.keepPlaying),
-            ),
         ],
       ),
     );

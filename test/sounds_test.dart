@@ -124,8 +124,7 @@ void main() {
 
     await mark(2);
     expect(played, [Sound.achievement]);
-    await tester.tap(find.text('Seguir jugando'));
-    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
 
     played.clear();
     SavedGame.marked = [0, 1, 2, 3, 4, 5, 6, 7];

@@ -110,9 +110,7 @@ void main() {
       await tester.tap(find.byType(LoteriaCard).at(cell));
       await tester.pumpAndSettle();
     }
-    expect(find.text('¡Diagonal!'), findsOneWidget);
-    await tester.tap(find.text('Seguir jugando'));
-    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
 
     await _open(tester, const PlayerPage());
     expect(find.text('3 de 9 marcadas'), findsOneWidget);

@@ -49,13 +49,7 @@
       }
     }
   },
-  "keepPlaying": "Seguir jugando",
-  "winLine": "¡Línea!",
-  "winDiagonal": "¡Diagonal!",
   "winFull": "🎉 BINGO 🎉",
-  "winRowMessage": "Completaste una fila.",
-  "winColumnMessage": "Completaste una columna.",
-  "winDiagonalMessage": "Completaste una diagonal.",
   "winFullMessage": "¡Completaste todo el tablero!",
   "paperA4": "Papel A4",
   "paperLetter": "Papel carta",

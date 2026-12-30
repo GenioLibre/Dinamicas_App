@@ -4,7 +4,6 @@ import '../charades/match.dart';
 import '../charades/words.dart' as es;
 import '../charades/words_en.dart' as en;
 import '../charades/words_pt.dart' as pt;
-import '../models/bingo_win.dart';
 import '../models/card.dart';
 import '../unscramble/puzzle.dart';
 import 'app_localizations.dart';
@@ -74,17 +73,4 @@ extension LocalizedContent on AppLocalizations {
       level == ScrambleLevel.expert
       ? letterMinimum(level.minLetters)
       : letterRange(level.minLetters, level.maxLetters);
-
-  String winTitle(BingoWin win) => switch (win) {
-    BingoWin.row || BingoWin.column => winLine,
-    BingoWin.diagonal => winDiagonal,
-    BingoWin.full => winFull,
-  };
-
-  String winMessage(BingoWin win) => switch (win) {
-    BingoWin.row => winRowMessage,
-    BingoWin.column => winColumnMessage,
-    BingoWin.diagonal => winDiagonalMessage,
-    BingoWin.full => winFullMessage,
-  };
 }
