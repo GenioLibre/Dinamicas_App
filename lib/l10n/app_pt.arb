@@ -180,7 +180,7 @@
   "understood": "Entendi",
   "bingoSteps": "Uma pessoa é o moderador. Os demais são jogadores, cada um com seu celular ou um tabuleiro impresso.\nO moderador tira as cartas e diz o nome em voz alta.\nSe a carta está no seu tabuleiro, toque nela para marcar.\nQuando completar uma linha, grite: Bingo!",
   "bingoGoal": "Antes de começar, combinem como se ganha: uma linha ou coluna, uma diagonal ou o tabuleiro cheio.",
-  "bingoTip": "O moderador pode conferir o tabuleiro com a lista de cartas que já saíram.",
+  "bingoTip": "Para conferir um ganhador, o moderador toca em “Terminar jogo” e vê todas as cartas que saíram.",
   "charadesSteps": "Formem as equipes. Em cada turno joga uma equipe, e um dos integrantes atua.\nSó quem atua vê a palavra. Não pode falar nem fazer sons.\nSe a equipe adivinhar, toque em “Acertaram”. Se for muito difícil, toque em “Pular”.\nQuando o tempo acabar, confirmem as palavras e passem o celular para a outra equipe.",
   "charadesGoal": "Cada palavra adivinhada vale um ponto. Depois de {rounds} rodadas, ganha a equipe com mais pontos.",
   "charadesTip": "Pouco tempo? “Fim da partida” mostra o resumo antes de terminar as rodadas.",
@@ -189,5 +189,12 @@
   "unscrambleTip": "“Dica” explica a palavra e “Letra” coloca uma no lugar. Você tem {helps} ajudas por partida.",
   "impostorSteps": "Passem o celular. Todos veem a mesma palavra secreta, menos o impostor.\nUm de cada vez, digam uma só palavra como dica. O impostor finge.\nConversem e votem. O mais votado é eliminado e o app revela quem era.\nSe não era o impostor, joguem outra rodada com a mesma palavra.",
   "impostorGoal": "O grupo, se eliminar o impostor. O impostor, se chegar ao final ou se adivinhar a palavra ao ser descoberto.",
-  "impostorTip": "Deem dicas nem muito claras nem muito estranhas. Os eliminados não falam."
+  "impostorTip": "Deem dicas nem muito claras nem muito estranhas. Os eliminados não falam.",
+  "endGame": "Terminar jogo",
+  "keepPlaying": "Continuar jogando",
+  "review": "Conferir",
+  "backToBoard": "Voltar ao tabuleiro",
+  "drawnCards": "{count, plural, =1{Saiu 1 carta} other{Saíram {count} cartas}}",
+  "drawnCardsHelp": "Procure aqui as cartas do ganhador e toque nas que encontrar. Se faltar uma, ela não saiu.",
+  "reviewHelp": "Diga estas cartas ao moderador e toque nas que saíram."
 }

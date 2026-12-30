@@ -6,6 +6,7 @@ import '../models/saved_game.dart';
 import '../theme.dart';
 import '../widgets/confirm_new_game.dart';
 import '../widgets/loteria_card.dart';
+import 'card_review_page.dart';
 
 class NarratorPage extends StatefulWidget {
   const NarratorPage({super.key});
@@ -53,6 +54,19 @@ class _NarratorPageState extends State<NarratorPage> {
     if (confirmed && mounted) _newGame();
   }
 
+  void _review() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => CardReviewPage(
+          title: context.l10n.drawnCards(cardHistory.length),
+          help: context.l10n.drawnCardsHelp,
+          cards: cardHistory,
+          onNewGame: _askNewGame,
+        ),
+      ),
+    );
+  }
+
   void _showGameOverDialog() {
     showDialog(
       context: context,
@@ -66,6 +80,13 @@ class _NarratorPageState extends State<NarratorPage> {
               _newGame();
             },
             child: Text(context.l10n.newGame),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              _review();
+            },
+            child: Text(context.l10n.review),
           ),
         ],
       ),
@@ -133,6 +154,17 @@ class _NarratorPageState extends State<NarratorPage> {
                 child: FilledButton(
                   onPressed: _getNextCard,
                   child: Text(context.l10n.nextCard),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: TextButton(
+                  onPressed: _review,
+                  child: Text(context.l10n.endGame),
                 ),
               ),
             ),

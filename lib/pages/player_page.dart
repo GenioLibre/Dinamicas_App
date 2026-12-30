@@ -10,6 +10,7 @@ import '../sounds.dart';
 import '../theme.dart';
 import '../widgets/confirm_new_game.dart';
 import '../widgets/loteria_card.dart';
+import 'card_review_page.dart';
 
 class PlayerPage extends StatefulWidget {
   const PlayerPage({super.key});
@@ -81,6 +82,21 @@ class _PlayerPageState extends State<PlayerPage> {
     });
   }
 
+  /// Muestra las cartas de las líneas completas, o todas si se llenó.
+  void _review() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => CardReviewPage(
+          title: context.l10n.review,
+          help: context.l10n.reviewHelp,
+          cards: [
+            for (final i in winningCells(markedCards, gridSize)) playerCards[i],
+          ],
+        ),
+      ),
+    );
+  }
+
   void _showBingo() {
     showDialog(
       context: context,
@@ -96,6 +112,13 @@ class _PlayerPageState extends State<PlayerPage> {
             },
             child: Text(context.l10n.newGame),
           ),
+          FilledButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              _review();
+            },
+            child: Text(context.l10n.review),
+          ),
         ],
       ),
     );
@@ -105,7 +128,13 @@ class _PlayerPageState extends State<PlayerPage> {
   Widget build(BuildContext context) {
     final winning = winningCells(markedCards, gridSize);
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.myBoard)),
+      appBar: AppBar(
+        title: Text(context.l10n.myBoard),
+        actions: [
+          if (winning.isNotEmpty)
+            TextButton(onPressed: _review, child: Text(context.l10n.review)),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(

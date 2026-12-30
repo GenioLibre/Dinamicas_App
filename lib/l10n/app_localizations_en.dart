@@ -665,7 +665,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bingoTip =>
-      'The caller can check a board against the list of cards already drawn.';
+      'To check a winner, the caller taps “End game” and sees every card that was drawn.';
 
   @override
   String get charadesSteps =>
@@ -705,4 +705,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get impostorTip =>
       'Give clues that are not too obvious and not too odd. Players who are out stay quiet.';
+
+  @override
+  String get endGame => 'End game';
+
+  @override
+  String get keepPlaying => 'Keep playing';
+
+  @override
+  String get review => 'Check';
+
+  @override
+  String get backToBoard => 'Back to the board';
+
+  @override
+  String drawnCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards drawn',
+      one: '1 card drawn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get drawnCardsHelp =>
+      'Look for the winner\'s cards here and tap the ones you find. If one is missing, it was not drawn.';
+
+  @override
+  String get reviewHelp =>
+      'Read these cards to the caller and tap the ones that were drawn.';
 }

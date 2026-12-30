@@ -665,7 +665,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bingoTip =>
-      'El moderador puede comprobar el tablero con la lista de cartas que ya salieron.';
+      'Para comprobar a un ganador, el moderador toca «Terminar juego» y ve todas las cartas que salieron.';
 
   @override
   String get charadesSteps =>
@@ -705,4 +705,35 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get impostorTip =>
       'Den pistas ni muy claras ni muy raras. Los eliminados no hablan.';
+
+  @override
+  String get endGame => 'Terminar juego';
+
+  @override
+  String get keepPlaying => 'Seguir jugando';
+
+  @override
+  String get review => 'Revisar';
+
+  @override
+  String get backToBoard => 'Volver al tablero';
+
+  @override
+  String drawnCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Salieron $count cartas',
+      one: 'Salió 1 carta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get drawnCardsHelp =>
+      'Busca aquí las cartas del ganador y toca las que encuentres. Si falta una, no salió.';
+
+  @override
+  String get reviewHelp =>
+      'Dile estas cartas al moderador y toca las que sí salieron.';
 }

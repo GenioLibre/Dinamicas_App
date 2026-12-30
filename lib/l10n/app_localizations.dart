@@ -1183,7 +1183,7 @@ abstract class AppLocalizations {
   /// No description provided for @bingoTip.
   ///
   /// In es, this message translates to:
-  /// **'El moderador puede comprobar el tablero con la lista de cartas que ya salieron.'**
+  /// **'Para comprobar a un ganador, el moderador toca «Terminar juego» y ve todas las cartas que salieron.'**
   String get bingoTip;
 
   /// No description provided for @charadesSteps.
@@ -1239,6 +1239,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Den pistas ni muy claras ni muy raras. Los eliminados no hablan.'**
   String get impostorTip;
+
+  /// No description provided for @endGame.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminar juego'**
+  String get endGame;
+
+  /// No description provided for @keepPlaying.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir jugando'**
+  String get keepPlaying;
+
+  /// No description provided for @review.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar'**
+  String get review;
+
+  /// No description provided for @backToBoard.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver al tablero'**
+  String get backToBoard;
+
+  /// No description provided for @drawnCards.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Salió 1 carta} other{Salieron {count} cartas}}'**
+  String drawnCards(int count);
+
+  /// No description provided for @drawnCardsHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Busca aquí las cartas del ganador y toca las que encuentres. Si falta una, no salió.'**
+  String get drawnCardsHelp;
+
+  /// No description provided for @reviewHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Dile estas cartas al moderador y toca las que sí salieron.'**
+  String get reviewHelp;
 }
 
 class _AppLocalizationsDelegate

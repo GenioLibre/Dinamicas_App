@@ -55,7 +55,7 @@ final List<BingoCard> bingoCards = [
   BingoCard(
     number: 9,
     imagePath: 'assets/cartas/09_El_Arca.webp',
-    name: 'El Arca',
+    name: 'El Arca de la Alianza',
   ),
   BingoCard(
     number: 10,

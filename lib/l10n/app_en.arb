@@ -180,7 +180,7 @@
   "understood": "Got it",
   "bingoSteps": "One person is the caller. Everyone else plays, each with their own phone or a printed board.\nThe caller draws the cards and reads each name out loud.\nIf the card is on your board, tap it to mark it.\nWhen you complete a line, shout: Bingo!",
   "bingoGoal": "Before you start, agree on how to win: a row or column, a diagonal, or the full board.",
-  "bingoTip": "The caller can check a board against the list of cards already drawn.",
+  "bingoTip": "To check a winner, the caller taps “End game” and sees every card that was drawn.",
   "charadesSteps": "Split into teams. One team plays each turn, and one of its members acts.\nOnly the actor sees the word. No talking and no sounds.\nIf the team guesses it, tap “Got it”. If it is too hard, tap “Skip”.\nWhen time is up, confirm the words and hand the phone to the next team.",
   "charadesGoal": "Each guessed word is one point. After {rounds} rounds, the team with the most points wins.",
   "charadesTip": "Short on time? “End the game” shows the final score before all rounds are played.",
@@ -189,5 +189,12 @@
   "unscrambleTip": "“Hint” explains the word and “Letter” places one for you. You get {helps} helps per game.",
   "impostorSteps": "Pass the phone around. Everyone sees the same secret word, except the impostor.\nTaking turns, each player says one single word as a clue. The impostor pretends.\nDiscuss and vote. The player with the most votes is out, and the app reveals who they were.\nIf it wasn't the impostor, play another round with the same word.",
   "impostorGoal": "The group, if they vote out the impostor. The impostor, if they make it to the end or guess the word when caught.",
-  "impostorTip": "Give clues that are not too obvious and not too odd. Players who are out stay quiet."
+  "impostorTip": "Give clues that are not too obvious and not too odd. Players who are out stay quiet.",
+  "endGame": "End game",
+  "keepPlaying": "Keep playing",
+  "review": "Check",
+  "backToBoard": "Back to the board",
+  "drawnCards": "{count, plural, =1{1 card drawn} other{{count} cards drawn}}",
+  "drawnCardsHelp": "Look for the winner's cards here and tap the ones you find. If one is missing, it was not drawn.",
+  "reviewHelp": "Read these cards to the caller and tap the ones that were drawn."
 }
