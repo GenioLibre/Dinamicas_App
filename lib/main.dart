@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'ads.dart';
 import 'l10n/l10n.dart';
 import 'models/covers.dart';
 import 'models/saved_game.dart';
@@ -11,6 +12,7 @@ Future<void> main() async {
   await Covers.init();
   appLanguage.value = SavedGame.language;
   runApp(const MyApp());
+  Ads.start();
 }
 
 class MyApp extends StatelessWidget {

@@ -736,4 +736,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reviewHelp =>
       'Read these cards to the caller and tap the ones that were drawn.';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get adChoices => 'Change ad choices';
+
+  @override
+  String get privacyText =>
+      'We don\'t ask you to sign up and we don\'t create accounts. We don\'t collect your name, email or contacts.\nPlayer names, records and games are stored only on your phone. They are deleted when you uninstall the app or clear its data.\nThe app shows ads from Google AdMob. To show them and prevent fraud, Google may receive data such as your IP address, device identifiers, phone model, approximate location and whether you tapped an ad.\nWe request non-personalized ads suitable for all audiences. In some countries we will ask you before showing them.\nGoogle explains how it uses this data at policies.google.com/technologies/partner-sites.\nThe app is not directed at children under 13.\nFor privacy questions or requests: github.com/GenioLibre/Dinamicas_App/issues.';
 }

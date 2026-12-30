@@ -735,4 +735,14 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get reviewHelp =>
       'Diga estas cartas ao moderador e toque nas que saíram.';
+
+  @override
+  String get privacyTitle => 'Privacidade';
+
+  @override
+  String get adChoices => 'Alterar permissões de anúncios';
+
+  @override
+  String get privacyText =>
+      'Não pedimos cadastro nem criamos contas. Não coletamos seu nome, e-mail ou contatos.\nOs nomes dos jogadores, os recordes e as partidas ficam salvos só no seu celular. Eles são apagados ao desinstalar o app ou ao limpar os dados dele.\nO app mostra anúncios do Google AdMob. Para mostrá-los e evitar fraudes, o Google pode receber dados como o endereço IP, identificadores do aparelho, o modelo do celular, a localização aproximada e se você tocou em um anúncio.\nPedimos anúncios não personalizados e adequados para todos os públicos. Em alguns países vamos perguntar antes de mostrá-los.\nO Google explica como usa esses dados em policies.google.com/technologies/partner-sites.\nO app não é dirigido a menores de 13 anos.\nPara perguntas ou pedidos sobre privacidade: github.com/GenioLibre/Dinamicas_App/issues.';
 }

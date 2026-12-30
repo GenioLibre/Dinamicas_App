@@ -3,6 +3,7 @@ import '../l10n/l10n.dart';
 import '../models/card.dart';
 import '../models/covers.dart';
 import '../theme.dart';
+import '../widgets/ad_space.dart';
 import '../widgets/loteria_card.dart';
 import '../widgets/language_button.dart';
 import '../widgets/sound_button.dart';
@@ -10,6 +11,7 @@ import 'bingo_role_selection.dart';
 import 'charades_setup_page.dart';
 import 'impostor_setup_page.dart';
 import 'printables_page.dart';
+import 'privacy_page.dart';
 import 'unscramble_setup_page.dart';
 
 class GameEntry {
@@ -78,6 +80,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const AdSpace(),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -145,6 +148,15 @@ class HomePage extends StatelessWidget {
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(builder: (_) => const PrintablesPage()),
                     ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Center(
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const PrivacyPage()),
+                    ),
+                    child: Text(context.l10n.privacyTitle),
                   ),
                 ),
               ],

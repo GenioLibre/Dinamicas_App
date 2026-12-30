@@ -1,5 +1,5 @@
 name: cartas_cristianas
-description: "A new Flutter project."
+description: "Juegos cristianos para grupos: bingo, charada, letras y El Impostor."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -43,6 +43,7 @@ dependencies:
   image: '>=4.7.2 <4.8.0'
   shared_preferences: ^2.5.5
   audioplayers: ^6.7.1
+  google_mobile_ads: ^9.3.0
   # Las siguientes versiones usan código nativo (jni) que complica compilar.
   path_provider_android: '<2.3.0'
   path_provider_foundation: '<2.5.0'
