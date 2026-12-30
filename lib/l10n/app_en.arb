@@ -137,5 +137,7 @@
   "selectAll": "Select all",
   "selectNone": "Clear all",
   "wordCount": "{count, plural, =1{1 word} other{{count} words}}",
-  "needCategories": "Select more categories for this level"
+  "needCategories": "Select more categories for this level",
+  "soundOn": "Turn sound on",
+  "soundOff": "Mute"
 }

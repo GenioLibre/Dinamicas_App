@@ -3,6 +3,7 @@ import 'dart:math';
 import '../l10n/l10n.dart';
 import '../models/card.dart';
 import '../models/saved_game.dart';
+import '../sounds.dart';
 import '../theme.dart';
 import '../widgets/confirm_new_game.dart';
 import '../widgets/loteria_card.dart';
@@ -38,6 +39,7 @@ class _NarratorPageState extends State<NarratorPage> {
       _showGameOverDialog();
       return;
     }
+    playSound(Sound.pass);
     setState(_drawCard);
   }
 

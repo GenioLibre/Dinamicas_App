@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../models/bingo_win.dart';
 import '../models/card.dart';
 import '../models/saved_game.dart';
+import '../sounds.dart';
 import '../theme.dart';
 import '../widgets/confirm_new_game.dart';
 import '../widgets/loteria_card.dart';
@@ -77,6 +78,7 @@ class _PlayerPageState extends State<PlayerPage> {
   }
 
   void _showWinDialog(Set<BingoWin> wins) {
+    playSound(wins.contains(BingoWin.full) ? Sound.win : Sound.achievement);
     showDialog(
       context: context,
       barrierDismissible: false,

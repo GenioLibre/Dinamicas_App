@@ -137,5 +137,7 @@
   "selectAll": "Marcar todas",
   "selectNone": "Desmarcar todas",
   "wordCount": "{count, plural, =1{1 palavra} other{{count} palavras}}",
-  "needCategories": "Marque mais categorias para este nível"
+  "needCategories": "Marque mais categorias para este nível",
+  "soundOn": "Ativar som",
+  "soundOff": "Silenciar"
 }

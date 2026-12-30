@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:cartas_cristianas/charades/bell.dart';
 import 'package:cartas_cristianas/charades/match.dart';
 import 'package:cartas_cristianas/charades/words.dart';
 import 'package:cartas_cristianas/l10n/l10n.dart';
 import 'package:cartas_cristianas/main.dart';
 import 'package:cartas_cristianas/models/saved_game.dart';
+import 'package:cartas_cristianas/sounds.dart';
 import 'package:cartas_cristianas/theme.dart';
 import 'package:cartas_cristianas/widgets/team_towers.dart';
 import 'package:cartas_cristianas/widgets/tower.dart';
@@ -22,14 +22,14 @@ List<String> get _allWords => [
 ];
 
 void main() {
-  var rings = 0;
+  final played = <Sound>[];
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     await SavedGame.init();
     appLanguage.value = 'es';
-    rings = 0;
-    ringBell = () async => rings++;
+    played.clear();
+    playSound = played.add;
   });
 
   test(
@@ -158,7 +158,9 @@ void main() {
       );
       await tester.pumpAndSettle();
     }
-    expect(rings, 6);
+    expect(played.where((sound) => sound == Sound.timeUp).length, 6);
+    expect(played.where((sound) => sound == Sound.correct).length, 3);
+    expect(played.last, Sound.win);
     expect(find.text('¡Gana el\nEquipo Rojo!'), findsOneWidget);
     final towers = tester.widgetList<Tower>(find.byType(Tower));
     expect(towers.map((tower) => tower.floors), [3, 0]);
@@ -279,6 +281,30 @@ void main() {
         }
       }
     }
+  });
+
+  testWidgets('El turno puede ser de 1, 3 o 5 minutos', (tester) async {
+    await openGame(tester);
+    await tester.tap(find.byTooltip('Atrás'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Salir'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 min'), findsOneWidget);
+    expect(find.text('3 min'), findsOneWidget);
+    await tester.tap(find.text('5 min'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Empezar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Empezar turno'));
+    await tester.pump();
+    expect(find.text('5:00'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('4:59'), findsOneWidget);
+    for (var i = 0; i < 240; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(find.text('59'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('Salir a medias pide confirmación', (tester) async {

@@ -12,22 +12,30 @@ void main() {
   // Letra real de las cartas: la de prueba es más ancha.
   setUpAll(() async {
     final font = FontLoader('BricolageCondensed')
-      ..addFont(rootBundle.load('assets/fonts/BricolageGrotesque-CondensedBold.ttf'));
+      ..addFont(
+        rootBundle.load('assets/fonts/BricolageGrotesque-CondensedBold.ttf'),
+      );
     await font.load();
   });
 
   setUp(() => appLanguage.value = 'es');
 
-  testWidgets('Las cartas no se repiten y sus imágenes existen', (tester) async {
+  testWidgets('Las cartas no se repiten y sus imágenes existen', (
+    tester,
+  ) async {
     expect(bingoCards.map((c) => c.number).toSet().length, bingoCards.length);
     expect(bingoCards.map((c) => c.name).toSet().length, bingoCards.length);
 
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    final assets = manifest.listAssets().where((a) => a.startsWith('assets/cartas/'));
+    final assets = manifest.listAssets().where(
+      (a) => a.startsWith('assets/cartas/'),
+    );
     expect(bingoCards.map((c) => c.imagePath).toSet(), assets.toSet());
   });
 
-  testWidgets('El moderador canta una carta y avanza a la siguiente', (tester) async {
+  testWidgets('El moderador canta una carta y avanza a la siguiente', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MyApp());
     await tester.scrollUntilVisible(find.text('Bingo Cristiano'), 200);
     await tester.pumpAndSettle();
@@ -56,7 +64,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('0 de 16 marcadas'), findsOneWidget);
 
-    await tester.tap(find.descendant(of: find.byType(GridView), matching: find.byType(LoteriaCard)).first);
+    await tester.tap(
+      find
+          .descendant(
+            of: find.byType(GridView),
+            matching: find.byType(LoteriaCard),
+          )
+          .first,
+    );
     await tester.pump();
     expect(find.text('1 de 16 marcadas'), findsOneWidget);
   });
@@ -72,11 +87,16 @@ void main() {
     // Una línea ya hecha no se vuelve a anunciar al marcar otra carta.
     expect(winsAt(8, {0, 1, 2, 3, 8}, 4), isEmpty);
     // Una carta puede cerrar dos líneas.
-    expect(winsAt(0, {0, 1, 2, 3, 4, 8, 12}, 4), {BingoWin.row, BingoWin.column});
+    expect(winsAt(0, {0, 1, 2, 3, 4, 8, 12}, 4), {
+      BingoWin.row,
+      BingoWin.column,
+    });
     expect(winsAt(0, {for (var i = 0; i < 16; i++) i}, 4), {BingoWin.full});
   });
 
-  testWidgets('Tras una línea se puede seguir hasta llenar el tablero', (tester) async {
+  testWidgets('Tras una línea se puede seguir hasta llenar el tablero', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -89,7 +109,10 @@ void main() {
     await tester.tap(find.text('Jugador'));
     await tester.pumpAndSettle();
 
-    final cards = find.descendant(of: find.byType(GridView), matching: find.byType(LoteriaCard));
+    final cards = find.descendant(
+      of: find.byType(GridView),
+      matching: find.byType(LoteriaCard),
+    );
     expect(cards, findsNWidgets(16));
     for (var i = 0; i < 16; i++) {
       await tester.tap(cards.at(i));

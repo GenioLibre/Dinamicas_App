@@ -4,9 +4,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../charades/bell.dart';
 import '../l10n/l10n.dart';
 import '../models/saved_game.dart';
+import '../sounds.dart';
 import '../theme.dart';
 import '../unscramble/puzzle.dart';
 import '../widgets/confirm_leave.dart';
@@ -88,8 +88,10 @@ class _UnscramblePageState extends State<UnscramblePage>
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       setState(() => _left--);
       if (_timedOut) {
-        ringBell();
+        playSound(Sound.timeUp);
         _showAnswer();
+      } else if (_left <= tickSeconds) {
+        playSound(Sound.tick);
       }
     });
   }
@@ -112,6 +114,7 @@ class _UnscramblePageState extends State<UnscramblePage>
   }
 
   void _pass() {
+    playSound(Sound.pass);
     _lives--;
     _showAnswer();
   }
@@ -122,9 +125,11 @@ class _UnscramblePageState extends State<UnscramblePage>
     if (!_puzzle.full) return;
     if (!_puzzle.solved) {
       HapticFeedback.heavyImpact();
+      playSound(Sound.wrong);
       return;
     }
     HapticFeedback.mediumImpact();
+    playSound(Sound.correct);
     _floors++;
     if (_floors > _record) {
       SavedGame.setScrambleRecord(widget.level.name, widget.seconds, _floors);
@@ -142,6 +147,9 @@ class _UnscramblePageState extends State<UnscramblePage>
     setState(() {
       _timedOut ? _phase = _Phase.result : _nextWord();
     });
+    if (_phase == _Phase.result && _floors > 0) {
+      playSound(_newRecord ? Sound.win : Sound.achievement);
+    }
   }
 
   void _playAgain() {

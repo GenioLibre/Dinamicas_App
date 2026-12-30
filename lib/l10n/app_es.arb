@@ -295,5 +295,7 @@
       }
     }
   },
-  "needCategories": "Marca más categorías para este nivel"
+  "needCategories": "Marca más categorías para este nivel",
+  "soundOn": "Activar sonido",
+  "soundOff": "Silenciar"
 }

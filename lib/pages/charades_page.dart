@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../charades/bell.dart';
 import '../charades/match.dart';
 import '../l10n/l10n.dart';
+import '../sounds.dart';
 import '../theme.dart';
 import '../widgets/confirm_leave.dart';
 import '../widgets/team_towers.dart';
@@ -69,7 +69,11 @@ class _CharadesPageState extends State<CharadesPage>
   void _runTimer() {
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       setState(() => _left--);
-      if (_left <= 0) _timeUp();
+      if (_left <= 0) {
+        _timeUp();
+      } else if (_left <= tickSeconds) {
+        playSound(Sound.tick);
+      }
     });
   }
 
@@ -82,7 +86,7 @@ class _CharadesPageState extends State<CharadesPage>
   void _timeUp() {
     _timer?.cancel();
     _timer = null;
-    ringBell();
+    playSound(Sound.timeUp);
     setState(() {
       _words.add(TurnWord(_word, guessed: false));
       _phase = _Phase.review;
@@ -90,6 +94,7 @@ class _CharadesPageState extends State<CharadesPage>
   }
 
   void _answer({required bool guessed}) {
+    playSound(guessed ? Sound.correct : Sound.pass);
     setState(() {
       _words.add(TurnWord(_word, guessed: guessed));
       _word = widget.deck.next();
@@ -101,6 +106,7 @@ class _CharadesPageState extends State<CharadesPage>
       _match.finishTurn(_words);
       _phase = _match.finished ? _Phase.result : _Phase.ready;
     });
+    if (_match.finished) _celebrate();
   }
 
   void _playAgain() {
@@ -125,7 +131,16 @@ class _CharadesPageState extends State<CharadesPage>
       _match.end();
       _phase = _Phase.result;
     });
+    _celebrate();
   }
+
+  void _celebrate() =>
+      playSound(_match.winners.length == 1 ? Sound.win : Sound.achievement);
+
+  /// Con minutos: `2:05`. En el último minuto, solo los segundos.
+  String get _clock => _left < 60
+      ? '$_left'
+      : '${_left ~/ 60}:${'${_left % 60}'.padLeft(2, '0')}';
 
   Future<void> _askExit() async {
     _pause();
@@ -264,7 +279,7 @@ class _CharadesPageState extends State<CharadesPage>
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Text(
-                '$_left',
+                _clock,
                 semanticsLabel: context.l10n.seconds(_left),
                 style: TextStyle(
                   fontFamily: displayFont,

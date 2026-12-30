@@ -66,7 +66,7 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
                       ),
                       _Heading(context.l10n.turnTime),
                       _choice(
-                        const {30: '30 s', 60: '60 s', 90: '90 s'},
+                        const {60: '1 min', 180: '3 min', 300: '5 min'},
                         _seconds,
                         (value) => _seconds = value,
                       ),

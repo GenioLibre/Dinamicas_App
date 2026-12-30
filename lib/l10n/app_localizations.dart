@@ -927,6 +927,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Marca más categorías para este nivel'**
   String get needCategories;
+
+  /// No description provided for @soundOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Activar sonido'**
+  String get soundOn;
+
+  /// No description provided for @soundOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Silenciar'**
+  String get soundOff;
 }
 
 class _AppLocalizationsDelegate

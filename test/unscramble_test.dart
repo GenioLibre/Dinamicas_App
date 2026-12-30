@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:cartas_cristianas/charades/bell.dart';
 import 'package:cartas_cristianas/l10n/l10n.dart';
 import 'package:cartas_cristianas/models/saved_game.dart';
 import 'package:cartas_cristianas/pages/unscramble_page.dart';
@@ -29,7 +28,6 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     await SavedGame.init();
-    ringBell = () async {};
   });
 
   Future<void> pump(

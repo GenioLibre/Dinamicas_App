@@ -5,6 +5,7 @@ import '../models/covers.dart';
 import '../theme.dart';
 import '../widgets/loteria_card.dart';
 import '../widgets/language_button.dart';
+import '../widgets/sound_button.dart';
 import 'bingo_role_selection.dart';
 import 'charades_setup_page.dart';
 import 'printables_page.dart';
@@ -74,9 +75,9 @@ class HomePage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
-                const Align(
-                  alignment: Alignment.centerRight,
-                  child: LanguageButton(),
+                const Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [SoundButton(), LanguageButton()],
                 ),
                 FittedBox(
                   fit: BoxFit.scaleDown,

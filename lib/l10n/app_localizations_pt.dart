@@ -507,4 +507,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get needCategories => 'Marque mais categorias para este nível';
+
+  @override
+  String get soundOn => 'Ativar som';
+
+  @override
+  String get soundOff => 'Silenciar';
 }

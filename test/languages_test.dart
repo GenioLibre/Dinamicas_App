@@ -8,7 +8,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/pdf.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:cartas_cristianas/charades/bell.dart';
 import 'package:cartas_cristianas/charades/match.dart';
 import 'package:cartas_cristianas/l10n/card_names.dart';
 import 'package:cartas_cristianas/l10n/l10n.dart';
@@ -39,7 +38,6 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await SavedGame.init();
     appLanguage.value = null;
-    ringBell = () async {};
   });
 
   void phone(WidgetTester tester) {
@@ -120,7 +118,9 @@ void main() {
       },
     );
 
-    testWidgets('$code: los nombres caben en el tablero de 3x3', (tester) async {
+    testWidgets('$code: los nombres caben en el tablero de 3x3', (
+      tester,
+    ) async {
       final tooLong = <String>[];
       for (final card in bingoCards) {
         await tester.pumpWidget(
@@ -188,7 +188,7 @@ void main() {
       await back();
 
       await open(l10n.charadesTitle);
-      await tester.tap(find.text('30 s'));
+      await tester.tap(find.text('1 min'));
       await tester.tap(find.text('4'));
       await tester.pump();
       await tester.tap(find.text(l10n.start));
@@ -198,7 +198,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text(l10n.guessed));
       await tester.pump(const Duration(seconds: 1));
-      for (var i = 0; i < 30; i++) {
+      for (var i = 0; i < 60; i++) {
         await tester.pump(const Duration(seconds: 1));
       }
       await tester.pumpAndSettle();

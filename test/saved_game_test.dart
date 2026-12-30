@@ -14,13 +14,15 @@ import 'package:cartas_cristianas/widgets/loteria_card.dart';
 Future<void> _open(WidgetTester tester, Widget page) async {
   await tester.pumpWidget(const SizedBox());
   await SavedGame.init();
-  await tester.pumpWidget(MaterialApp(
+  await tester.pumpWidget(
+    MaterialApp(
       locale: const Locale('es'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       theme: buildTheme(),
       home: page,
-    ));
+    ),
+  );
   await tester.pumpAndSettle();
 }
 
