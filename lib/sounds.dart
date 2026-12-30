@@ -20,7 +20,10 @@ enum Sound {
   /// Se acabó el tiempo.
   timeUp('campana'),
 
-  /// Logro a medias: una línea de bingo o un empate.
+  /// Fila, columna o diagonal de bingo.
+  line('linea'),
+
+  /// Logro a medias, como un empate.
   achievement('logro'),
 
   /// Alguien ganó.

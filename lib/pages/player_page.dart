@@ -65,7 +65,7 @@ class _PlayerPageState extends State<PlayerPage> {
       _showBingo();
     } else if (wins.isNotEmpty) {
       // La línea solo suena y se resalta en el tablero.
-      playSound(Sound.achievement);
+      playSound(Sound.line);
     }
   }
 
