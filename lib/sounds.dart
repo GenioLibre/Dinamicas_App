@@ -11,7 +11,7 @@ enum Sound {
   /// Letras completas, pero en mal orden.
   wrong('error'),
 
-  /// Palabra pasada o carta nueva.
+  /// Palabra pasada.
   pass('pase'),
 
   /// Últimos segundos.
@@ -19,9 +19,6 @@ enum Sound {
 
   /// Se acabó el tiempo.
   timeUp('campana'),
-
-  /// Fila, columna o diagonal de bingo.
-  line('linea'),
 
   /// Logro a medias, como un empate.
   achievement('logro'),

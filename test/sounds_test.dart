@@ -108,9 +108,7 @@ void main() {
     expect(played, [Sound.win]);
   });
 
-  testWidgets('Bingo: una línea suena corto y el tablero a victoria', (
-    tester,
-  ) async {
+  testWidgets('Bingo: solo suena al llenar el tablero', (tester) async {
     SavedGame.board = [for (var i = 1; i <= 9; i++) i];
     SavedGame.marked = [0, 1];
     await pump(tester, const PlayerPage());
@@ -123,7 +121,7 @@ void main() {
     }
 
     await mark(2);
-    expect(played, [Sound.line]);
+    expect(played, isEmpty);
     expect(find.byType(AlertDialog), findsNothing);
 
     played.clear();

@@ -60,12 +60,10 @@ class _PlayerPageState extends State<PlayerPage> {
     SavedGame.marked = markedCards.toList();
 
     final wins = winsAt(index, markedCards, gridSize);
+    // Una línea solo se resalta en el tablero.
     if (wins.contains(BingoWin.full)) {
       playSound(Sound.win);
       _showBingo();
-    } else if (wins.isNotEmpty) {
-      // La línea solo suena y se resalta en el tablero.
-      playSound(Sound.line);
     }
   }
 
