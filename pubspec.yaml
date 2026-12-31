@@ -61,7 +61,7 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.2
 
 flutter_launcher_icons:
-  image_path: ../Logo_r.png
+  image_path: tienda/icono-1024.png
   android: true
   ios: true
 
