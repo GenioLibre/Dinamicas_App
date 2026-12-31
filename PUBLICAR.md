@@ -32,7 +32,7 @@ Lee la política completa antes de publicarla. Las preguntas llegan a la pestañ
 4. En **Privacidad y mensajes** crea el mensaje para Europa. La app ya lo muestra.
 5. En **Controles de bloqueo** bloquea apuestas, citas, alcohol y lo que no vaya con la iglesia.
 
-Mientras no pongas tus ID salen anuncios de prueba. **Nunca toques tus propios anuncios reales:** AdMob cierra cuentas por eso.
+Los ID de Android ya están puestos; faltan los de iPhone. Con `flutter run` salen anuncios de prueba, y con `--release` o desde la tienda salen los reales. **Nunca toques tus propios anuncios reales:** AdMob cierra cuentas por eso.
 
 ## 2. App Store (iPhone)
 

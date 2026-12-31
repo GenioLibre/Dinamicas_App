@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-/// Bloques de banner de AdMob. Vacíos: se ven anuncios de prueba de Google.
+/// Bloques de banner de AdMob. Vacíos, o en debug (`flutter run`), se ven
+/// anuncios de prueba: tocar los propios anuncios reales cierra la cuenta.
 /// Los ID de la app van aparte: AndroidManifest.xml e Info.plist.
-const _bannerAndroid = '';
+const _bannerAndroid = 'ca-app-pub-5732975594408293/7893953682';
 const _bannerIos = '';
 
 const _testAndroid = 'ca-app-pub-3940256099942544/6300978111';
@@ -22,8 +23,8 @@ abstract final class Ads {
           defaultTargetPlatform == TargetPlatform.iOS);
 
   static String get bannerId => defaultTargetPlatform == TargetPlatform.iOS
-      ? (_bannerIos.isEmpty ? _testIos : _bannerIos)
-      : (_bannerAndroid.isEmpty ? _testAndroid : _bannerAndroid);
+      ? (kDebugMode || _bannerIos.isEmpty ? _testIos : _bannerIos)
+      : (kDebugMode || _bannerAndroid.isEmpty ? _testAndroid : _bannerAndroid);
 
   /// Pide el consentimiento donde la ley lo exige y prepara los anuncios.
   static void start() {
