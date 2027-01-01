@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cartas_cristianas/l10n/l10n.dart';
 import 'package:cartas_cristianas/main.dart';
 import 'package:cartas_cristianas/models/saved_game.dart';
+import 'package:cartas_cristianas/pages/hidden_page.dart';
 
 void main() {
   setUp(() async {
@@ -26,6 +27,11 @@ void main() {
 
       for (final (title, steps, tip) in [
         (l10n.bingoTitle, l10n.bingoSteps, l10n.bingoTip),
+        (
+          l10n.hiddenTitle,
+          l10n.hiddenSteps(HiddenPage.answerSeconds),
+          l10n.hiddenTip,
+        ),
         (l10n.charadesTitle, l10n.charadesSteps, l10n.charadesTip),
         (l10n.unscrambleTitle, l10n.unscrambleSteps(3), l10n.unscrambleTip(3)),
         (l10n.impostorTitle, l10n.impostorSteps, l10n.impostorTip),

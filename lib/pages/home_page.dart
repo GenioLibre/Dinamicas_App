@@ -9,6 +9,7 @@ import '../widgets/language_button.dart';
 import '../widgets/sound_button.dart';
 import 'bingo_role_selection.dart';
 import 'charades_setup_page.dart';
+import 'hidden_setup_page.dart';
 import 'impostor_setup_page.dart';
 import 'printables_page.dart';
 import 'privacy_page.dart';
@@ -44,6 +45,15 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
     color: AppColors.purple,
     onColor: Colors.white,
     builder: (_) => const BingoRoleSelection(),
+  ),
+  GameEntry(
+    title: l10n.hiddenTitle,
+    description: l10n.hiddenDescription,
+    image: 'oculta',
+    cover: [43, 41, 53, 57],
+    color: AppColors.lilac,
+    onColor: AppColors.onGold,
+    builder: (_) => const HiddenSetupPage(),
   ),
   GameEntry(
     title: l10n.charadesTitle,

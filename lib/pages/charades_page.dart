@@ -422,7 +422,6 @@ class _CharadesPageState extends State<CharadesPage>
   }
 
   Widget _buildResult() {
-    final winners = _match.winners;
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.result)),
       body: GameBody(
@@ -436,28 +435,7 @@ class _CharadesPageState extends State<CharadesPage>
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          child: Column(
-            children: [
-              Text(
-                winners.length > 1
-                    ? context.l10n.tie
-                    : context.l10n.winner(
-                        context.l10n.teamName(winners.single),
-                      ),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: displayFont,
-                  fontSize: 40,
-                  height: 1.05,
-                  color: winners.length > 1
-                      ? AppColors.ink
-                      : winners.single.text,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Expanded(child: TeamTowers(match: _match)),
-            ],
-          ),
+          child: WinnerTowers(match: _match),
         ),
       ),
     );

@@ -755,4 +755,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyText =>
       'We don\'t ask you to sign up and we don\'t create accounts. We don\'t collect your name, email or contacts.\nPlayer names, records and games are stored only on your phone. They are deleted when you uninstall the app or clear its data.\nThe app shows ads from Google AdMob. To show them and prevent fraud, Google may receive data such as your IP address, device identifiers, phone model, approximate location and whether you tapped an ad.\nWe request non-personalized ads suitable for all audiences. In some countries we will ask you before showing them.\nGoogle explains how it uses this data at policies.google.com/technologies/partner-sites.\nThe app is not directed at children under 13.\nFor privacy questions or requests: github.com/GenioLibre/Dinamicas_App/issues.';
+
+  @override
+  String get hiddenTitle => 'Hidden Card';
+
+  @override
+  String get hiddenDescription => 'Name the card before all the squares open.';
+
+  @override
+  String get hiddenEasy => 'Squares open one by one. Choose from 4 names.';
+
+  @override
+  String get hiddenMedium =>
+      'Behind the squares, the picture is blurry, zoomed in, in negative or upside down. Answer out loud.';
+
+  @override
+  String get hiddenHard =>
+      'Stronger effects, swirls, and half the cards upside down. Answer out loud.';
+
+  @override
+  String hiddenSteps(int seconds) {
+    return 'Form the teams. Each one has a button in its color.\nThe card starts covered and its squares open one by one. On Medium and Hard, the picture behind them is altered too.\nIf your team recognizes it, tap your button. You have $seconds seconds to answer.\nOn Easy you choose from 4 names. On the other levels you say it out loud and then look at the card.';
+  }
+
+  @override
+  String hiddenGoal(int cards) {
+    return 'The fewer squares open, the more points: from 5 down to 1. After $cards cards, the team with the most points wins.';
+  }
+
+  @override
+  String get hiddenTip =>
+      'If you miss on Easy, you are out for that card and the others keep playing. On the other levels, each rival gets 1 point.';
+
+  @override
+  String get seeCard => 'See the card';
+
+  @override
+  String get sayName => 'Say the name out loud, then look at the card.';
+
+  @override
+  String teamGuessed(String team) {
+    return 'Did the $team get it?';
+  }
+
+  @override
+  String get nobodyKnows => 'Nobody knows';
+
+  @override
+  String get nobodyScored => 'Nobody got it';
+
+  @override
+  String get rivalsScore => 'Wrong: 1 point for each rival';
 }

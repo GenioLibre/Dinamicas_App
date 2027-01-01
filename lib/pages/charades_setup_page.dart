@@ -5,6 +5,7 @@ import '../charades/words.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/how_to_play.dart';
+import '../widgets/setup_choice.dart';
 import 'charades_page.dart';
 
 class CharadesSetupPage extends StatefulWidget {
@@ -64,30 +65,34 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                     children: [
-                      _Heading(context.l10n.teams),
-                      _choice(
-                        const {2: '2', 3: '3', 4: '4'},
-                        _teams,
-                        (value) => _teams = value,
+                      SetupHeading(context.l10n.teams),
+                      SetupChoice(
+                        options: const {2: '2', 3: '3', 4: '4'},
+                        value: _teams,
+                        onChanged: (value) => setState(() => _teams = value),
                       ),
-                      _Heading(context.l10n.turnTime),
-                      _choice(
-                        const {60: '1 min', 180: '3 min', 300: '5 min'},
-                        _seconds,
-                        (value) => _seconds = value,
+                      SetupHeading(context.l10n.turnTime),
+                      SetupChoice(
+                        options: const {
+                          60: '1 min',
+                          180: '3 min',
+                          300: '5 min',
+                        },
+                        value: _seconds,
+                        onChanged: (value) => setState(() => _seconds = value),
                       ),
                       const SizedBox(height: 12),
                       _passLimit(),
-                      _Heading(context.l10n.difficulty),
-                      _choice(
-                        {
+                      SetupHeading(context.l10n.difficulty),
+                      SetupChoice(
+                        options: {
                           for (final level in CharadesLevel.values)
                             level: context.l10n.levelName(level),
                         },
-                        _level,
-                        (value) => _level = value,
+                        value: _level,
+                        onChanged: (value) => setState(() => _level = value),
                       ),
-                      _Heading(context.l10n.categories),
+                      SetupHeading(context.l10n.categories),
                       Wrap(
                         spacing: 8,
                         runSpacing: 4,
@@ -183,36 +188,4 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
       ],
     );
   }
-
-  Widget _choice<T>(
-    Map<T, String> options,
-    T value,
-    void Function(T) onChanged,
-  ) {
-    return SegmentedButton<T>(
-      showSelectedIcon: false,
-      segments: [
-        for (final MapEntry(:key, value: label) in options.entries)
-          ButtonSegment(value: key, label: Text(label)),
-      ],
-      selected: {value},
-      onSelectionChanged: (selection) =>
-          setState(() => onChanged(selection.first)),
-    );
-  }
-}
-
-class _Heading extends StatelessWidget {
-  final String text;
-
-  const _Heading(this.text);
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 24, bottom: 10),
-    child: Text(
-      text,
-      style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
-    ),
-  );
 }

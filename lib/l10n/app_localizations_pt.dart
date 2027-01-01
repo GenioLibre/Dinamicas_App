@@ -754,4 +754,57 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get privacyText =>
       'Não pedimos cadastro nem criamos contas. Não coletamos seu nome, e-mail ou contatos.\nOs nomes dos jogadores, os recordes e as partidas ficam salvos só no seu celular. Eles são apagados ao desinstalar o app ou ao limpar os dados dele.\nO app mostra anúncios do Google AdMob. Para mostrá-los e evitar fraudes, o Google pode receber dados como o endereço IP, identificadores do aparelho, o modelo do celular, a localização aproximada e se você tocou em um anúncio.\nPedimos anúncios não personalizados e adequados para todos os públicos. Em alguns países vamos perguntar antes de mostrá-los.\nO Google explica como usa esses dados em policies.google.com/technologies/partner-sites.\nO app não é dirigido a menores de 13 anos.\nPara perguntas ou pedidos sobre privacidade: github.com/GenioLibre/Dinamicas_App/issues.';
+
+  @override
+  String get hiddenTitle => 'Carta Oculta';
+
+  @override
+  String get hiddenDescription =>
+      'Reconheça a carta antes que os quadros se abram.';
+
+  @override
+  String get hiddenEasy =>
+      'Os quadros se abrem um a um. Escolham entre 4 nomes.';
+
+  @override
+  String get hiddenMedium =>
+      'Atrás dos quadros, a imagem vem borrada, ampliada, em negativo ou de cabeça para baixo. Respondam em voz alta.';
+
+  @override
+  String get hiddenHard =>
+      'Efeitos mais fortes, redemoinhos e metade das cartas de cabeça para baixo. Respondam em voz alta.';
+
+  @override
+  String hiddenSteps(int seconds) {
+    return 'Formem as equipes. Cada uma tem um botão da sua cor.\nA carta começa coberta e seus quadros se abrem um a um. No Médio e no Difícil, a imagem de trás também vem alterada.\nSe sua equipe a reconhecer, toque no botão dela. Vocês têm $seconds segundos para responder.\nNo Fácil, escolham entre 4 nomes. Nos outros níveis, digam em voz alta e depois vejam a carta.';
+  }
+
+  @override
+  String hiddenGoal(int cards) {
+    return 'Quanto menos quadros abertos, mais pontos: de 5 a 1. Depois de $cards cartas, ganha a equipe com mais pontos.';
+  }
+
+  @override
+  String get hiddenTip =>
+      'Se errarem no Fácil, ficam fora dessa carta e os outros continuam. Nos outros níveis, cada rival ganha 1 ponto.';
+
+  @override
+  String get seeCard => 'Ver a carta';
+
+  @override
+  String get sayName => 'Digam o nome em voz alta e depois vejam a carta.';
+
+  @override
+  String teamGuessed(String team) {
+    return 'A $team acertou?';
+  }
+
+  @override
+  String get nobodyKnows => 'Ninguém sabe';
+
+  @override
+  String get nobodyScored => 'Ninguém acertou';
+
+  @override
+  String get rivalsScore => 'Errou: 1 ponto para cada rival';
 }

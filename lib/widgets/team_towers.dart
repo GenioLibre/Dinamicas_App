@@ -9,7 +9,7 @@ import 'tower.dart';
 
 /// Una torre por equipo, un piso por punto, todas a la misma escala.
 class TeamTowers extends StatelessWidget {
-  final CharadesMatch match;
+  final TeamScores match;
 
   const TeamTowers({super.key, required this.match});
 
@@ -125,6 +125,36 @@ class TeamTowers extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Quién ganó, sobre las torres de todos.
+class WinnerTowers extends StatelessWidget {
+  final TeamScores match;
+
+  const WinnerTowers({super.key, required this.match});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final winners = match.winners;
+    final tie = winners.length > 1;
+    return Column(
+      children: [
+        Text(
+          tie ? l10n.tie : l10n.winner(l10n.teamName(winners.single)),
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontFamily: displayFont,
+            fontSize: 40,
+            height: 1.05,
+            color: tie ? AppColors.ink : winners.single.text,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Expanded(child: TeamTowers(match: match)),
+      ],
     );
   }
 }

@@ -1317,6 +1317,90 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No pedimos registro ni creamos cuentas. No recogemos tu nombre, correo ni contactos.\nLos nombres de los jugadores, los récords y las partidas se guardan solo en tu teléfono. Se borran al desinstalar la app, o si borras sus datos.\nLa app muestra anuncios de Google AdMob. Para mostrarlos y evitar fraudes, Google puede recibir datos como la dirección IP, identificadores del dispositivo, el tipo de teléfono, la ubicación aproximada y si tocaste un anuncio.\nPedimos anuncios no personalizados y aptos para todo público. En algunos países te preguntaremos antes de mostrarlos.\nGoogle explica cómo usa esos datos en policies.google.com/technologies/partner-sites.\nLa app no está dirigida a menores de 13 años.\nPara preguntas o pedidos sobre privacidad: github.com/GenioLibre/Dinamicas_App/issues.'**
   String get privacyText;
+
+  /// No description provided for @hiddenTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Carta Oculta'**
+  String get hiddenTitle;
+
+  /// No description provided for @hiddenDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Reconoce la carta antes de que se abran los cuadros.'**
+  String get hiddenDescription;
+
+  /// No description provided for @hiddenEasy.
+  ///
+  /// In es, this message translates to:
+  /// **'Los cuadros se abren uno a uno. Eligen entre 4 nombres.'**
+  String get hiddenEasy;
+
+  /// No description provided for @hiddenMedium.
+  ///
+  /// In es, this message translates to:
+  /// **'Detrás de los cuadros, la imagen viene borrosa, ampliada, en negativo o de cabeza. Responden en voz alta.'**
+  String get hiddenMedium;
+
+  /// No description provided for @hiddenHard.
+  ///
+  /// In es, this message translates to:
+  /// **'Efectos más fuertes, remolinos y la mitad de las cartas de cabeza. Responden en voz alta.'**
+  String get hiddenHard;
+
+  /// No description provided for @hiddenSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Formen los equipos. Cada uno tiene un botón de su color.\nLa carta sale tapada y sus cuadros se abren uno a uno. En Medio y Difícil, la imagen de atrás también viene alterada.\nSi tu equipo la reconoce, toca su botón. Tienen {seconds} segundos para responder.\nEn Fácil eligen entre 4 nombres. En los otros niveles lo dicen en voz alta y luego miran la carta.'**
+  String hiddenSteps(int seconds);
+
+  /// No description provided for @hiddenGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuantos menos cuadros abiertos, más puntos: de 5 a 1. Tras {cards} cartas, gana el equipo con más puntos.'**
+  String hiddenGoal(int cards);
+
+  /// No description provided for @hiddenTip.
+  ///
+  /// In es, this message translates to:
+  /// **'Si fallan en Fácil, quedan fuera de esa carta y los demás siguen. En los otros niveles, cada rival gana 1 punto.'**
+  String get hiddenTip;
+
+  /// No description provided for @seeCard.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver la carta'**
+  String get seeCard;
+
+  /// No description provided for @sayName.
+  ///
+  /// In es, this message translates to:
+  /// **'Digan el nombre en voz alta y luego miren la carta.'**
+  String get sayName;
+
+  /// No description provided for @teamGuessed.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Acertó el {team}?'**
+  String teamGuessed(String team);
+
+  /// No description provided for @nobodyKnows.
+  ///
+  /// In es, this message translates to:
+  /// **'Nadie la sabe'**
+  String get nobodyKnows;
+
+  /// No description provided for @nobodyScored.
+  ///
+  /// In es, this message translates to:
+  /// **'Nadie acertó'**
+  String get nobodyScored;
+
+  /// No description provided for @rivalsScore.
+  ///
+  /// In es, this message translates to:
+  /// **'No acertó: 1 punto para cada rival'**
+  String get rivalsScore;
 }
 
 class _AppLocalizationsDelegate

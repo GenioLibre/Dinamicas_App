@@ -14,10 +14,13 @@ Copia y pega. Entre paréntesis va el límite de cada tienda.
 
 **Descripción** (4000):
 
-Cuatro juegos cristianos para jugar en grupo, en la iglesia o en casa. Sin cuentas y en español, inglés y portugués.
+Cinco juegos cristianos para jugar en grupo, en la iglesia o en casa. Sin cuentas y en español, inglés y portugués.
 
 BINGO CRISTIANO
 59 cartas ilustradas de la Biblia. Uno es el moderador y los demás marcan su tablero, de 3 x 3 o 4 x 4. También puedes imprimir tableros y cartas.
+
+CARTA OCULTA
+La carta se destapa cuadro a cuadro. Detrás, la imagen puede venir borrosa, ampliada, en negativo, en remolino o de cabeza. El equipo que la reconoce antes gana más puntos.
 
 CHARADA
 Actúa sin hablar para que tu equipo adivine. De 2 a 4 equipos y turnos de 1, 3 o 5 minutos.
@@ -42,10 +45,13 @@ Cada juego trae instrucciones. Ideal para jóvenes, células, retiros, campament
 
 **Description**:
 
-Four Christian games to play together, at church or at home. No accounts. In English, Spanish and Portuguese.
+Five Christian games to play together, at church or at home. No accounts. In English, Spanish and Portuguese.
 
 CHRISTIAN BINGO
 59 illustrated Bible cards. One person calls and everyone else marks a 3 x 3 or 4 x 4 board. You can print boards and cards too.
+
+HIDDEN CARD
+The card opens square by square. Behind them, the picture may be blurry, zoomed in, in negative, swirled or upside down. The sooner your team names it, the more points you get.
 
 CHARADES
 Act without talking so your team can guess. 2 to 4 teams, with 1, 3 or 5 minute turns.
@@ -70,10 +76,13 @@ Every game includes instructions. Great for youth groups, small groups, retreats
 
 **Descrição**:
 
-Quatro jogos cristãos para jogar em grupo, na igreja ou em casa. Sem cadastro e em português, espanhol e inglês.
+Cinco jogos cristãos para jogar em grupo, na igreja ou em casa. Sem cadastro e em português, espanhol e inglês.
 
 BINGO CRISTÃO
 59 cartas ilustradas da Bíblia. Uma pessoa é o moderador e os demais marcam o tabuleiro, de 3 x 3 ou 4 x 4. Você também pode imprimir tabuleiros e cartas.
+
+CARTA OCULTA
+A carta se abre quadro a quadro. Atrás deles, a imagem pode vir borrada, ampliada, em negativo, em redemoinho ou de cabeça para baixo. Quanto antes sua equipe reconhecer, mais pontos ganha.
 
 MÍMICA
 Atue sem falar para sua equipe adivinhar. De 2 a 4 equipes e turnos de 1, 3 ou 5 minutos.

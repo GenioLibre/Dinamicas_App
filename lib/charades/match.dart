@@ -117,18 +117,33 @@ class WordDeck {
   };
 }
 
-/// Marcador y orden de turnos de una partida.
-class CharadesMatch {
-  static const rounds = 3;
-
+/// Equipos de una partida y sus puntos.
+class TeamScores {
   final List<CharadesTeam> teams;
   final List<int> scores;
+
+  TeamScores(int teamCount)
+    : teams = CharadesTeam.values.take(teamCount).toList(),
+      scores = List.filled(teamCount, 0);
+
+  /// Equipos con el puntaje más alto; más de uno es empate.
+  List<CharadesTeam> get winners {
+    final best = scores.reduce(max);
+    return [
+      for (final (i, team) in teams.indexed)
+        if (scores[i] == best) team,
+    ];
+  }
+}
+
+/// Marcador y orden de turnos de una partida.
+class CharadesMatch extends TeamScores {
+  static const rounds = 3;
+
   int _turn = 0;
   bool _ended = false;
 
-  CharadesMatch(int teamCount)
-    : teams = CharadesTeam.values.take(teamCount).toList(),
-      scores = List.filled(teamCount, 0);
+  CharadesMatch(super.teamCount);
 
   bool get started => _turn > 0;
 
@@ -147,13 +162,4 @@ class CharadesMatch {
 
   /// Termina antes de completar las rondas.
   void end() => _ended = true;
-
-  /// Equipos con el puntaje más alto; más de uno es empate.
-  List<CharadesTeam> get winners {
-    final best = scores.reduce(max);
-    return [
-      for (final (i, team) in teams.indexed)
-        if (scores[i] == best) team,
-    ];
-  }
 }

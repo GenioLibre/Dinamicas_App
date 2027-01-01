@@ -17,6 +17,7 @@ abstract final class SavedGame {
   static const _impostorSkipped = 'impostor.sin_categorias';
   static const _impostorHint = 'impostor.pista';
   static const _usedSecrets = 'impostor.palabras';
+  static const _usedHidden = 'oculta.cartas';
   static const _scrambleRecord = 'descifralo.record';
 
   static SharedPreferences? _prefs;
@@ -119,6 +120,10 @@ abstract final class SavedGame {
   };
   static set usedSecrets(Set<String> words) =>
       _prefs?.setStringList(_usedSecrets, words.toList());
+
+  /// Números de las cartas que ya salieron en Carta Oculta.
+  static List<int> get usedHidden => _read(_usedHidden);
+  static set usedHidden(List<int> numbers) => _write(_usedHidden, numbers);
 
   static List<int> _read(String key) => [
     for (final value in _prefs?.getStringList(key) ?? const <String>[])
