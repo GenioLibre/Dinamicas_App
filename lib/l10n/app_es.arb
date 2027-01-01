@@ -472,5 +472,40 @@
   },
   "nobodyKnows": "Nadie la sabe",
   "nobodyScored": "Nadie acertó",
-  "rivalsScore": "No acertó: 1 punto para cada rival"
+  "rivalsScore": "No acertó: 1 punto para cada rival",
+  "favorites": "Favoritos",
+  "moreGames": "Más juegos",
+  "addFavorite": "Agregar a favoritos",
+  "removeFavorite": "Quitar de favoritos",
+  "memoryTitle": "Memoria",
+  "memoryDescription": "Voltea las cartas y encuentra las parejas.",
+  "memoryPlayers": "Jugadores o equipos",
+  "memoryPairs": "Parejas",
+  "memoryTurn": "Turno del {team}",
+  "@memoryTurn": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "memoryMoves": "{count, plural, =1{1 intento} other{{count} intentos}}",
+  "@memoryMoves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryBest": "Récord: {moves}",
+  "@memoryBest": {
+    "placeholders": {
+      "moves": {
+        "type": "String"
+      }
+    }
+  },
+  "memorySteps": "Elige cuántos juegan y cuántas parejas hay.\nEn tu turno, voltea dos cartas.\nSi son iguales, ganas la pareja y juegas otra vez.\nSi son distintas, se esconden y le toca al siguiente.",
+  "memoryGoal": "Quien encuentre más parejas. Si juegas a solas, trata de usar menos intentos que en tu récord.",
+  "memoryTip": "Fíjate también en las cartas que voltean los demás."
 }

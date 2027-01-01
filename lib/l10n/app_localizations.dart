@@ -1401,6 +1401,90 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No acertó: 1 punto para cada rival'**
   String get rivalsScore;
+
+  /// No description provided for @favorites.
+  ///
+  /// In es, this message translates to:
+  /// **'Favoritos'**
+  String get favorites;
+
+  /// No description provided for @moreGames.
+  ///
+  /// In es, this message translates to:
+  /// **'Más juegos'**
+  String get moreGames;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar a favoritos'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar de favoritos'**
+  String get removeFavorite;
+
+  /// No description provided for @memoryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Memoria'**
+  String get memoryTitle;
+
+  /// No description provided for @memoryDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Voltea las cartas y encuentra las parejas.'**
+  String get memoryDescription;
+
+  /// No description provided for @memoryPlayers.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugadores o equipos'**
+  String get memoryPlayers;
+
+  /// No description provided for @memoryPairs.
+  ///
+  /// In es, this message translates to:
+  /// **'Parejas'**
+  String get memoryPairs;
+
+  /// No description provided for @memoryTurn.
+  ///
+  /// In es, this message translates to:
+  /// **'Turno del {team}'**
+  String memoryTurn(String team);
+
+  /// No description provided for @memoryMoves.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 intento} other{{count} intentos}}'**
+  String memoryMoves(int count);
+
+  /// No description provided for @memoryBest.
+  ///
+  /// In es, this message translates to:
+  /// **'Récord: {moves}'**
+  String memoryBest(String moves);
+
+  /// No description provided for @memorySteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige cuántos juegan y cuántas parejas hay.\nEn tu turno, voltea dos cartas.\nSi son iguales, ganas la pareja y juegas otra vez.\nSi son distintas, se esconden y le toca al siguiente.'**
+  String get memorySteps;
+
+  /// No description provided for @memoryGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Quien encuentre más parejas. Si juegas a solas, trata de usar menos intentos que en tu récord.'**
+  String get memoryGoal;
+
+  /// No description provided for @memoryTip.
+  ///
+  /// In es, this message translates to:
+  /// **'Fíjate también en las cartas que voltean los demás.'**
+  String get memoryTip;
 }
 
 class _AppLocalizationsDelegate

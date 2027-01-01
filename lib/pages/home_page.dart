@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../models/card.dart';
 import '../models/covers.dart';
+import '../models/saved_game.dart';
 import '../theme.dart';
 import '../widgets/ad_space.dart';
 import '../widgets/loteria_card.dart';
@@ -11,6 +12,7 @@ import 'bingo_role_selection.dart';
 import 'charades_setup_page.dart';
 import 'hidden_setup_page.dart';
 import 'impostor_setup_page.dart';
+import 'memory_setup_page.dart';
 import 'printables_page.dart';
 import 'privacy_page.dart';
 import 'unscramble_setup_page.dart';
@@ -18,7 +20,10 @@ import 'unscramble_setup_page.dart';
 class GameEntry {
   final String title;
   final String description;
-  final String image; // Portada en assets/portadas/, sin extensión
+
+  /// Nombre fijo del juego: su portada en assets/portadas/, sin extensión,
+  /// y su marca de favorito.
+  final String id;
   final List<int> cover; // Cartas que se ven si no hay portada
   final Color color;
   final Color onColor;
@@ -27,7 +32,7 @@ class GameEntry {
   const GameEntry({
     required this.title,
     required this.description,
-    required this.image,
+    required this.id,
     required this.cover,
     required this.color,
     required this.onColor,
@@ -40,7 +45,7 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
   GameEntry(
     title: l10n.bingoTitle,
     description: l10n.bingoDescription,
-    image: 'bingo',
+    id: 'bingo',
     cover: [28, 3, 10, 12],
     color: AppColors.purple,
     onColor: Colors.white,
@@ -49,16 +54,25 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
   GameEntry(
     title: l10n.hiddenTitle,
     description: l10n.hiddenDescription,
-    image: 'oculta',
+    id: 'oculta',
     cover: [43, 41, 53, 57],
     color: AppColors.lilac,
     onColor: AppColors.onGold,
     builder: (_) => const HiddenSetupPage(),
   ),
   GameEntry(
+    title: l10n.memoryTitle,
+    description: l10n.memoryDescription,
+    id: 'memoria',
+    cover: [3, 43, 3, 2],
+    color: AppColors.purpleDeep,
+    onColor: Colors.white,
+    builder: (_) => const MemorySetupPage(),
+  ),
+  GameEntry(
     title: l10n.charadesTitle,
     description: l10n.charadesDescription,
-    image: 'charada',
+    id: 'charada',
     cover: [4, 5, 33, 26],
     color: AppColors.gold,
     onColor: AppColors.onGold,
@@ -67,7 +81,7 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
   GameEntry(
     title: l10n.unscrambleTitle,
     description: l10n.unscrambleDescription,
-    image: 'descifralo',
+    id: 'descifralo',
     cover: [54, 22, 46, 17],
     color: AppColors.lilac,
     onColor: AppColors.onGold,
@@ -76,7 +90,7 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
   GameEntry(
     title: l10n.impostorTitle,
     description: l10n.impostorDescription,
-    image: 'impostor',
+    id: 'impostor',
     cover: [44, 14, 50, 49],
     color: AppColors.purpleDeep,
     onColor: Colors.white,
@@ -84,8 +98,61 @@ List<GameEntry> gamesOf(AppLocalizations l10n) => [
   ),
 ];
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  late List<String> _favorites = SavedGame.favorites;
+
+  void _toggleFavorite(String id) {
+    setState(() {
+      _favorites = _favorites.contains(id)
+          ? [..._favorites.where((other) => other != id)]
+          : [..._favorites, id];
+    });
+    SavedGame.favorites = _favorites;
+  }
+
+  /// Los favoritos primero, en el orden en que se agregaron.
+  List<Widget> _games() {
+    final l10n = context.l10n;
+    final games = {for (final game in gamesOf(l10n)) game.id: game};
+    final favorites = [for (final id in _favorites) ?games.remove(id)];
+    return [
+      if (favorites.isNotEmpty) ...[
+        _heading(l10n.favorites),
+        for (final game in favorites) _tile(game, favorite: true),
+        const SizedBox(height: 10),
+      ],
+      if (games.isNotEmpty) ...[
+        _heading(favorites.isEmpty ? l10n.chooseGame : l10n.moreGames),
+        for (final game in games.values) _tile(game, favorite: false),
+      ],
+    ];
+  }
+
+  Widget _heading(String text) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Text(
+      text,
+      style: const TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w500,
+        color: AppColors.ink,
+      ),
+    ),
+  );
+
+  Widget _tile(GameEntry game, {required bool favorite}) => _GameTile(
+    key: ValueKey(game.id),
+    game: game,
+    favorite: favorite,
+    onFavorite: () => _toggleFavorite(game.id),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -121,16 +188,7 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                Text(
-                  context.l10n.chooseGame,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.ink,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                for (final game in gamesOf(context.l10n)) _GameTile(game: game),
+                ..._games(),
                 const SizedBox(height: 2),
                 Material(
                   color: AppColors.surface,
@@ -180,8 +238,15 @@ class HomePage extends StatelessWidget {
 
 class _GameTile extends StatelessWidget {
   final GameEntry game;
+  final bool favorite;
+  final VoidCallback onFavorite;
 
-  const _GameTile({required this.game});
+  const _GameTile({
+    super.key,
+    required this.game,
+    required this.favorite,
+    required this.onFavorite,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -200,27 +265,43 @@ class _GameTile extends StatelessWidget {
           children: [
             SizedBox(height: 100, child: _picture()),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(16, 12, 6, 16),
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    game.title,
-                    style: TextStyle(
-                      fontFamily: displayFont,
-                      fontSize: 26,
-                      color: game.onColor,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          game.title,
+                          style: TextStyle(
+                            fontFamily: displayFont,
+                            fontSize: 26,
+                            color: game.onColor,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          game.description,
+                          style: TextStyle(
+                            fontSize: 16,
+                            height: 1.25,
+                            fontWeight: FontWeight.w500,
+                            color: game.onColor,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    game.description,
-                    style: TextStyle(
-                      fontSize: 16,
-                      height: 1.25,
-                      fontWeight: FontWeight.w500,
-                      color: game.onColor,
-                    ),
+                  IconButton(
+                    tooltip: favorite
+                        ? context.l10n.removeFavorite
+                        : context.l10n.addFavorite,
+                    onPressed: onFavorite,
+                    iconSize: 30,
+                    color: game.onColor,
+                    icon: Icon(favorite ? Icons.star : Icons.star_border),
                   ),
                 ],
               ),
@@ -232,7 +313,7 @@ class _GameTile extends StatelessWidget {
   }
 
   Widget _picture() {
-    final image = Covers.of(game.image);
+    final image = Covers.of(game.id);
     if (image != null) {
       return Image.asset(
         image,

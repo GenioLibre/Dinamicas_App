@@ -32,6 +32,7 @@ void main() {
           l10n.hiddenSteps(HiddenPage.answerSeconds),
           l10n.hiddenTip,
         ),
+        (l10n.memoryTitle, l10n.memorySteps, l10n.memoryTip),
         (l10n.charadesTitle, l10n.charadesSteps, l10n.charadesTip),
         (l10n.unscrambleTitle, l10n.unscrambleSteps(3), l10n.unscrambleTip(3)),
         (l10n.impostorTitle, l10n.impostorSteps, l10n.impostorTip),

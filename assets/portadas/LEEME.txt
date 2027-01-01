@@ -2,6 +2,7 @@ Portadas del menú. Pon aquí tus imágenes con estos nombres:
 
   bingo.png
   oculta.png
+  memoria.png
   charada.png
   descifralo.png
   impostor.png

@@ -808,4 +808,60 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rivalsScore => 'No acertó: 1 punto para cada rival';
+
+  @override
+  String get favorites => 'Favoritos';
+
+  @override
+  String get moreGames => 'Más juegos';
+
+  @override
+  String get addFavorite => 'Agregar a favoritos';
+
+  @override
+  String get removeFavorite => 'Quitar de favoritos';
+
+  @override
+  String get memoryTitle => 'Memoria';
+
+  @override
+  String get memoryDescription => 'Voltea las cartas y encuentra las parejas.';
+
+  @override
+  String get memoryPlayers => 'Jugadores o equipos';
+
+  @override
+  String get memoryPairs => 'Parejas';
+
+  @override
+  String memoryTurn(String team) {
+    return 'Turno del $team';
+  }
+
+  @override
+  String memoryMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count intentos',
+      one: '1 intento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memoryBest(String moves) {
+    return 'Récord: $moves';
+  }
+
+  @override
+  String get memorySteps =>
+      'Elige cuántos juegan y cuántas parejas hay.\nEn tu turno, voltea dos cartas.\nSi son iguales, ganas la pareja y juegas otra vez.\nSi son distintas, se esconden y le toca al siguiente.';
+
+  @override
+  String get memoryGoal =>
+      'Quien encuentre más parejas. Si juegas a solas, trata de usar menos intentos que en tu récord.';
+
+  @override
+  String get memoryTip => 'Fíjate también en las cartas que voltean los demás.';
 }

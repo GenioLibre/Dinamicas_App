@@ -806,4 +806,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rivalsScore => 'Wrong: 1 point for each rival';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get moreGames => 'More games';
+
+  @override
+  String get addFavorite => 'Add to favorites';
+
+  @override
+  String get removeFavorite => 'Remove from favorites';
+
+  @override
+  String get memoryTitle => 'Memory';
+
+  @override
+  String get memoryDescription => 'Flip the cards and find the pairs.';
+
+  @override
+  String get memoryPlayers => 'Players or teams';
+
+  @override
+  String get memoryPairs => 'Pairs';
+
+  @override
+  String memoryTurn(String team) {
+    return '$team\'s turn';
+  }
+
+  @override
+  String memoryMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tries',
+      one: '1 try',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memoryBest(String moves) {
+    return 'Best: $moves';
+  }
+
+  @override
+  String get memorySteps =>
+      'Choose how many are playing and how many pairs there are.\nOn your turn, flip two cards.\nIf they match, you win the pair and play again.\nIf they don\'t, they are hidden and the next player goes.';
+
+  @override
+  String get memoryGoal =>
+      'Whoever finds the most pairs. Playing alone, try to beat your best number of tries.';
+
+  @override
+  String get memoryTip => 'Watch the cards the others flip, too.';
 }

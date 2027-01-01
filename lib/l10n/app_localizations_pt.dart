@@ -807,4 +807,61 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rivalsScore => 'Errou: 1 ponto para cada rival';
+
+  @override
+  String get favorites => 'Favoritos';
+
+  @override
+  String get moreGames => 'Mais jogos';
+
+  @override
+  String get addFavorite => 'Adicionar aos favoritos';
+
+  @override
+  String get removeFavorite => 'Remover dos favoritos';
+
+  @override
+  String get memoryTitle => 'Memória';
+
+  @override
+  String get memoryDescription => 'Vire as cartas e encontre os pares.';
+
+  @override
+  String get memoryPlayers => 'Jogadores ou equipes';
+
+  @override
+  String get memoryPairs => 'Pares';
+
+  @override
+  String memoryTurn(String team) {
+    return 'Vez da $team';
+  }
+
+  @override
+  String memoryMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tentativas',
+      one: '1 tentativa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memoryBest(String moves) {
+    return 'Recorde: $moves';
+  }
+
+  @override
+  String get memorySteps =>
+      'Escolha quantos jogam e quantos pares há.\nNa sua vez, vire duas cartas.\nSe forem iguais, você ganha o par e joga de novo.\nSe forem diferentes, elas se escondem e passa a vez.';
+
+  @override
+  String get memoryGoal =>
+      'Quem encontrar mais pares. Se jogar só, tente usar menos tentativas que no seu recorde.';
+
+  @override
+  String get memoryTip =>
+      'Preste atenção também nas cartas que os outros viram.';
 }

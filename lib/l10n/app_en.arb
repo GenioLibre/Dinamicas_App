@@ -216,5 +216,19 @@
   "teamGuessed": "Did the {team} get it?",
   "nobodyKnows": "Nobody knows",
   "nobodyScored": "Nobody got it",
-  "rivalsScore": "Wrong: 1 point for each rival"
+  "rivalsScore": "Wrong: 1 point for each rival",
+  "favorites": "Favorites",
+  "moreGames": "More games",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "memoryTitle": "Memory",
+  "memoryDescription": "Flip the cards and find the pairs.",
+  "memoryPlayers": "Players or teams",
+  "memoryPairs": "Pairs",
+  "memoryTurn": "{team}'s turn",
+  "memoryMoves": "{count, plural, =1{1 try} other{{count} tries}}",
+  "memoryBest": "Best: {moves}",
+  "memorySteps": "Choose how many are playing and how many pairs there are.\nOn your turn, flip two cards.\nIf they match, you win the pair and play again.\nIf they don't, they are hidden and the next player goes.",
+  "memoryGoal": "Whoever finds the most pairs. Playing alone, try to beat your best number of tries.",
+  "memoryTip": "Watch the cards the others flip, too."
 }

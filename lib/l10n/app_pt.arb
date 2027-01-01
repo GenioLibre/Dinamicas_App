@@ -216,5 +216,19 @@
   "teamGuessed": "A {team} acertou?",
   "nobodyKnows": "Ninguém sabe",
   "nobodyScored": "Ninguém acertou",
-  "rivalsScore": "Errou: 1 ponto para cada rival"
+  "rivalsScore": "Errou: 1 ponto para cada rival",
+  "favorites": "Favoritos",
+  "moreGames": "Mais jogos",
+  "addFavorite": "Adicionar aos favoritos",
+  "removeFavorite": "Remover dos favoritos",
+  "memoryTitle": "Memória",
+  "memoryDescription": "Vire as cartas e encontre os pares.",
+  "memoryPlayers": "Jogadores ou equipes",
+  "memoryPairs": "Pares",
+  "memoryTurn": "Vez da {team}",
+  "memoryMoves": "{count, plural, =1{1 tentativa} other{{count} tentativas}}",
+  "memoryBest": "Recorde: {moves}",
+  "memorySteps": "Escolha quantos jogam e quantos pares há.\nNa sua vez, vire duas cartas.\nSe forem iguais, você ganha o par e joga de novo.\nSe forem diferentes, elas se escondem e passa a vez.",
+  "memoryGoal": "Quem encontrar mais pares. Se jogar só, tente usar menos tentativas que no seu recorde.",
+  "memoryTip": "Preste atenção também nas cartas que os outros viram."
 }
