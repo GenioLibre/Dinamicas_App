@@ -18,11 +18,15 @@ class CharadesPage extends StatefulWidget {
   final int seconds;
   final WordDeck deck;
 
+  /// Cuántas veces se puede pasar en cada turno; null es sin límite.
+  final int? maxPasses;
+
   const CharadesPage({
     super.key,
     required this.teamCount,
     required this.seconds,
     required this.deck,
+    this.maxPasses,
   });
 
   @override
@@ -36,6 +40,9 @@ class _CharadesPageState extends State<CharadesPage>
   final List<TurnWord> _words = [];
   String _word = '';
   int _left = 0;
+
+  /// Pases que quedan en el turno; null es sin límite.
+  int? _passes;
   Timer? _timer;
 
   bool get _paused => _phase == _Phase.playing && _timer == null;
@@ -63,6 +70,7 @@ class _CharadesPageState extends State<CharadesPage>
       _words.clear();
       _word = widget.deck.next();
       _left = widget.seconds;
+      _passes = widget.maxPasses;
       _phase = _Phase.playing;
       _runTimer();
     });
@@ -98,6 +106,7 @@ class _CharadesPageState extends State<CharadesPage>
   void _answer({required bool guessed}) {
     playSound(guessed ? Sound.correct : Sound.pass);
     setState(() {
+      if (!guessed && _passes != null) _passes = _passes! - 1;
       _words.add(TurnWord(_word, guessed: guessed));
       _word = widget.deck.next();
     });
@@ -318,10 +327,15 @@ class _CharadesPageState extends State<CharadesPage>
                           backgroundColor: AppColors.surface,
                           foregroundColor: AppColors.ink,
                         ),
-                        onPressed: _paused
+                        onPressed: _paused || _passes == 0
                             ? null
                             : () => _answer(guessed: false),
-                        child: Text(context.l10n.skip),
+                        child: Text(
+                          _passes == null
+                              ? context.l10n.skip
+                              : '${context.l10n.skip} ($_passes)',
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     ),
                   ),

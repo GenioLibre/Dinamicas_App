@@ -17,6 +17,8 @@ class CharadesSetupPage extends StatefulWidget {
 class _CharadesSetupPageState extends State<CharadesSetupPage> {
   int _teams = 2;
   int _seconds = 60;
+  bool _limitPasses = false;
+  int _passes = 3;
   CharadesLevel _level = CharadesLevel.easy;
   final Set<int> _categories = {
     for (var i = 0; i < charadesCategories.length; i++) i,
@@ -28,6 +30,7 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
         builder: (_) => CharadesPage(
           teamCount: _teams,
           seconds: _seconds,
+          maxPasses: _limitPasses ? _passes : null,
           deck: WordDeck([
             for (final i in _categories) context.l10n.charadesCategories[i],
           ], _level),
@@ -73,6 +76,8 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
                         _seconds,
                         (value) => _seconds = value,
                       ),
+                      const SizedBox(height: 12),
+                      _passLimit(),
                       _Heading(context.l10n.difficulty),
                       _choice(
                         {
@@ -127,6 +132,55 @@ class _CharadesSetupPageState extends State<CharadesSetupPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _passLimit() {
+    final l10n = context.l10n;
+    return Column(
+      children: [
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          activeTrackColor: AppColors.purple,
+          title: Text(
+            l10n.limitPasses,
+            style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+          ),
+          value: _limitPasses,
+          onChanged: (value) => setState(() => _limitPasses = value),
+        ),
+        if (_limitPasses)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.passesPerTurn,
+                  style: const TextStyle(fontSize: 17),
+                ),
+              ),
+              IconButton.filledTonal(
+                tooltip: l10n.fewer,
+                onPressed: _passes > 1 ? () => setState(() => _passes--) : null,
+                icon: const Icon(Icons.remove),
+              ),
+              SizedBox(
+                width: 56,
+                child: Text(
+                  '$_passes',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontFamily: displayFont, fontSize: 28),
+                ),
+              ),
+              IconButton.filledTonal(
+                tooltip: l10n.more,
+                onPressed: _passes < 10
+                    ? () => setState(() => _passes++)
+                    : null,
+                icon: const Icon(Icons.add),
+              ),
+            ],
+          ),
+      ],
     );
   }
 

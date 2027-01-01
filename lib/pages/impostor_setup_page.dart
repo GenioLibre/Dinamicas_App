@@ -21,7 +21,6 @@ class ImpostorSetupPage extends StatefulWidget {
 class _ImpostorSetupPageState extends State<ImpostorSetupPage> {
   late final List<TextEditingController> _names;
   int _impostors = 1;
-  int _minutes = 2;
   bool _hint = SavedGame.impostorHint;
   final Set<ScrambleCategory> _categories = {
     for (final category in ScrambleCategory.values)
@@ -77,7 +76,6 @@ class _ImpostorSetupPageState extends State<ImpostorSetupPage> {
         builder: (_) => ImpostorPage(
           names: [for (var i = 0; i < _names.length; i++) _nameOf(i)],
           impostorCount: _impostors,
-          minutes: _minutes,
           showHint: _hint,
           words: secretWords(context.l10n.localeName, _categories),
         ),
@@ -150,17 +148,6 @@ class _ImpostorSetupPageState extends State<ImpostorSetupPage> {
                     ),
                   ),
                 ),
-              _heading(l10n.talkTime),
-              SegmentedButton<int>(
-                showSelectedIcon: false,
-                segments: [
-                  for (final minutes in const [1, 2, 3])
-                    ButtonSegment(value: minutes, label: Text('$minutes min')),
-                ],
-                selected: {_minutes},
-                onSelectionChanged: (value) =>
-                    setState(() => _minutes = value.first),
-              ),
               const SizedBox(height: 12),
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,

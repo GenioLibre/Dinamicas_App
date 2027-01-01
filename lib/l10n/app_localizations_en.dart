@@ -234,6 +234,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skip => 'Skip';
 
   @override
+  String get limitPasses => 'Limit skips';
+
+  @override
+  String get passesPerTurn => 'Skips per turn';
+
+  @override
+  String get fewer => 'Fewer';
+
+  @override
+  String get more => 'More';
+
+  @override
   String get guessed => 'Got it';
 
   @override
@@ -514,9 +526,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get talkTime => 'Time to discuss';
-
-  @override
   String get impostorHint => 'The impostor sees the category';
 
   @override
@@ -669,7 +678,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get charadesSteps =>
-      'Split into teams. One team plays each turn, and one of its members acts.\nOnly the actor sees the word. No talking and no sounds.\nIf the team guesses it, tap “Got it”. If it is too hard, tap “Skip”.\nWhen time is up, confirm the words and hand the phone to the next team.';
+      'Split into teams. One team plays each turn, and one of its members acts.\nOnly the actor sees the word. No talking and no sounds.\nIf the team guesses it, tap “Got it”. If it is too hard, tap “Skip”. You can limit the skips per turn.\nWhen time is up, confirm the words and hand the phone to the next team.';
 
   @override
   String charadesGoal(int rounds) {
@@ -696,7 +705,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get impostorSteps =>
-      'Pass the phone around. Everyone sees the same secret word, except the impostor.\nTaking turns, each player says one single word as a clue. The impostor pretends.\nDiscuss and vote. The player with the most votes is out, and the app reveals who they were.\nIf it wasn\'t the impostor, play another round with the same word.';
+      'Pass the phone around. Everyone sees the same secret word, except the impostor.\nTaking turns, each player says one single word as a clue. The impostor pretends.\nDiscuss for one minute and vote. The player with the most votes is out, and the app reveals who they were.\nIf it wasn\'t the impostor, play another round with the same word.';
 
   @override
   String get impostorGoal =>

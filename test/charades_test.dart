@@ -309,6 +309,40 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('Los pases se pueden limitar por turno', (tester) async {
+    await openGame(tester);
+    await tester.tap(find.byTooltip('Atrás'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Salir'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pases por turno'), findsNothing);
+    await tester.tap(find.text('Limitar los pases'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byTooltip('Menos'));
+    await tester.tap(find.byTooltip('Menos'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pases por turno'), findsOneWidget);
+    await tester.tap(find.text('Empezar'));
+    await tester.pumpAndSettle();
+
+    for (var turn = 0; turn < 2; turn++) {
+      await tester.tap(find.text('Empezar turno'));
+      await tester.pump();
+      await tester.tap(find.text('Pasar (2)'));
+      await tester.pump();
+      // Adivinar no gasta pases.
+      await tester.tap(find.text('Adivinaron'));
+      await tester.pump();
+      await tester.tap(find.text('Pasar (1)'));
+      await tester.pump();
+      final skip = find.widgetWithText(FilledButton, 'Pasar (0)');
+      expect(tester.widget<FilledButton>(skip).onPressed, isNull);
+      await runOut(tester);
+      await tester.tap(find.text('Siguiente equipo'));
+      await tester.pumpAndSettle();
+    }
+  });
+
   testWidgets('Salir a medias pide confirmación', (tester) async {
     await openGame(tester);
     await tester.tap(find.byTooltip('Atrás'));

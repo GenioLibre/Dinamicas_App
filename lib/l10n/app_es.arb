@@ -134,6 +134,10 @@
     }
   },
   "skip": "Pasar",
+  "limitPasses": "Limitar los pases",
+  "passesPerTurn": "Pases por turno",
+  "fewer": "Menos",
+  "more": "Más",
   "guessed": "Adivinaron",
   "points": "{count, plural, =1{1 punto} other{{count} puntos}}",
   "@points": {
@@ -298,7 +302,6 @@
       }
     }
   },
-  "talkTime": "Tiempo para discutir",
   "impostorHint": "El impostor ve la categoría",
   "impostorHintDetail": "Más fácil para él. Bueno para empezar.",
   "passTo": "Pásale el teléfono a",
@@ -388,7 +391,7 @@
   "bingoSteps": "Uno es el moderador. Los demás son jugadores, cada uno con su teléfono o un tablero impreso.\nEl moderador saca las cartas y dice su nombre en voz alta.\nSi tienes la carta en tu tablero, tócala para marcarla.\nCuando completes una línea, grita: ¡Bingo!",
   "bingoGoal": "Antes de empezar, elijan cómo se gana: una fila o columna, una diagonal o el tablero lleno.",
   "bingoTip": "Para comprobar a un ganador, el moderador toca «Terminar juego» y ve todas las cartas que salieron.",
-  "charadesSteps": "Formen los equipos. En cada turno juega un equipo, y uno de sus integrantes actúa.\nSolo quien actúa ve la palabra. No puede hablar ni hacer sonidos.\nSi su equipo adivina, toca «Adivinaron». Si es muy difícil, toca «Pasar».\nAl acabar el tiempo, confirmen las palabras y pasen el teléfono al otro equipo.",
+  "charadesSteps": "Formen los equipos. En cada turno juega un equipo, y uno de sus integrantes actúa.\nSolo quien actúa ve la palabra. No puede hablar ni hacer sonidos.\nSi su equipo adivina, toca «Adivinaron». Si es muy difícil, toca «Pasar». Pueden limitar los pases por turno.\nAl acabar el tiempo, confirmen las palabras y pasen el teléfono al otro equipo.",
   "charadesGoal": "Cada palabra adivinada es un punto. Tras {rounds} rondas, gana el equipo con más puntos.",
   "@charadesGoal": {
     "placeholders": {
@@ -415,7 +418,7 @@
       }
     }
   },
-  "impostorSteps": "Pasen el teléfono. Todos ven la misma palabra secreta, menos el impostor.\nPor turnos, cada uno dice una sola palabra como pista. El impostor finge.\nDiscutan y voten. El más votado queda eliminado y la app revela quién era.\nSi no era el impostor, siguen con otra ronda y la misma palabra.",
+  "impostorSteps": "Pasen el teléfono. Todos ven la misma palabra secreta, menos el impostor.\nPor turnos, cada uno dice una sola palabra como pista. El impostor finge.\nDiscutan un minuto y voten. El más votado queda eliminado y la app revela quién era.\nSi no era el impostor, siguen con otra ronda y la misma palabra.",
   "impostorGoal": "El grupo, si elimina al impostor. El impostor, si llega al final o si adivina la palabra al ser descubierto.",
   "impostorTip": "Den pistas ni muy claras ni muy raras. Los eliminados no hablan.",
   "endGame": "Terminar juego",

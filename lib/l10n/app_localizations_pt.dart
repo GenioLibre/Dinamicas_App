@@ -235,6 +235,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get skip => 'Pular';
 
   @override
+  String get limitPasses => 'Limitar os pulos';
+
+  @override
+  String get passesPerTurn => 'Pulos por turno';
+
+  @override
+  String get fewer => 'Menos';
+
+  @override
+  String get more => 'Mais';
+
+  @override
   String get guessed => 'Acertaram';
 
   @override
@@ -515,9 +527,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get talkTime => 'Tempo para discutir';
-
-  @override
   String get impostorHint => 'O impostor vê a categoria';
 
   @override
@@ -668,7 +677,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get charadesSteps =>
-      'Formem as equipes. Em cada turno joga uma equipe, e um dos integrantes atua.\nSó quem atua vê a palavra. Não pode falar nem fazer sons.\nSe a equipe adivinhar, toque em “Acertaram”. Se for muito difícil, toque em “Pular”.\nQuando o tempo acabar, confirmem as palavras e passem o celular para a outra equipe.';
+      'Formem as equipes. Em cada turno joga uma equipe, e um dos integrantes atua.\nSó quem atua vê a palavra. Não pode falar nem fazer sons.\nSe a equipe adivinhar, toque em “Acertaram”. Se for muito difícil, toque em “Pular”. Vocês podem limitar os pulos por turno.\nQuando o tempo acabar, confirmem as palavras e passem o celular para a outra equipe.';
 
   @override
   String charadesGoal(int rounds) {
@@ -695,7 +704,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get impostorSteps =>
-      'Passem o celular. Todos veem a mesma palavra secreta, menos o impostor.\nUm de cada vez, digam uma só palavra como dica. O impostor finge.\nConversem e votem. O mais votado é eliminado e o app revela quem era.\nSe não era o impostor, joguem outra rodada com a mesma palavra.';
+      'Passem o celular. Todos veem a mesma palavra secreta, menos o impostor.\nUm de cada vez, digam uma só palavra como dica. O impostor finge.\nConversem por um minuto e votem. O mais votado é eliminado e o app revela quem era.\nSe não era o impostor, joguem outra rodada com a mesma palavra.';
 
   @override
   String get impostorGoal =>

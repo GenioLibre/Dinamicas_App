@@ -496,6 +496,30 @@ abstract class AppLocalizations {
   /// **'Pasar'**
   String get skip;
 
+  /// No description provided for @limitPasses.
+  ///
+  /// In es, this message translates to:
+  /// **'Limitar los pases'**
+  String get limitPasses;
+
+  /// No description provided for @passesPerTurn.
+  ///
+  /// In es, this message translates to:
+  /// **'Pases por turno'**
+  String get passesPerTurn;
+
+  /// No description provided for @fewer.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos'**
+  String get fewer;
+
+  /// No description provided for @more.
+  ///
+  /// In es, this message translates to:
+  /// **'Más'**
+  String get more;
+
   /// No description provided for @guessed.
   ///
   /// In es, this message translates to:
@@ -940,12 +964,6 @@ abstract class AppLocalizations {
   /// **'Para 2 impostores hacen falta {count} jugadores.'**
   String twoNeeds(int count);
 
-  /// No description provided for @talkTime.
-  ///
-  /// In es, this message translates to:
-  /// **'Tiempo para discutir'**
-  String get talkTime;
-
   /// No description provided for @impostorHint.
   ///
   /// In es, this message translates to:
@@ -1189,7 +1207,7 @@ abstract class AppLocalizations {
   /// No description provided for @charadesSteps.
   ///
   /// In es, this message translates to:
-  /// **'Formen los equipos. En cada turno juega un equipo, y uno de sus integrantes actúa.\nSolo quien actúa ve la palabra. No puede hablar ni hacer sonidos.\nSi su equipo adivina, toca «Adivinaron». Si es muy difícil, toca «Pasar».\nAl acabar el tiempo, confirmen las palabras y pasen el teléfono al otro equipo.'**
+  /// **'Formen los equipos. En cada turno juega un equipo, y uno de sus integrantes actúa.\nSolo quien actúa ve la palabra. No puede hablar ni hacer sonidos.\nSi su equipo adivina, toca «Adivinaron». Si es muy difícil, toca «Pasar». Pueden limitar los pases por turno.\nAl acabar el tiempo, confirmen las palabras y pasen el teléfono al otro equipo.'**
   String get charadesSteps;
 
   /// No description provided for @charadesGoal.
@@ -1225,7 +1243,7 @@ abstract class AppLocalizations {
   /// No description provided for @impostorSteps.
   ///
   /// In es, this message translates to:
-  /// **'Pasen el teléfono. Todos ven la misma palabra secreta, menos el impostor.\nPor turnos, cada uno dice una sola palabra como pista. El impostor finge.\nDiscutan y voten. El más votado queda eliminado y la app revela quién era.\nSi no era el impostor, siguen con otra ronda y la misma palabra.'**
+  /// **'Pasen el teléfono. Todos ven la misma palabra secreta, menos el impostor.\nPor turnos, cada uno dice una sola palabra como pista. El impostor finge.\nDiscutan un minuto y voten. El más votado queda eliminado y la app revela quién era.\nSi no era el impostor, siguen con otra ronda y la misma palabra.'**
   String get impostorSteps;
 
   /// No description provided for @impostorGoal.

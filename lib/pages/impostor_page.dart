@@ -13,10 +13,12 @@ import '../widgets/player_avatar.dart';
 
 enum _Phase { pass, secret, clues, talk, vote, verdict, lastChance, result }
 
+/// Tiempo para discutir antes de votar.
+const _talkSeconds = 60;
+
 class ImpostorPage extends StatefulWidget {
   final List<String> names;
   final int impostorCount;
-  final int minutes;
 
   /// Si el impostor ve la categoría.
   final bool showHint;
@@ -29,7 +31,6 @@ class ImpostorPage extends StatefulWidget {
     super.key,
     required this.names,
     required this.impostorCount,
-    required this.minutes,
     required this.showHint,
     required this.words,
     this.game,
@@ -98,7 +99,7 @@ class _ImpostorPageState extends State<ImpostorPage>
 
   void _startTalk() {
     setState(() {
-      _left = widget.minutes * 60;
+      _left = _talkSeconds;
       _phase = _Phase.talk;
       _runTimer();
     });

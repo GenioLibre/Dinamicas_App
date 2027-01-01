@@ -129,7 +129,6 @@ void main() {
       ImpostorPage(
         names: names.take(players).toList(),
         impostorCount: impostors,
-        minutes: 1,
         showHint: hint,
         words: const [jonah],
         game: game,
