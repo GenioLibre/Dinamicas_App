@@ -5,14 +5,14 @@ import '../models/card.dart';
 import '../models/saved_game.dart';
 
 enum HiddenLevel {
-  easy(seconds: 2),
-  medium(seconds: 3),
-  hard(seconds: 3);
+  easy(Duration(seconds: 1)),
+  medium(Duration(milliseconds: 1500)),
+  hard(Duration(milliseconds: 1500));
 
-  const HiddenLevel({required this.seconds});
+  const HiddenLevel(this.pace);
 
   /// Cada cuánto se abre un cuadro.
-  final int seconds;
+  final Duration pace;
 
   /// Si se elige entre varios nombres, en vez de decirlo en voz alta.
   bool get hasOptions => this == easy;
@@ -23,8 +23,8 @@ enum HiddenEffect { none, blur, zoom, negative, swirl }
 
 /// Una carta tapada: cómo se altera y en qué orden se abre.
 class HiddenRound {
-  static const columns = 3;
-  static const rows = 4;
+  static const columns = 4;
+  static const rows = 6;
   static const tiles = columns * rows;
 
   final BingoCard card;
@@ -56,7 +56,7 @@ class HiddenRound {
   });
 
   /// De 5 puntos, casi todo tapado, a 1 con todo abierto.
-  static int pointsFor(int opened) => max(1, 5 - opened ~/ 3);
+  static int pointsFor(int opened) => max(1, 5 - opened * 4 ~/ tiles);
 }
 
 /// Marcador y cartas de una partida de Carta Oculta.

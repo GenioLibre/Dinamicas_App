@@ -61,8 +61,12 @@ void main() {
 
   test('Puntos: de 5 a 1, y uno para cada rival si fallan', () {
     expect(
-      [for (var i = 1; i <= 12; i++) HiddenRound.pointsFor(i)],
-      [5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 1],
+      [for (var i = 1; i <= HiddenRound.tiles; i++) HiddenRound.pointsFor(i)],
+      [
+        for (final points in [5, 4, 3, 2])
+          for (var i = points == 5 ? 1 : 0; i < 6; i++) points,
+        1,
+      ],
     );
     final match = HiddenMatch(3, HiddenLevel.medium)
       ..judge(CharadesTeam.red, right: true, points: 4)
@@ -99,8 +103,9 @@ void main() {
 
     testWidgets('$code: Fácil, con fallo y acierto', (tester) async {
       await open(tester, HiddenLevel.easy, 2);
-      await tester.pump(const Duration(seconds: 2));
-      await tester.pump(const Duration(seconds: 2));
+      for (var s = 0; s < 5; s++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
       expect(find.text(l10n.points(4)), findsOneWidget);
 
       await tester.tap(find.text(l10n.teamRed));
@@ -189,7 +194,7 @@ void main() {
     int opened() =>
         tester.widget<HiddenPicture>(find.byType(HiddenPicture)).opened;
     await tester.tap(find.text(l10n.start));
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 1));
     expect(opened(), 2);
     await tester.tap(find.byTooltip(l10n.pause));
     await tester.pump(const Duration(seconds: 20));

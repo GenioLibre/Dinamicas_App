@@ -94,7 +94,7 @@ class _HiddenPageState extends State<HiddenPage> with WidgetsBindingObserver {
   void _openTiles() {
     if (_opened == 0) _opened = 1;
     if (_allOpen) return;
-    _timer = Timer.periodic(Duration(seconds: widget.level.seconds), (_) {
+    _timer = Timer.periodic(widget.level.pace, (_) {
       setState(() {
         _opened++;
         if (_allOpen) _stopTimer();
