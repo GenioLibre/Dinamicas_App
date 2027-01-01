@@ -9,6 +9,7 @@ import 'package:pdf/pdf.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:cartas_cristianas/charades/match.dart';
+import 'package:cartas_cristianas/charades/words.dart';
 import 'package:cartas_cristianas/l10n/card_names.dart';
 import 'package:cartas_cristianas/l10n/l10n.dart';
 import 'package:cartas_cristianas/main.dart';
@@ -72,7 +73,7 @@ void main() {
   for (final code in languageNames.keys) {
     final l10n = lookupAppLocalizations(Locale(code));
 
-    test('$code: 59 cartas y 240 palabras sin repetir', () {
+    test('$code: 59 cartas y 560 palabras sin repetir', () {
       expect(bingoCards.map(l10n.cardName).toSet().length, bingoCards.length);
       if (code != 'es') {
         expect(cardNames[code]!.keys.toSet(), {
@@ -80,15 +81,17 @@ void main() {
         });
       }
       final words = <String>{};
-      for (final category in l10n.charadesCategories) {
-        expect(category.easy.length, 20, reason: category.title);
-        expect(category.hard.length, 20, reason: category.title);
+      for (final (i, category) in l10n.charadesCategories.indexed) {
+        // Igual de largas que en español.
+        final spanish = charadesCategories[i];
+        expect(category.easy.length, spanish.easy.length);
+        expect(category.hard.length, spanish.hard.length);
         words.addAll(
           [...category.easy, ...category.hard].map((w) => w.toLowerCase()),
         );
       }
       expect(l10n.charadesCategories.length, 6);
-      expect(words.length, 240);
+      expect(words.length, 560);
     });
 
     testWidgets(
@@ -253,7 +256,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text(l10n.startTurn));
       await tester.pump();
-      for (var i = 0; i < 240; i++) {
+      for (var i = 0; i < 560; i++) {
         final word = SavedGame.usedWords.last;
         final text = tester.renderObject<RenderParagraph>(find.text(word));
         // La parte más larga entra sin partirse.
@@ -263,7 +266,7 @@ void main() {
           reason: word,
         );
         expect(text.size.height, lessThan(400), reason: word);
-        if (i < 239) {
+        if (i < 559) {
           await tester.tap(find.text(l10n.skip));
           await tester.pump();
         }

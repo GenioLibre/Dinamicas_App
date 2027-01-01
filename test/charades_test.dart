@@ -34,26 +34,29 @@ void main() {
     playSound = played.add;
   });
 
-  test(
-    'Hay 240 palabras, 20 fáciles y 20 difíciles por categoría, sin repetir',
-    () {
-      for (final category in charadesCategories) {
-        expect(category.easy.length, 20, reason: category.title);
-        expect(category.hard.length, 20, reason: category.title);
-      }
-      expect(_allWords.map((w) => w.toLowerCase()).toSet().length, 240);
-    },
-  );
+  test('Hay 560 palabras, tantas fáciles como difíciles, sin repetir', () {
+    for (final category in charadesCategories) {
+      expect(category.easy.length, greaterThanOrEqualTo(35));
+      expect(
+        category.hard.length,
+        category.easy.length,
+        reason: category.title,
+      );
+    }
+    expect(_allWords.map((w) => w.toLowerCase()).toSet().length, 560);
+  });
 
   test(
     'El mazo respeta categoría y dificultad, y no repite hasta agotarse',
     () {
       final category = charadesCategories.first;
       final first = WordDeck([category], CharadesLevel.easy);
-      final half = {for (var i = 0; i < 10; i++) first.next()};
+      final half = {for (var i = 0; i < 20; i++) first.next()};
       // Otra partida sigue con las que faltan.
       final second = WordDeck([category], CharadesLevel.easy);
-      final rest = {for (var i = 0; i < 10; i++) second.next()};
+      final rest = {
+        for (var i = 20; i < category.easy.length; i++) second.next(),
+      };
       expect({...half, ...rest}, category.easy.toSet());
       // Agotadas, vuelve a empezar.
       expect(category.easy, contains(second.next()));
@@ -69,12 +72,12 @@ void main() {
         CharadesLevel.easy,
         random: Random(seed),
       );
-      final words = [for (var i = 0; i < 60; i++) deck.next()];
+      final words = [for (var i = 0; i < 150; i++) deck.next()];
       for (var i = 0; i < words.length; i++) {
         final next = words.skip(i + 1).take(9);
         expect(next, isNot(contains(words[i])), reason: 'semilla $seed');
       }
-      expect(words.take(20).toSet().length, 20);
+      expect(words.take(50).toSet().length, 50);
     }
   });
 
@@ -92,8 +95,8 @@ void main() {
         CharadesLevel.easy,
         random: Random(seed),
       );
-      final words = [for (var i = 0; i < 120; i++) deck.next()];
-      expect(words.toSet().length, 120);
+      final words = [for (var i = 0; i < 280; i++) deck.next()];
+      expect(words.toSet().length, 280);
       for (final (a, b) in pairs) {
         final gap = (words.indexOf(a) - words.indexOf(b)).abs();
         expect(gap, greaterThan(5), reason: '$a / $b, semilla $seed');
