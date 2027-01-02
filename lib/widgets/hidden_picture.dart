@@ -86,7 +86,7 @@ class _Tile extends StatelessWidget {
     child: DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.purple,
-        border: Border.all(color: AppColors.gold, width: 1),
+        border: Border.all(color: AppColors.purpleDeep, width: 0.5),
       ),
     ),
   );

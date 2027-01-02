@@ -760,22 +760,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hiddenTitle => 'Hidden Card';
 
   @override
-  String get hiddenDescription => 'Name the card before all the squares open.';
+  String get hiddenDescription => 'Guess the card before all the squares open.';
 
   @override
-  String get hiddenEasy => 'Squares open one by one. Choose from 4 names.';
+  String get hiddenEasy => 'The card looks normal behind the squares.';
 
   @override
   String get hiddenMedium =>
-      'Behind the squares, the picture is blurry, zoomed in, in negative or upside down. Answer out loud.';
+      'Behind the squares, the picture is blurry, zoomed in, in negative or upside down.';
 
   @override
   String get hiddenHard =>
-      'Stronger effects, swirls, and half the cards upside down. Answer out loud.';
+      'Stronger effects, swirls, and half the cards upside down.';
 
   @override
   String hiddenSteps(int seconds) {
-    return 'Form the teams. Each one has a button in its color.\nThe card starts covered and its squares open one by one. On Medium and Hard, the picture behind them is altered too.\nIf your team recognizes it, tap your button. You have $seconds seconds to answer.\nOn Easy you choose from 4 names. On the other levels you say it out loud and then look at the card.';
+    return 'Form the teams. Each one has a button in its color.\nThe card starts covered and its squares open one by one. On Medium and Hard, the picture behind them is altered too.\nWhen your team thinks it knows what it is, tap your button. You don\'t need to know the cards.\n4 names appear. You have $seconds seconds to choose the right one.';
   }
 
   @override
@@ -785,27 +785,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hiddenTip =>
-      'If you miss on Easy, you are out for that card and the others keep playing. On the other levels, each rival gets 1 point.';
-
-  @override
-  String get seeCard => 'See the card';
-
-  @override
-  String get sayName => 'Say the name out loud, then look at the card.';
-
-  @override
-  String teamGuessed(String team) {
-    return 'Did the $team get it?';
-  }
+      'If you miss, you are out for that card and the others keep playing.';
 
   @override
   String get nobodyKnows => 'Nobody knows';
 
   @override
   String get nobodyScored => 'Nobody got it';
-
-  @override
-  String get rivalsScore => 'Wrong: 1 point for each rival';
 
   @override
   String get favorites => 'Favorites';
@@ -823,7 +809,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memoryTitle => 'Memory';
 
   @override
-  String get memoryDescription => 'Flip the cards and find the pairs.';
+  String get memoryDescription => 'Find all the pairs in the shortest time.';
 
   @override
   String get memoryPlayers => 'Players or teams';
@@ -832,34 +818,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memoryPairs => 'Pairs';
 
   @override
-  String memoryTurn(String team) {
-    return '$team\'s turn';
-  }
-
-  @override
-  String memoryMoves(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tries',
-      one: '1 try',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String memoryBest(String moves) {
-    return 'Best: $moves';
+  String memoryBest(String time) {
+    return 'Best: $time';
   }
 
   @override
   String get memorySteps =>
-      'Choose how many are playing and how many pairs there are.\nOn your turn, flip two cards.\nIf they match, you win the pair and play again.\nIf they don\'t, they are hidden and the next player goes.';
+      'Choose how many teams are playing and how many pairs there are.\nOne team plays at a time. The clock starts when you tap “Start turn”.\nFlip two cards. If they match, they stay up. If not, they are hidden.\nWhen the board is complete, the clock stops. Pass the phone to the next team, which gets different cards.';
 
   @override
   String get memoryGoal =>
-      'Whoever finds the most pairs. Playing alone, try to beat your best number of tries.';
+      'The team that completes its board in the least time. Playing alone, try to beat your best.';
 
   @override
-  String get memoryTip => 'Watch the cards the others flip, too.';
+  String get memoryTip => 'You can pause, but the cards are covered.';
+
+  @override
+  String memoryReady(int count) {
+    return 'There are $count pairs.\nThe clock starts when you tap the button.';
+  }
 }

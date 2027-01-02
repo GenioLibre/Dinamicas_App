@@ -761,23 +761,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hiddenDescription =>
-      'Reconoce la carta antes de que se abran los cuadros.';
+      'Adivina la carta antes de que se abran los cuadros.';
 
   @override
-  String get hiddenEasy =>
-      'Los cuadros se abren uno a uno. Eligen entre 4 nombres.';
+  String get hiddenEasy => 'La carta se ve normal detrás de los cuadros.';
 
   @override
   String get hiddenMedium =>
-      'Detrás de los cuadros, la imagen viene borrosa, ampliada, en negativo o de cabeza. Responden en voz alta.';
+      'Detrás de los cuadros, la imagen viene borrosa, ampliada, en negativo o de cabeza.';
 
   @override
   String get hiddenHard =>
-      'Efectos más fuertes, remolinos y la mitad de las cartas de cabeza. Responden en voz alta.';
+      'Efectos más fuertes, remolinos y la mitad de las cartas de cabeza.';
 
   @override
   String hiddenSteps(int seconds) {
-    return 'Formen los equipos. Cada uno tiene un botón de su color.\nLa carta sale tapada y sus cuadros se abren uno a uno. En Medio y Difícil, la imagen de atrás también viene alterada.\nSi tu equipo la reconoce, toca su botón. Tienen $seconds segundos para responder.\nEn Fácil eligen entre 4 nombres. En los otros niveles lo dicen en voz alta y luego miran la carta.';
+    return 'Formen los equipos. Cada uno tiene un botón de su color.\nLa carta sale tapada y sus cuadros se abren uno a uno. En Medio y Difícil, la imagen de atrás también viene alterada.\nCuando tu equipo crea saber qué es, toca su botón. No hace falta conocer las cartas.\nSalen 4 nombres. Tienen $seconds segundos para elegir el correcto.';
   }
 
   @override
@@ -787,27 +786,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hiddenTip =>
-      'Si fallan en Fácil, quedan fuera de esa carta y los demás siguen. En los otros niveles, cada rival gana 1 punto.';
-
-  @override
-  String get seeCard => 'Ver la carta';
-
-  @override
-  String get sayName => 'Digan el nombre en voz alta y luego miren la carta.';
-
-  @override
-  String teamGuessed(String team) {
-    return '¿Acertó el $team?';
-  }
+      'Si fallan, quedan fuera de esa carta y los demás siguen.';
 
   @override
   String get nobodyKnows => 'Nadie la sabe';
 
   @override
   String get nobodyScored => 'Nadie acertó';
-
-  @override
-  String get rivalsScore => 'No acertó: 1 punto para cada rival';
 
   @override
   String get favorites => 'Favoritos';
@@ -825,7 +810,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memoryTitle => 'Memoria';
 
   @override
-  String get memoryDescription => 'Voltea las cartas y encuentra las parejas.';
+  String get memoryDescription =>
+      'Encuentra todas las parejas en el menor tiempo.';
 
   @override
   String get memoryPlayers => 'Jugadores o equipos';
@@ -834,34 +820,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memoryPairs => 'Parejas';
 
   @override
-  String memoryTurn(String team) {
-    return 'Turno del $team';
-  }
-
-  @override
-  String memoryMoves(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count intentos',
-      one: '1 intento',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String memoryBest(String moves) {
-    return 'Récord: $moves';
+  String memoryBest(String time) {
+    return 'Récord: $time';
   }
 
   @override
   String get memorySteps =>
-      'Elige cuántos juegan y cuántas parejas hay.\nEn tu turno, voltea dos cartas.\nSi son iguales, ganas la pareja y juegas otra vez.\nSi son distintas, se esconden y le toca al siguiente.';
+      'Elige cuántos equipos juegan y cuántas parejas hay.\nJuega un equipo a la vez. El reloj arranca al tocar «Empezar turno».\nVoltea dos cartas. Si son iguales, se quedan a la vista. Si no, se esconden.\nAl completar el cuadro se detiene el reloj. Pasen el teléfono al siguiente equipo, que tendrá otras cartas.';
 
   @override
   String get memoryGoal =>
-      'Quien encuentre más parejas. Si juegas a solas, trata de usar menos intentos que en tu récord.';
+      'El equipo que complete su cuadro en menos tiempo. A solas, trata de superar tu récord.';
 
   @override
-  String get memoryTip => 'Fíjate también en las cartas que voltean los demás.';
+  String get memoryTip => 'Puedes pausar, pero las cartas se tapan.';
+
+  @override
+  String memoryReady(int count) {
+    return 'Hay $count parejas.\nEl reloj arranca cuando toques el botón.';
+  }
 }

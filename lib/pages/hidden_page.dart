@@ -20,9 +20,6 @@ enum _Phase {
   /// Un equipo responde.
   answering,
 
-  /// Ya se ve la carta y el grupo dice si acertaron.
-  judging,
-
   /// Ya se ve la carta y los puntos están dados.
   revealed,
   result,
@@ -50,7 +47,6 @@ class _HiddenPageState extends State<HiddenPage> with WidgetsBindingObserver {
   int _opened = 0;
   int _left = 0;
   CharadesTeam? _team;
-  bool? _right;
   final Set<CharadesTeam> _out = {};
   final Set<BingoCard> _wrong = {};
   Timer? _timer;
@@ -58,7 +54,7 @@ class _HiddenPageState extends State<HiddenPage> with WidgetsBindingObserver {
 
   HiddenRound get _round => _match.rounds[_card];
   bool get _allOpen => _opened >= HiddenRound.tiles;
-  bool get _shown => _phase == _Phase.judging || _phase == _Phase.revealed;
+  bool get _shown => _phase == _Phase.revealed;
   bool get _paused => _phase == _Phase.playing && !_allOpen && _timer == null;
 
   @override
@@ -124,7 +120,7 @@ class _HiddenPageState extends State<HiddenPage> with WidgetsBindingObserver {
 
   void _timeUp() {
     playSound(Sound.timeUp);
-    widget.level.hasOptions ? _miss() : _showCard();
+    _miss();
   }
 
   /// Elige un nombre de la lista.
@@ -135,8 +131,12 @@ class _HiddenPageState extends State<HiddenPage> with WidgetsBindingObserver {
       _miss();
       return;
     }
-    _showCard();
-    _judge(right: true);
+    playSound(Sound.correct);
+    setState(() {
+      _stopTimer();
+      _match.score(_team!, HiddenRound.pointsFor(_opened));
+      _phase = _Phase.revealed;
+    });
   }
 
   /// El equipo queda fuera de esta carta y los demás siguen.
@@ -151,26 +151,6 @@ class _HiddenPageState extends State<HiddenPage> with WidgetsBindingObserver {
         _phase = _Phase.playing;
         _openTiles();
       }
-    });
-  }
-
-  void _showCard() {
-    setState(() {
-      _stopTimer();
-      _phase = _Phase.judging;
-    });
-  }
-
-  void _judge({required bool right}) {
-    playSound(right ? Sound.correct : Sound.wrong);
-    setState(() {
-      _match.judge(
-        _team!,
-        right: right,
-        points: HiddenRound.pointsFor(_opened),
-      );
-      _right = right;
-      _phase = _Phase.revealed;
     });
   }
 
@@ -202,7 +182,6 @@ class _HiddenPageState extends State<HiddenPage> with WidgetsBindingObserver {
   void _reset() {
     _opened = 0;
     _team = null;
-    _right = null;
     _out.clear();
     _wrong.clear();
     _phase = _Phase.playing;
@@ -357,7 +336,6 @@ class _HiddenPageState extends State<HiddenPage> with WidgetsBindingObserver {
   Widget _controls() => switch (_phase) {
     _Phase.playing => _buzzers(),
     _Phase.answering => _answer(),
-    _Phase.judging => _verdict(),
     _ => _score(),
   };
 
@@ -452,111 +430,33 @@ class _HiddenPageState extends State<HiddenPage> with WidgetsBindingObserver {
             ],
           ),
         ),
-        if (_round.options.isEmpty) ...[
+        for (final i in [0, 2])
           Expanded(
-            child: Center(
-              child: Text(
-                l10n.sayName,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 18,
-                  height: 1.25,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-          ),
-          SizedBox(
-            height: 60,
-            child: FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.gold,
-                foregroundColor: AppColors.onGold,
-              ),
-              onPressed: free ? _showCard : null,
-              child: Text(l10n.seeCard),
-            ),
-          ),
-        ] else
-          for (final i in [0, 2])
-            Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 10,
-                children: [
-                  for (final card in _round.options.skip(i).take(2))
-                    Expanded(
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.surface,
-                          foregroundColor: AppColors.ink,
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                        ),
-                        onPressed: free && !_wrong.contains(card)
-                            ? () => _choose(card)
-                            : null,
-                        child: Text(
-                          l10n.cardName(card),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 17, height: 1.1),
-                        ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 10,
+              children: [
+                for (final card in _round.options.skip(i).take(2))
+                  Expanded(
+                    child: FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.surface,
+                        foregroundColor: AppColors.ink,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                      ),
+                      onPressed: free && !_wrong.contains(card)
+                          ? () => _choose(card)
+                          : null,
+                      child: Text(
+                        l10n.cardName(card),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 17, height: 1.1),
                       ),
                     ),
-                ],
-              ),
-            ),
-      ],
-    );
-  }
-
-  Widget _verdict() {
-    final l10n = context.l10n;
-    return Column(
-      children: [
-        Expanded(
-          child: Center(
-            child: Text(
-              l10n.teamGuessed(l10n.teamName(_team!)),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: displayFont,
-                fontSize: 24,
-                height: 1.1,
-                color: _team!.text,
-              ),
+                  ),
+              ],
             ),
           ),
-        ),
-        SizedBox(
-          height: 76,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
-            children: [
-              Expanded(
-                child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.surface,
-                    foregroundColor: AppColors.ink,
-                  ),
-                  onPressed: () => _judge(right: false),
-                  child: Text(l10n.guessWrong, textAlign: TextAlign.center),
-                ),
-              ),
-              Expanded(
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.gold,
-                    foregroundColor: AppColors.onGold,
-                  ),
-                  onPressed: () => _judge(right: true),
-                  icon: const Icon(Icons.check),
-                  label: Text(l10n.guessRight),
-                ),
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }
@@ -569,17 +469,15 @@ class _HiddenPageState extends State<HiddenPage> with WidgetsBindingObserver {
         Expanded(
           child: Center(
             child: Text(
-              switch (_right) {
-                true => '${l10n.teamName(_team!)}: +$points',
-                false => l10n.rivalsScore,
-                null => l10n.nobodyScored,
-              },
+              _team == null
+                  ? l10n.nobodyScored
+                  : '${l10n.teamName(_team!)}: +$points',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 19,
                 height: 1.15,
                 fontWeight: FontWeight.w700,
-                color: _right == true ? _team!.text : AppColors.ink,
+                color: _team?.text ?? AppColors.ink,
               ),
             ),
           ),

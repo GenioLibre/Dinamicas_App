@@ -47,7 +47,7 @@ void main() {
     for (final round in medium) {
       // Un solo cambio por carta.
       expect(round.effect == HiddenEffect.none, round.upsideDown);
-      expect(round.options, isEmpty);
+      expect(round.options, contains(round.card));
       expect(round.order.toSet().length, HiddenRound.tiles);
     }
     final hard = HiddenMatch(2, HiddenLevel.hard).rounds;
@@ -59,19 +59,18 @@ void main() {
     expect(hard.where((r) => r.upsideDown).length, inInclusiveRange(4, 6));
   });
 
-  test('Puntos: de 5 a 1, y uno para cada rival si fallan', () {
+  test('Puntos: de 5 a 1', () {
     expect(
-      [for (var i = 1; i <= HiddenRound.tiles; i++) HiddenRound.pointsFor(i)],
       [
-        for (final points in [5, 4, 3, 2])
-          for (var i = points == 5 ? 1 : 0; i < 6; i++) points,
-        1,
+        for (final opened in [1, 8, 9, 18, 27, 34, 35])
+          HiddenRound.pointsFor(opened),
       ],
+      [5, 5, 4, 3, 2, 2, 1],
     );
     final match = HiddenMatch(3, HiddenLevel.medium)
-      ..judge(CharadesTeam.red, right: true, points: 4)
-      ..judge(CharadesTeam.blue, right: false, points: 5);
-    expect(match.scores, [5, 0, 1]);
+      ..score(CharadesTeam.red, 4)
+      ..score(CharadesTeam.blue, 2);
+    expect(match.scores, [4, 2, 0]);
     expect(match.winners, [CharadesTeam.red]);
   });
 
@@ -103,7 +102,7 @@ void main() {
 
     testWidgets('$code: Fácil, con fallo y acierto', (tester) async {
       await open(tester, HiddenLevel.easy, 2);
-      for (var s = 0; s < 5; s++) {
+      for (var s = 0; s < 6; s++) {
         await tester.pump(const Duration(seconds: 1));
       }
       expect(find.text(l10n.points(4)), findsOneWidget);
@@ -149,20 +148,16 @@ void main() {
           expect(find.text(l10n.nobodyScored), findsOneWidget);
         } else {
           await tester.tap(find.text(l10n.teamGreen));
+          await tester.pump(HiddenPage.lateTap);
           if (i == 1) {
-            // Sin tocar nada, se acaba el tiempo y se ve la carta.
-            for (var s = 0; s <= HiddenPage.answerSeconds; s++) {
+            // Sin elegir, se acaba el tiempo y siguen los demás.
+            for (var s = 0; s < HiddenPage.answerSeconds; s++) {
               await tester.pump(const Duration(seconds: 1));
             }
-          } else {
+            await tester.tap(find.text(l10n.teamBlue));
             await tester.pump(HiddenPage.lateTap);
-            await tester.tap(find.text(l10n.seeCard));
           }
-          await tester.pumpAndSettle();
-          expect(find.text(l10n.teamGuessed(l10n.teamGreen)), findsOneWidget);
-          await tester.tap(
-            find.text(i == 1 ? l10n.guessWrong : l10n.guessRight),
-          );
+          await tester.tap(find.text(l10n.cardName(round(tester).card)));
           await tester.pumpAndSettle();
         }
         await tester.tap(find.text(i == 10 ? l10n.seeResult : l10n.nextCard));
@@ -170,9 +165,9 @@ void main() {
       }
       await tester.pumpAndSettle();
       expect(tester.widget<TeamTowers>(find.byType(TeamTowers)).match.scores, [
-        1,
-        1,
-        1,
+        0,
+        5,
+        0,
         20,
       ]);
       await tester.tap(find.text(l10n.playAgain));

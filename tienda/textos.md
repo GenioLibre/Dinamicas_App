@@ -23,7 +23,7 @@ CARTA OCULTA
 La carta se destapa cuadro a cuadro. Detrás, la imagen puede venir borrosa, ampliada, en negativo, en remolino o de cabeza. El equipo que la reconoce antes gana más puntos.
 
 MEMORIA
-Voltea las cartas y encuentra las parejas. A solas o hasta 4 equipos, con 6, 10 o 15 parejas.
+Encuentra todas las parejas en el menor tiempo. A solas o hasta 4 equipos por turnos, con 6, 10 o 15 parejas.
 
 CHARADA
 Actúa sin hablar para que tu equipo adivine. De 2 a 4 equipos y turnos de 1, 3 o 5 minutos.
@@ -57,7 +57,7 @@ HIDDEN CARD
 The card opens square by square. Behind them, the picture may be blurry, zoomed in, in negative, swirled or upside down. The sooner your team names it, the more points you get.
 
 MEMORY
-Flip the cards and find the pairs. Alone or up to 4 teams, with 6, 10 or 15 pairs.
+Find all the pairs in the shortest time. Alone or up to 4 teams taking turns, with 6, 10 or 15 pairs.
 
 CHARADES
 Act without talking so your team can guess. 2 to 4 teams, with 1, 3 or 5 minute turns.
@@ -91,7 +91,7 @@ CARTA OCULTA
 A carta se abre quadro a quadro. Atrás deles, a imagem pode vir borrada, ampliada, em negativo, em redemoinho ou de cabeça para baixo. Quanto antes sua equipe reconhecer, mais pontos ganha.
 
 MEMÓRIA
-Vire as cartas e encontre os pares. Só ou em até 4 equipes, com 6, 10 ou 15 pares.
+Encontre todos os pares no menor tempo. Só ou em até 4 equipes por turnos, com 6, 10 ou 15 pares.
 
 MÍMICA
 Atue sem falar para sua equipe adivinhar. De 2 a 4 equipes e turnos de 1, 3 ou 5 minutos.

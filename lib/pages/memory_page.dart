@@ -3,22 +3,23 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../charades/match.dart';
 import '../l10n/l10n.dart';
 import '../memory/match.dart';
-import '../models/card.dart';
 import '../models/saved_game.dart';
 import '../sounds.dart';
 import '../theme.dart';
 import '../widgets/confirm_leave.dart';
 import '../widgets/game_body.dart';
-import '../widgets/loteria_card.dart';
 import '../widgets/memory_card.dart';
-import '../widgets/team_towers.dart';
+
+enum _Phase { ready, playing, result }
 
 class MemoryPage extends StatefulWidget {
-  /// Cuánto se ven dos cartas distintas, y la última pareja.
-  static const look = Duration(milliseconds: 1200);
+  /// Cuánto se ven dos cartas distintas.
+  static const look = Duration(milliseconds: 800);
+
+  /// Cuánto se ve el cuadro completo.
+  static const admire = Duration(milliseconds: 1500);
 
   final int teamCount;
   final MemorySize size;
@@ -29,12 +30,28 @@ class MemoryPage extends StatefulWidget {
   State<MemoryPage> createState() => _MemoryPageState();
 }
 
-class _MemoryPageState extends State<MemoryPage> {
-  late MemoryMatch _match = MemoryMatch(widget.teamCount, widget.size);
-  BingoCard? _found;
-  bool _result = false;
+class _MemoryPageState extends State<MemoryPage> with WidgetsBindingObserver {
+  late MemoryMatch _match = MemoryMatch(widget.teamCount);
+  late MemoryBoard _board = MemoryBoard(widget.size);
+  _Phase _phase = _Phase.ready;
   bool _newRecord = false;
-  Timer? _timer;
+
+  /// Décimas de este turno antes de la última pausa.
+  int _before = 0;
+  Timer? _clock;
+  Timer? _wait;
+
+  int get _time => _before + (_clock?.tick ?? 0);
+  bool get _paused =>
+      _phase == _Phase.playing && _clock == null && !_board.finished;
+  Color get _fill => _match.solo ? AppColors.purple : _match.team.fill;
+  Color get _onFill => _match.solo ? Colors.white : _match.team.onFill;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
 
   @override
   void didChangeDependencies() {
@@ -44,52 +61,96 @@ class _MemoryPageState extends State<MemoryPage> {
 
   @override
   void dispose() {
-    _timer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    _clock?.cancel();
+    _wait?.cancel();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _pause();
   }
 
   /// Carga las pinturas antes de voltearlas.
   void _preload() {
-    for (final card in _match.cards.toSet()) {
+    for (final card in _board.cards.toSet()) {
       precacheImage(MemoryCard.imageOf(card), context, onError: (_, _) {});
     }
   }
 
-  void _flip(int index) {
-    final flip = _match.flip(index);
-    if (flip == MemoryFlip.ignored) return;
-    setState(
-      () => _found = flip == MemoryFlip.pair ? _match.cards[index] : null,
+  void _start() => setState(() {
+    _phase = _Phase.playing;
+    _runClock();
+  });
+
+  void _runClock() {
+    _clock = Timer.periodic(
+      const Duration(milliseconds: 100),
+      (_) => setState(() {}),
     );
-    if (flip == MemoryFlip.pair) playSound(Sound.correct);
-    if (flip == MemoryFlip.miss) {
-      _timer = Timer(MemoryPage.look, () => setState(_match.hide));
-    }
-    if (_match.finished) _timer = Timer(MemoryPage.look, _finish);
   }
 
-  void _finish() {
-    if (_match.solo) {
-      final record = SavedGame.memoryRecord(widget.size.pairs);
-      _newRecord = record == null || _match.moves < record;
-      if (_newRecord) {
-        SavedGame.setMemoryRecord(widget.size.pairs, _match.moves);
-      }
+  void _stopClock() {
+    _before = _time;
+    _clock?.cancel();
+    _clock = null;
+  }
+
+  void _pause() {
+    if (_clock != null) setState(_stopClock);
+  }
+
+  void _flip(int index) {
+    if (_paused) return;
+    final flip = _board.flip(index);
+    if (flip == MemoryFlip.ignored) return;
+    setState(() {
+      if (_board.finished) _stopClock();
+    });
+    if (flip == MemoryFlip.pair) playSound(Sound.correct);
+    if (flip == MemoryFlip.miss) {
+      _wait = Timer(MemoryPage.look, () => setState(_board.up.clear));
     }
-    setState(() => _result = true);
-    playSound(_match.winners.length == 1 ? Sound.win : Sound.achievement);
+    if (_board.finished) _wait = Timer(MemoryPage.admire, _finishTurn);
+  }
+
+  void _finishTurn() {
+    final pairs = widget.size.pairs;
+    setState(() {
+      _match.times.add(_before);
+      _before = 0;
+      if (_match.finished) {
+        _phase = _Phase.result;
+        // El récord es de quien juega a solas.
+        final record = SavedGame.memoryRecord(pairs);
+        final time = _match.times.first;
+        _newRecord = _match.solo && (record == null || time < record);
+        if (_newRecord) SavedGame.setMemoryRecord(pairs, time);
+      } else {
+        // Cartas nuevas: quien miraba no lleva ventaja.
+        _board = MemoryBoard(widget.size);
+        _phase = _Phase.ready;
+      }
+    });
+    if (_match.finished) {
+      playSound(_match.winners.length == 1 ? Sound.win : Sound.achievement);
+    } else {
+      _preload();
+    }
   }
 
   void _playAgain() {
     setState(() {
-      _match = MemoryMatch(widget.teamCount, widget.size);
-      _found = null;
-      _result = false;
+      _match = MemoryMatch(widget.teamCount);
+      _board = MemoryBoard(widget.size);
+      _phase = _Phase.ready;
     });
     _preload();
   }
 
   Future<void> _askExit() async {
+    _pause();
     final leave = await confirmLeave(context, context.l10n.leaveImpostor);
     if (leave && mounted) Navigator.of(context).pop();
   }
@@ -97,48 +158,70 @@ class _MemoryPageState extends State<MemoryPage> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: _result || _match.moves == 0,
+      canPop:
+          _phase == _Phase.result ||
+          _phase == _Phase.ready && _match.times.isEmpty,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _askExit();
       },
-      child: _result ? _buildResult() : _buildTable(),
+      child: switch (_phase) {
+        _Phase.ready => _buildReady(),
+        _Phase.playing => _buildTable(),
+        _Phase.result => _buildResult(),
+      },
     );
   }
 
-  Widget _buildTable() {
+  Widget _buildReady() {
     final l10n = context.l10n;
+    final text = TextStyle(
+      fontSize: 19,
+      height: 1.35,
+      fontWeight: FontWeight.w500,
+      color: _onFill,
+    );
+    final record = SavedGame.memoryRecord(widget.size.pairs);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.memoryTitle)),
-      body: SafeArea(
+      backgroundColor: _fill,
+      appBar: AppBar(backgroundColor: _fill, foregroundColor: _onFill),
+      body: GameBody(
+        button: FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: Colors.white,
+            foregroundColor: _match.solo ? AppColors.purple : _match.team.text,
+          ),
+          onPressed: _start,
+          child: Text(_match.solo ? l10n.start : l10n.startTurn),
+        ),
         child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-              child: Column(
-                children: [
-                  if (!_match.solo) SizedBox(height: 48, child: _scores()),
-                  SizedBox(
-                    height: 44,
-                    child: Center(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          _status(),
-                          style: TextStyle(
-                            fontFamily: displayFont,
-                            fontSize: 22,
-                            color: _match.solo
-                                ? AppColors.purple
-                                : _match.team.text,
-                          ),
-                        ),
-                      ),
-                    ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                Text(
+                  _match.solo ? l10n.memoryTitle : l10n.teamName(_match.team),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: displayFont,
+                    fontSize: 46,
+                    height: 1.05,
+                    color: _onFill,
                   ),
-                  Expanded(child: _grid()),
-                ],
-              ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  l10n.memoryReady(widget.size.pairs),
+                  textAlign: TextAlign.center,
+                  style: text,
+                ),
+                const SizedBox(height: 32),
+                if (_match.solo && record != null)
+                  Text(
+                    l10n.memoryBest(MemoryMatch.format(record)),
+                    style: text.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                _Times(_match),
+              ],
             ),
           ),
         ),
@@ -146,43 +229,75 @@ class _MemoryPageState extends State<MemoryPage> {
     );
   }
 
-  /// La pareja recién encontrada, o a quién le toca.
-  String _status() {
+  Widget _buildTable() {
     final l10n = context.l10n;
-    if (_found != null) return l10n.cardName(_found!);
-    return _match.solo
-        ? l10n.memoryMoves(_match.moves)
-        : l10n.memoryTurn(l10n.teamName(_match.team));
-  }
-
-  Widget _scores() {
-    final l10n = context.l10n;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 8,
-      children: [
-        for (final (i, team) in _match.teams.indexed)
-          Expanded(
-            child: Container(
-              alignment: Alignment.center,
-              // Solo el equipo de turno va a todo color.
-              decoration: BoxDecoration(
-                color: team == _match.team ? team.fill : AppColors.surface,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                '${_match.scores[i]}',
-                semanticsLabel:
-                    '${l10n.teamName(team)}: ${l10n.points(_match.scores[i])}',
-                style: TextStyle(
-                  fontFamily: displayFont,
-                  fontSize: 28,
-                  color: team == _match.team ? team.onFill : team.text,
-                ),
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          _match.solo ? l10n.memoryTitle : l10n.teamName(_match.team),
+        ),
+        actions: [
+          if (_clock != null)
+            IconButton(
+              tooltip: l10n.pause,
+              onPressed: _pause,
+              icon: const Icon(Icons.pause),
+            ),
+        ],
+      ),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+              child: Column(
+                spacing: 10,
+                children: [
+                  Container(
+                    height: 52,
+                    width: 150,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: _fill,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Text(
+                      _board.finished
+                          ? MemoryMatch.format(_time)
+                          : MemoryMatch.clock(_time),
+                      style: TextStyle(
+                        fontFamily: displayFont,
+                        fontSize: 32,
+                        height: 1.1,
+                        color: _onFill,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        _grid(),
+                        if (_paused)
+                          FilledButton.icon(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.gold,
+                              foregroundColor: AppColors.onGold,
+                            ),
+                            onPressed: () => setState(_runClock),
+                            icon: const Icon(Icons.play_arrow),
+                            label: Text(l10n.resume),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-      ],
+        ),
+      ),
     );
   }
 
@@ -223,24 +338,23 @@ class _MemoryPageState extends State<MemoryPage> {
 
   Widget _card(int index) {
     final l10n = context.l10n;
-    final card = _match.cards[index];
-    final CharadesTeam? owner = _match.owners[index];
-    final shown = owner != null || _match.up.contains(index);
+    final card = _board.cards[index];
+    final found = _board.found.contains(index);
+    // En pausa se tapan todas: nadie estudia el cuadro gratis.
+    final shown = !_paused && (found || _board.up.contains(index));
     return Semantics(
       button: !shown,
       label: shown
           ? l10n.cardName(card)
-          : l10n.cardCount(index + 1, _match.cards.length),
+          : l10n.cardCount(index + 1, _board.cards.length),
       child: GestureDetector(
-        onTap: () => _flip(index),
+        // Cuenta al bajar el dedo: aquí importa la rapidez.
+        onTapDown: (_) => _flip(index),
+        onTap: () {},
         child: MemoryCard(
           card: card,
           shown: shown,
-          frame: owner == null
-              ? null
-              : _match.solo
-              ? AppColors.gold
-              : owner.fill,
+          frame: found ? (_match.solo ? AppColors.gold : _fill) : null,
         ),
       ),
     );
@@ -248,6 +362,9 @@ class _MemoryPageState extends State<MemoryPage> {
 
   Widget _buildResult() {
     final l10n = context.l10n;
+    final winners = _match.winners;
+    final tie = winners.length > 1;
+    final pairs = widget.size.pairs;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.result)),
       body: GameBody(
@@ -259,53 +376,100 @@ class _MemoryPageState extends State<MemoryPage> {
           onPressed: _playAgain,
           child: Text(l10n.playAgain),
         ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          child: _match.solo ? _soloResult() : WinnerTowers(match: _match),
-        ),
-      ),
-    );
-  }
-
-  Widget _soloResult() {
-    final l10n = context.l10n;
-    return Center(
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            FittedBox(
-              child: CardFan(
-                cards: _match.cards.toSet().take(5).toList(),
-                cardWidth: 100,
-              ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              l10n.memoryMoves(_match.moves),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontFamily: displayFont,
-                fontSize: 44,
-                height: 1.1,
-                color: AppColors.purple,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              _newRecord
-                  ? l10n.newRecord
-                  : l10n.memoryBest(
-                      l10n.memoryMoves(
-                        SavedGame.memoryRecord(widget.size.pairs) ??
-                            _match.moves,
-                      ),
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                const Icon(Icons.emoji_events, size: 72, color: AppColors.gold),
+                const SizedBox(height: 8),
+                Text(
+                  _match.solo
+                      ? MemoryMatch.format(_match.times.first)
+                      : tie
+                      ? l10n.tie
+                      : l10n.winner(l10n.teamName(winners.single)),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: displayFont,
+                    fontSize: _match.solo ? 64 : 40,
+                    height: 1.05,
+                    color: _match.solo
+                        ? AppColors.purple
+                        : tie
+                        ? AppColors.ink
+                        : winners.single.text,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                if (_match.solo)
+                  Text(
+                    _newRecord
+                        ? l10n.newRecord
+                        : l10n.memoryBest(
+                            MemoryMatch.format(
+                              SavedGame.memoryRecord(pairs) ??
+                                  _match.times.first,
+                            ),
+                          ),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
                     ),
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                  )
+                else
+                  _Times(_match),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
   }
+}
+
+/// Tiempos de los equipos que ya jugaron, el más rápido arriba.
+class _Times extends StatelessWidget {
+  final MemoryMatch match;
+
+  const _Times(this.match);
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (final (team, time) in match.ranking)
+        Container(
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            children: [
+              CircleAvatar(radius: 9, backgroundColor: team.fill),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  context.l10n.teamName(team),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.ink,
+                  ),
+                ),
+              ),
+              Text(
+                MemoryMatch.format(time),
+                style: const TextStyle(
+                  fontFamily: displayFont,
+                  fontSize: 26,
+                  color: AppColors.ink,
+                ),
+              ),
+            ],
+          ),
+        ),
+    ],
+  );
 }

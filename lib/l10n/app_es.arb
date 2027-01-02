@@ -439,11 +439,11 @@
   "adChoices": "Cambiar permisos de anuncios",
   "privacyText": "No pedimos registro ni creamos cuentas. No recogemos tu nombre, correo ni contactos.\nLos nombres de los jugadores, los récords y las partidas se guardan solo en tu teléfono. Se borran al desinstalar la app, o si borras sus datos.\nLa app muestra anuncios de Google AdMob. Para mostrarlos y evitar fraudes, Google puede recibir datos como la dirección IP, identificadores del dispositivo, el tipo de teléfono, la ubicación aproximada y si tocaste un anuncio.\nPedimos anuncios no personalizados y aptos para todo público. En algunos países te preguntaremos antes de mostrarlos.\nGoogle explica cómo usa esos datos en policies.google.com/technologies/partner-sites.\nLa app no está dirigida a menores de 13 años.\nPara preguntas o pedidos sobre privacidad: github.com/GenioLibre/Dinamicas_App/issues.",
   "hiddenTitle": "Carta Oculta",
-  "hiddenDescription": "Reconoce la carta antes de que se abran los cuadros.",
-  "hiddenEasy": "Los cuadros se abren uno a uno. Eligen entre 4 nombres.",
-  "hiddenMedium": "Detrás de los cuadros, la imagen viene borrosa, ampliada, en negativo o de cabeza. Responden en voz alta.",
-  "hiddenHard": "Efectos más fuertes, remolinos y la mitad de las cartas de cabeza. Responden en voz alta.",
-  "hiddenSteps": "Formen los equipos. Cada uno tiene un botón de su color.\nLa carta sale tapada y sus cuadros se abren uno a uno. En Medio y Difícil, la imagen de atrás también viene alterada.\nSi tu equipo la reconoce, toca su botón. Tienen {seconds} segundos para responder.\nEn Fácil eligen entre 4 nombres. En los otros niveles lo dicen en voz alta y luego miran la carta.",
+  "hiddenDescription": "Adivina la carta antes de que se abran los cuadros.",
+  "hiddenEasy": "La carta se ve normal detrás de los cuadros.",
+  "hiddenMedium": "Detrás de los cuadros, la imagen viene borrosa, ampliada, en negativo o de cabeza.",
+  "hiddenHard": "Efectos más fuertes, remolinos y la mitad de las cartas de cabeza.",
+  "hiddenSteps": "Formen los equipos. Cada uno tiene un botón de su color.\nLa carta sale tapada y sus cuadros se abren uno a uno. En Medio y Difícil, la imagen de atrás también viene alterada.\nCuando tu equipo crea saber qué es, toca su botón. No hace falta conocer las cartas.\nSalen 4 nombres. Tienen {seconds} segundos para elegir el correcto.",
   "@hiddenSteps": {
     "placeholders": {
       "seconds": {
@@ -459,53 +459,34 @@
       }
     }
   },
-  "hiddenTip": "Si fallan en Fácil, quedan fuera de esa carta y los demás siguen. En los otros niveles, cada rival gana 1 punto.",
-  "seeCard": "Ver la carta",
-  "sayName": "Digan el nombre en voz alta y luego miren la carta.",
-  "teamGuessed": "¿Acertó el {team}?",
-  "@teamGuessed": {
-    "placeholders": {
-      "team": {
-        "type": "String"
-      }
-    }
-  },
+  "hiddenTip": "Si fallan, quedan fuera de esa carta y los demás siguen.",
   "nobodyKnows": "Nadie la sabe",
   "nobodyScored": "Nadie acertó",
-  "rivalsScore": "No acertó: 1 punto para cada rival",
   "favorites": "Favoritos",
   "moreGames": "Más juegos",
   "addFavorite": "Agregar a favoritos",
   "removeFavorite": "Quitar de favoritos",
   "memoryTitle": "Memoria",
-  "memoryDescription": "Voltea las cartas y encuentra las parejas.",
+  "memoryDescription": "Encuentra todas las parejas en el menor tiempo.",
   "memoryPlayers": "Jugadores o equipos",
   "memoryPairs": "Parejas",
-  "memoryTurn": "Turno del {team}",
-  "@memoryTurn": {
+  "memoryBest": "Récord: {time}",
+  "@memoryBest": {
     "placeholders": {
-      "team": {
+      "time": {
         "type": "String"
       }
     }
   },
-  "memoryMoves": "{count, plural, =1{1 intento} other{{count} intentos}}",
-  "@memoryMoves": {
+  "memorySteps": "Elige cuántos equipos juegan y cuántas parejas hay.\nJuega un equipo a la vez. El reloj arranca al tocar «Empezar turno».\nVoltea dos cartas. Si son iguales, se quedan a la vista. Si no, se esconden.\nAl completar el cuadro se detiene el reloj. Pasen el teléfono al siguiente equipo, que tendrá otras cartas.",
+  "memoryGoal": "El equipo que complete su cuadro en menos tiempo. A solas, trata de superar tu récord.",
+  "memoryTip": "Puedes pausar, pero las cartas se tapan.",
+  "memoryReady": "Hay {count} parejas.\nEl reloj arranca cuando toques el botón.",
+  "@memoryReady": {
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
-  },
-  "memoryBest": "Récord: {moves}",
-  "@memoryBest": {
-    "placeholders": {
-      "moves": {
-        "type": "String"
-      }
-    }
-  },
-  "memorySteps": "Elige cuántos juegan y cuántas parejas hay.\nEn tu turno, voltea dos cartas.\nSi son iguales, ganas la pareja y juegas otra vez.\nSi son distintas, se esconden y le toca al siguiente.",
-  "memoryGoal": "Quien encuentre más parejas. Si juegas a solas, trata de usar menos intentos que en tu récord.",
-  "memoryTip": "Fíjate también en las cartas que voltean los demás."
+  }
 }

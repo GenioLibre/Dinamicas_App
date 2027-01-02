@@ -5,17 +5,14 @@ import '../models/card.dart';
 import '../models/saved_game.dart';
 
 enum HiddenLevel {
-  easy(Duration(seconds: 1)),
-  medium(Duration(milliseconds: 1500)),
-  hard(Duration(milliseconds: 1500));
+  easy(Duration(milliseconds: 700)),
+  medium(Duration(seconds: 1)),
+  hard(Duration(seconds: 1));
 
   const HiddenLevel(this.pace);
 
   /// Cada cuánto se abre un cuadro.
   final Duration pace;
-
-  /// Si se elige entre varios nombres, en vez de decirlo en voz alta.
-  bool get hasOptions => this == easy;
 }
 
 /// Lo que altera la imagen detrás de los cuadros.
@@ -23,8 +20,8 @@ enum HiddenEffect { none, blur, zoom, negative, swirl }
 
 /// Una carta tapada: cómo se altera y en qué orden se abre.
 class HiddenRound {
-  static const columns = 4;
-  static const rows = 6;
+  static const columns = 5;
+  static const rows = 7;
   static const tiles = columns * rows;
 
   final BingoCard card;
@@ -41,7 +38,7 @@ class HiddenRound {
   /// Orden en que se abren los cuadros.
   final List<int> order;
 
-  /// Nombres para elegir; vacío si se responde en voz alta.
+  /// Nombres para elegir: así juega quien nunca vio las cartas.
   final List<BingoCard> options;
 
   const HiddenRound({
@@ -68,14 +65,8 @@ class HiddenMatch extends TeamScores {
   HiddenMatch(super.teamCount, HiddenLevel level, {Random? random})
     : rounds = _deal(level, random ?? Random());
 
-  /// La respuesta fue en voz alta y ya se vio la carta.
-  /// Si falló, cada rival gana un punto.
-  void judge(CharadesTeam team, {required bool right, required int points}) {
-    for (final (i, other) in teams.indexed) {
-      if (right && other == team) scores[i] += points;
-      if (!right && other != team) scores[i] += 1;
-    }
-  }
+  void score(CharadesTeam team, int points) =>
+      scores[teams.indexOf(team)] += points;
 
   static List<HiddenRound> _deal(HiddenLevel level, Random random) {
     // Cada carta: un efecto y si va de cabeza.
@@ -108,9 +99,7 @@ class HiddenMatch extends TeamScores {
             focusX: random.nextDouble() - 0.5,
             focusY: random.nextDouble() - 0.5,
             order: List.generate(HiddenRound.tiles, (i) => i)..shuffle(random),
-            options: level.hasOptions
-                ? ([card, ...others.take(3)]..shuffle(random))
-                : const [],
+            options: [card, ...others.take(3)]..shuffle(random),
           );
         }(),
     ];

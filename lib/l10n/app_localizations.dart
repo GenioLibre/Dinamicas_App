@@ -1327,31 +1327,31 @@ abstract class AppLocalizations {
   /// No description provided for @hiddenDescription.
   ///
   /// In es, this message translates to:
-  /// **'Reconoce la carta antes de que se abran los cuadros.'**
+  /// **'Adivina la carta antes de que se abran los cuadros.'**
   String get hiddenDescription;
 
   /// No description provided for @hiddenEasy.
   ///
   /// In es, this message translates to:
-  /// **'Los cuadros se abren uno a uno. Eligen entre 4 nombres.'**
+  /// **'La carta se ve normal detrás de los cuadros.'**
   String get hiddenEasy;
 
   /// No description provided for @hiddenMedium.
   ///
   /// In es, this message translates to:
-  /// **'Detrás de los cuadros, la imagen viene borrosa, ampliada, en negativo o de cabeza. Responden en voz alta.'**
+  /// **'Detrás de los cuadros, la imagen viene borrosa, ampliada, en negativo o de cabeza.'**
   String get hiddenMedium;
 
   /// No description provided for @hiddenHard.
   ///
   /// In es, this message translates to:
-  /// **'Efectos más fuertes, remolinos y la mitad de las cartas de cabeza. Responden en voz alta.'**
+  /// **'Efectos más fuertes, remolinos y la mitad de las cartas de cabeza.'**
   String get hiddenHard;
 
   /// No description provided for @hiddenSteps.
   ///
   /// In es, this message translates to:
-  /// **'Formen los equipos. Cada uno tiene un botón de su color.\nLa carta sale tapada y sus cuadros se abren uno a uno. En Medio y Difícil, la imagen de atrás también viene alterada.\nSi tu equipo la reconoce, toca su botón. Tienen {seconds} segundos para responder.\nEn Fácil eligen entre 4 nombres. En los otros niveles lo dicen en voz alta y luego miran la carta.'**
+  /// **'Formen los equipos. Cada uno tiene un botón de su color.\nLa carta sale tapada y sus cuadros se abren uno a uno. En Medio y Difícil, la imagen de atrás también viene alterada.\nCuando tu equipo crea saber qué es, toca su botón. No hace falta conocer las cartas.\nSalen 4 nombres. Tienen {seconds} segundos para elegir el correcto.'**
   String hiddenSteps(int seconds);
 
   /// No description provided for @hiddenGoal.
@@ -1363,26 +1363,8 @@ abstract class AppLocalizations {
   /// No description provided for @hiddenTip.
   ///
   /// In es, this message translates to:
-  /// **'Si fallan en Fácil, quedan fuera de esa carta y los demás siguen. En los otros niveles, cada rival gana 1 punto.'**
+  /// **'Si fallan, quedan fuera de esa carta y los demás siguen.'**
   String get hiddenTip;
-
-  /// No description provided for @seeCard.
-  ///
-  /// In es, this message translates to:
-  /// **'Ver la carta'**
-  String get seeCard;
-
-  /// No description provided for @sayName.
-  ///
-  /// In es, this message translates to:
-  /// **'Digan el nombre en voz alta y luego miren la carta.'**
-  String get sayName;
-
-  /// No description provided for @teamGuessed.
-  ///
-  /// In es, this message translates to:
-  /// **'¿Acertó el {team}?'**
-  String teamGuessed(String team);
 
   /// No description provided for @nobodyKnows.
   ///
@@ -1395,12 +1377,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Nadie acertó'**
   String get nobodyScored;
-
-  /// No description provided for @rivalsScore.
-  ///
-  /// In es, this message translates to:
-  /// **'No acertó: 1 punto para cada rival'**
-  String get rivalsScore;
 
   /// No description provided for @favorites.
   ///
@@ -1435,7 +1411,7 @@ abstract class AppLocalizations {
   /// No description provided for @memoryDescription.
   ///
   /// In es, this message translates to:
-  /// **'Voltea las cartas y encuentra las parejas.'**
+  /// **'Encuentra todas las parejas en el menor tiempo.'**
   String get memoryDescription;
 
   /// No description provided for @memoryPlayers.
@@ -1450,41 +1426,35 @@ abstract class AppLocalizations {
   /// **'Parejas'**
   String get memoryPairs;
 
-  /// No description provided for @memoryTurn.
-  ///
-  /// In es, this message translates to:
-  /// **'Turno del {team}'**
-  String memoryTurn(String team);
-
-  /// No description provided for @memoryMoves.
-  ///
-  /// In es, this message translates to:
-  /// **'{count, plural, =1{1 intento} other{{count} intentos}}'**
-  String memoryMoves(int count);
-
   /// No description provided for @memoryBest.
   ///
   /// In es, this message translates to:
-  /// **'Récord: {moves}'**
-  String memoryBest(String moves);
+  /// **'Récord: {time}'**
+  String memoryBest(String time);
 
   /// No description provided for @memorySteps.
   ///
   /// In es, this message translates to:
-  /// **'Elige cuántos juegan y cuántas parejas hay.\nEn tu turno, voltea dos cartas.\nSi son iguales, ganas la pareja y juegas otra vez.\nSi son distintas, se esconden y le toca al siguiente.'**
+  /// **'Elige cuántos equipos juegan y cuántas parejas hay.\nJuega un equipo a la vez. El reloj arranca al tocar «Empezar turno».\nVoltea dos cartas. Si son iguales, se quedan a la vista. Si no, se esconden.\nAl completar el cuadro se detiene el reloj. Pasen el teléfono al siguiente equipo, que tendrá otras cartas.'**
   String get memorySteps;
 
   /// No description provided for @memoryGoal.
   ///
   /// In es, this message translates to:
-  /// **'Quien encuentre más parejas. Si juegas a solas, trata de usar menos intentos que en tu récord.'**
+  /// **'El equipo que complete su cuadro en menos tiempo. A solas, trata de superar tu récord.'**
   String get memoryGoal;
 
   /// No description provided for @memoryTip.
   ///
   /// In es, this message translates to:
-  /// **'Fíjate también en las cartas que voltean los demás.'**
+  /// **'Puedes pausar, pero las cartas se tapan.'**
   String get memoryTip;
+
+  /// No description provided for @memoryReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay {count} parejas.\nEl reloj arranca cuando toques el botón.'**
+  String memoryReady(int count);
 }
 
 class _AppLocalizationsDelegate

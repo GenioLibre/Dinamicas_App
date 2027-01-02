@@ -18,7 +18,7 @@ abstract final class SavedGame {
   static const _impostorHint = 'impostor.pista';
   static const _usedSecrets = 'impostor.palabras';
   static const _favorites = 'menu.favoritos';
-  static const _memoryRecord = 'memoria.record';
+  static const _memoryRecord = 'memoria.tiempo';
   static const _usedHidden = 'oculta.cartas';
   static const _scrambleRecord = 'descifralo.record';
 
@@ -129,11 +129,11 @@ abstract final class SavedGame {
   static set favorites(List<String> games) =>
       _prefs?.setStringList(_favorites, games);
 
-  /// Menos intentos en Memoria a solas, por número de parejas.
+  /// Mejor tiempo en Memoria a solas, en décimas, por número de parejas.
   static int? memoryRecord(int pairs) =>
       _prefs?.getInt('$_memoryRecord.$pairs');
-  static void setMemoryRecord(int pairs, int moves) =>
-      _prefs?.setInt('$_memoryRecord.$pairs', moves);
+  static void setMemoryRecord(int pairs, int tenths) =>
+      _prefs?.setInt('$_memoryRecord.$pairs', tenths);
 
   /// Números de las cartas que ya salieron en Carta Oculta.
   static List<int> get usedHidden => _read(_usedHidden);
